@@ -1,0 +1,23 @@
+diff --git a/bootloader/hwdef/SmartPrintCoreH7x/hwdef-bl.dat b/bootloader/hwdef/SmartPrintCoreH7x/hwdef-bl.dat
+index 8ace1a6242..0d95796155 100644
+--- a/bootloader/hwdef/SmartPrintCoreH7x/hwdef-bl.dat
++++ b/bootloader/hwdef/SmartPrintCoreH7x/hwdef-bl.dat
+@@ -28,3 +28,6 @@ PC0 PWM_TRIGGER INPUT FLOATING
+ define AP_CHECK_FIRMWARE_ENABLED 0
+ define AP_BOOTLOADER_NETWORK_ENABLED 0
+ define HAL_BOOTLOADER_TIMEOUT 5000
++
++# Reset-like handoff to the Arduino/Marlin application.
++define SMARTPRINTCORE_MARLIN_HANDOFF 1
+diff --git a/bootloader/scripts/build-bootloader-wsl.sh b/bootloader/scripts/build-bootloader-wsl.sh
+index 68cfd1301c..31f2eae760 100644
+--- a/bootloader/scripts/build-bootloader-wsl.sh
++++ b/bootloader/scripts/build-bootloader-wsl.sh
+@@ -29,6 +29,7 @@ if '#elif STM32_HSECLK == 25000000U' not in s:
+     s = s.replace(marker, override + marker)
+     p.write_text(s)
+ PYFIX
++python3 "$workspace/bootloader/scripts/patch-marlin-handoff.py"
+ python3 ./waf configure --board SmartPrintCoreH7x --bootloader --no-submodule-update
+ python3 ./waf bootloader -j 4
+ mkdir -p "$workspace/bootloader/build"

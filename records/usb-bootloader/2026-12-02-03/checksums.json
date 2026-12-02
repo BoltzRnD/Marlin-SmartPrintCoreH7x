@@ -1,0 +1,30 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "c270f7ac8405294c7f3c7804acae937390de2e94e2d38fb457c514615ef6ac78"
+  },
+  {
+    "path": "build-attempt-01.log",
+    "sha256": "dce5d0f5bad882b8f4364ed90904fe1472edf117d38d1854a761ce9ae0644e9a"
+  },
+  {
+    "path": "journal.md",
+    "sha256": "88f361e8114ab7be396c9d2c80210a5618af755a7696a970779d4b0f69906f4e"
+  },
+  {
+    "path": "source-changes.patch",
+    "sha256": "05fecf4b591467102d07f547c308ffee51d8a11ff63fe80970915593e63de68f"
+  },
+  {
+    "path": "artifacts/bootloader.bin",
+    "sha256": "36b1035360d723e799cd73e2a775533b32d50babbe39c264ffc3a093714a8332"
+  },
+  {
+    "path": "artifacts/bootloader.elf",
+    "sha256": "dda7ab80f190e7828af9f3dbacc98b40c68c4242d9bd8cb3b8dab63afee3a8e8"
+  },
+  {
+    "path": "artifacts/initial-install.bin",
+    "sha256": "c3e49ee70e70a556f78f2624796fb68ab3dc0c9be0afc53302d2e14987a5c42c"
+  }
+]

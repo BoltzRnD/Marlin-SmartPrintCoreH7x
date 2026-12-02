@@ -29,6 +29,7 @@ if '#elif STM32_HSECLK == 25000000U' not in s:
     s = s.replace(marker, override + marker)
     p.write_text(s)
 PYFIX
+python3 "$workspace/bootloader/scripts/patch-marlin-handoff.py"
 python3 ./waf configure --board SmartPrintCoreH7x --bootloader --no-submodule-update
 python3 ./waf bootloader -j 4
 mkdir -p "$workspace/bootloader/build"
