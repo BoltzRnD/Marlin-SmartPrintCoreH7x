@@ -1,0 +1,18 @@
+[
+  {
+    "path": "Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h",
+    "sha256": "66a466740dcc354a9cd14ba4073a97dc2c10bc0c46391ebcd230dc1b93101415"
+  },
+  {
+    "path": "Marlin/Configuration.h",
+    "sha256": "eddfc7ae9622201842628e4de78435be915b47b48e538197470d01ab4ad29caf"
+  },
+  {
+    "path": "Marlin/src/HAL/STM32/endstop_interrupts.h",
+    "sha256": "fb8dec0790ce93b3874cf3224686af5b9966355864b2a2053a3c8810b6a316b9"
+  },
+  {
+    "path": "buildroot/share/PlatformIO/variants/MARLIN_H723ZE/PeripheralPins.c",
+    "sha256": "67ff3ac248a8d9a77b67ad61bc63c2c9ac9abde009a54b5d038481f919dfe035"
+  }
+]

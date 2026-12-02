@@ -1,0 +1,14 @@
+[
+  {
+    "path": "journal.md",
+    "sha256": "01ee4de62d216edb4b43ea1fbf288d6c359c53e5f32bfb532135661ae1fe2921"
+  },
+  {
+    "path": "source-checksums.json",
+    "sha256": "706560f24bcb38b1c469c774bdec9c6e3017e94bfaca46b7e300f1ace28eebe5"
+  },
+  {
+    "path": "source-version.txt",
+    "sha256": "316b9aa5fe43e733c480696c4fe9c47277a0ab6cc621e773402c0f65f8b031f9"
+  }
+]

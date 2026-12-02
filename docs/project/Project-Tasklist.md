@@ -40,3 +40,6 @@ Initial scope (M1-M2): inspect existing heater output control and build SmartPri
 
 T8.2 physical status (2026-12-02): stock CUAV query identified from official HFlight; two Wi-Fi-bound query attempts received no reply. Android/PC module-only loopback also received no data. Archived iterations06/07; physical controller Wi-Fi handshake and actuator sequence remain unverified.
 
+
+## M9 - ArduPilot PWM input feasibility (user requested)
+- [x] T9.1 Check endstop pin capabilities and existing firmware ownership; archive findings and identify electrical/behavior decisions before implementation.
