@@ -1,0 +1,11 @@
+
+  
+> Instance ID:                USB\VID_0483&PID_5740\344634423132
+> Device Description:         STMicroelectronics Virtual COM Port (COM9)
+  Class Name:                 Ports
+  Class GUID:                 {4d36e978-e325-11ce-bfc1-08002be10318}
+  Manufacturer Name:          STMicroelectronics.
+  Status:                     Started
+
+
+

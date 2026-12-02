@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-02T07:52:23.674559+00:00",
+  "port": "COM9",
+  "baudrate": 250000,
+  "dtr": true,
+  "rts": false,
+  "ports": [
+    {
+      "port": "COM7",
+      "description": "Standard Serial over Bluetooth link (COM7)",
+      "hwid": "BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\7&136714D5&1&000000000000_00000008"
+    },
+    {
+      "port": "COM8",
+      "description": "Standard Serial over Bluetooth link (COM8)",
+      "hwid": "BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&00010075_PID&A013\\7&136714D5&1&D039FAC800D8_C00000000"
+    },
+    {
+      "port": "COM9",
+      "description": "STMicroelectronics Virtual COM Port (COM9)",
+      "hwid": "USB VID:PID=0483:5740 SER=344634423132 LOCATION=1-5"
+    }
+  ],
+  "events": [
+    {
+      "phase": "initial",
+      "rx": {
+        "hex": "",
+        "text": ""
+      }
+    },
+    {
+      "command": "M115",
+      "rx": {
+        "hex": "",
+        "text": ""
+      }
+    },
+    {
+      "command": "M105",
+      "rx": {
+        "hex": "",
+        "text": ""
+      }
+    }
+  ],
+  "opened": true
+}
