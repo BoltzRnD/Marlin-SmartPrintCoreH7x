@@ -1,0 +1,9 @@
+{
+  "release": "jdk-21.0.13.1+2",
+  "source": "https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&image_type=jdk&os=windows",
+  "package": {
+    "name": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+    "link": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+    "checksum": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2"
+  }
+}

@@ -172,3 +172,10 @@ tags
 .aider*
 !.aiderignore
 .env
+
+# Local Android tools, caches and build output
+/tools/android/
+/android-app/.gradle/
+/android-app/**/build/
+/android-app/local.properties
+/android-app/.signing/

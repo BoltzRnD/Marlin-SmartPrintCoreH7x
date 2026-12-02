@@ -25,3 +25,15 @@ Initial scope (M1-M2): inspect existing heater output control and build SmartPri
 - [x] T5.3 Archive diagnostics/build results, update manuals and commit; report any hardware verification still required.
 - [x] T5.4 Install the USB-enabled build and verify M115/M105 replies on the physical board (user confirmed flashing; live replies verified).
 - [x] T5.5 Investigate persistent silence after user-confirmed flashing: capture startup and trace USB/runtime pin ownership.
+
+## M6 - PW-Link firmware and wiring MVP
+- [x] T6.1 Confirm documented bridge transport, baud rate and UART wiring; record architecture and implementation plan.
+- [x] T6.2 Configure compatible UART2 baud while retaining USB and digital solenoids; build and archive firmware.
+
+## M7 - Android sequence-control MVP
+- [x] T7.1 Build a simple Android screen with Wi-Fi connection, three linked slider/text controls (0-10 seconds) and Trigger.
+- [x] T7.2 Implement UDP handshake, complete onboard-timed S0/X/OFF/Y/S1/Z/OFF macro and completion reporting; prevent duplicate triggers.
+
+## M8 - Build, validation and delivery
+- [ ] T8.1 Test sequence boundaries/order and UDP communication using a simulated bridge; compile an installable APK and inspect the UI where tooling permits.
+- [ ] T8.2 Archive all attempts/results, update user/build/developer/run manuals, commit feature groups and report physical hardware checks separately.

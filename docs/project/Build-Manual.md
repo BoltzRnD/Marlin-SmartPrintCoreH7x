@@ -20,3 +20,5 @@ Dependency recovery for iteration 02 is recorded in dependency-repair.log and de
 Latest build: iteration 2026-12-02-02 attempt 03 passed; flash 240072 bytes (45.8%), RAM 34548 bytes (6.0%). BIN/ELF and the intact TMC source ZIP are preserved in that iteration's artifacts folder.
 
 USB correction: use records/heater-build/2026-12-02-03/artifacts/firmware.bin. Build passed with native USB plus UART2, flash 241316 bytes (46.0%), RAM 34752 bytes (6.0%). Previous iteration 02 did not enable USB G-code routing. The new image has not been flashed or verified on COM9.
+
+PW-Link firmware: records/pwlink-android/2026-12-02-01/artifacts/firmware.bin (UART2 57600 + USB; PA10 USB-ID conflict removed). Build passed. This new image still requires flashing before the bridge's serial baud matches.

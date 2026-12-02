@@ -1,0 +1,35 @@
+diff --git a/Marlin/Configuration.h b/Marlin/Configuration.h
+index 23b8534b9c..61e33073bb 100644
+--- a/Marlin/Configuration.h
++++ b/Marlin/Configuration.h
+@@ -94,7 +94,7 @@
+  *
+  * :[2400, 9600, 19200, 38400, 57600, 115200, 250000, 500000, 1000000]
+  */
+-#define BAUDRATE 250000
++#define BAUDRATE 57600 // CUAV PW-Link UART2 bridge (documented default serial rate).
+ 
+ //#define BAUD_RATE_GCODE     // Enable G-code M575 to set the baud rate
+ 
+@@ -104,7 +104,7 @@
+  * :[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  */
+ #define SERIAL_PORT_2 -1 // Native USB CDC G-code, alongside the existing UART2 interface.
+-//#define BAUDRATE_2 250000   // :[2400, 9600, 19200, 38400, 57600, 115200, 250000, 500000, 1000000] Enable to override BAUDRATE
++#define BAUDRATE_2 250000 // Retain the tested native USB terminal setting (CDC baud is virtual).
+ 
+ /**
+  * Select a third serial port on the board to use for communication with the host.
+diff --git a/buildroot/share/PlatformIO/variants/MARLIN_H723ZE/PeripheralPins.c b/buildroot/share/PlatformIO/variants/MARLIN_H723ZE/PeripheralPins.c
+index 70048173e7..f746b33732 100644
+--- a/buildroot/share/PlatformIO/variants/MARLIN_H723ZE/PeripheralPins.c
++++ b/buildroot/share/PlatformIO/variants/MARLIN_H723ZE/PeripheralPins.c
+@@ -622,7 +622,7 @@ WEAK const PinMap PinMap_USB_OTG_HS[] = {
+ #ifdef USE_USB_HS_IN_FS
+   {PA_8,   USB_OTG_HS, STM_PIN_DATA(STM_MODE_AF_PP, GPIO_PULLUP, GPIO_AF10_OTG1_HS)}, // USB_OTG_HS_SOF
+   {PA_9,   USB_OTG_HS, STM_PIN_DATA(STM_MODE_INPUT, GPIO_NOPULL, GPIO_AF_NONE)}, // USB_OTG_HS_VBUS
+-  {PA_10,  USB_OTG_HS, STM_PIN_DATA(STM_MODE_AF_OD, GPIO_PULLUP, GPIO_AF10_OTG1_HS)}, // USB_OTG_HS_ID
++  // Device-only USB does not need ID. PA10 is reserved for the SOL0 digital output.
+   {PA_11,  USB_OTG_HS, STM_PIN_DATA(STM_MODE_AF_PP, GPIO_PULLUP, GPIO_AF_NONE)}, // USB_OTG_HS_DM
+   {PA_12,  USB_OTG_HS, STM_PIN_DATA(STM_MODE_AF_PP, GPIO_PULLUP, GPIO_AF_NONE)}, // USB_OTG_HS_DP
+ #else
