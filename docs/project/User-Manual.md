@@ -33,7 +33,7 @@ Use M380/M381 for these ports. M104/M109, M141/M191 and M106/M107 no longer cont
 
 The bed on PB0 retains its previous heater control. Hotend/chamber temperature sensors are disabled; the E motor remains configured. Marlin removes cold-extrusion protection when there is no hotend.
 
-These manual outputs are not automatically turned off by the existing M112 heater/stepper shutdown or a host disconnect. Send the three OFF commands before a normal shutdown; after an emergency halt, G-code cannot be relied upon to turn them off. Use the board's power removal for emergency de-energization.
+In the earlier non-PWM build, these manual outputs are not automatically turned off by M112 heater/stepper shutdown or a host disconnect. Send the three OFF commands before a normal shutdown; after an emergency halt, G-code cannot be relied upon to turn them off. Use the board's power removal for emergency de-energization.
 
 Commands and source configuration are verified in the build archive. Physical output levels, wiring polarity and timing have not been tested on hardware. The previous firmware inspection is preserved under records/heater-build/2026-12-02-01; current solenoid iteration is 2026-12-02-02.
 
@@ -42,3 +42,15 @@ Commands and source configuration are verified in the build archive. Physical ou
 Use the USB-enabled firmware from records/heater-build/2026-12-02-03 after it is flashed. Select the STMicroelectronics USB COM port (COM9 at diagnosis), 250000 baud, no flow control, and newline termination. Test with M115; a working link returns firmware information and ok. M105 queries temperatures. USB and the retained UART2 interface accept the same solenoid commands listed above.
 
 USB communication verified on the actual board on 2026-12-02: COM9, 250000 baud, 8N1, no flow control, DTR enabled; LF or CRLF. M115 and M105 returned valid replies. Close other serial monitors before opening the port.
+
+## PC0 PWM sequence build
+
+Use records/pwm-input/2026-12-02-02/artifacts/firmware.bin after building/flashing. X-endstop signal PC0 is now the PWM input; X homing and G28 are unavailable in this build. Y/PC1 and Z/PC2 are not reassigned. USB and UART2 stay enabled. SOL0/PA10, SOL1/PE1 and SOL2/PB11 remain digital ON/OFF outputs.
+
+Use a standard approximately 50 Hz servo PWM output from ArduPilot (not DShot). A 1000 us command arms; a 2000 us command triggers. Three consecutive valid pulses are required for each. Full cycle: S0 ON for 2 seconds, S0 OFF and wait 2 seconds, S1 ON for 2 seconds, S1 OFF. Holding high never repeats. After completion, command low again before the next high. A low command during the sequence does not queue another run. Keep PWM present throughout the sequence.
+
+Valid pulse range: 900-2100 us; accepted period: 10000-30000 us. Low threshold <=1200 us; high threshold >=1800 us; middle pulses do not trigger. Invalid pulses, loss of valid pulses for over 250 ms, detected dropped capture samples, or firmware stop abort the PWM run and turn S0/S1 OFF. S2 is unaffected. Startup requires low first.
+
+Board electrical interface is not verified from a schematic. Confirm signal voltage, connector pinout and input conditioning before connecting. Use a verified compatible 3.3 V logic signal and shared GND; do not put the servo rail supply on PC0. Do the first input checks with solenoid loads disconnected. M119 over USB reports last width/period/age, armed flag and stage (0=idle, 1=S0, 2=wait, 3=S1). No received edges reports age 4294967295. M119 is read-only.
+
+M380/M381 remain available. A manual solenoid command cancels an active PWM sequence, switches S0/S1 off, then applies the requested command; a new low/high is required to retrigger. While idle, manual solenoid commands retain independent output behavior. Do not run the Android macro and PWM trigger simultaneously. M112/stop in this build turn S0/S1 off; S2 still requires its own off command or power removal. Manual idle outputs do not acquire a PWM-loss watchdog. Firmware timing is serviced by Marlin idle; long blocking operations can delay transitions and loss handling. Physical waveform and actuator timing are not yet tested.

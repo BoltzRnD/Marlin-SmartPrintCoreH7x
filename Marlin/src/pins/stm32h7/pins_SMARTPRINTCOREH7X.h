@@ -75,7 +75,12 @@
 
 
 // End Stops
-#define X_STOP_PIN PC0
+#if ENABLED(PWM_SOLENOID_TRIGGER)
+  #define PWM_SOLENOID_TRIGGER_PIN PC0
+  #define X_STOP_PIN -1 // PC0 belongs exclusively to PWM capture.
+#else
+  #define X_STOP_PIN PC0
+#endif
 #define Y_STOP_PIN PC1
 #define Z_STOP_PIN PC2
 

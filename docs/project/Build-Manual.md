@@ -22,3 +22,9 @@ Latest build: iteration 2026-12-02-02 attempt 03 passed; flash 240072 bytes (45.
 USB correction: use records/heater-build/2026-12-02-03/artifacts/firmware.bin. Build passed with native USB plus UART2, flash 241316 bytes (46.0%), RAM 34752 bytes (6.0%). Previous iteration 02 did not enable USB G-code routing. The new image has not been flashed or verified on COM9.
 
 PW-Link firmware: records/pwlink-android/2026-12-02-01/artifacts/firmware.bin (UART2 57600 + USB; PA10 USB-ID conflict removed). Build passed. This new image still requires flashing before the bridge's serial baud matches.
+
+## PC0 PWM sequence firmware
+
+Build the same STM32H743Vx_spc environment with the existing isolated paths shown above. The active libraries are now explicitly listed for this board in ini/stm32h7.ini; this prevents PlatformIO deleting dynamically discovered libraries before each build. An interrupted TMCStepper unpack can be repaired using the verified archived recovery script records/heater-build/2026-12-02-02/prepare_isolated_dependency.py under PlatformIO's Python environment. No dependency versions were intentionally changed.
+
+PWM state tests: compile records/pwm-input/2026-12-02-02/sequence_tests.cpp with arm-none-eabi-g++ -std=c++14 -Wall -Wextra -Werror -c. Its seven static assertions evaluate the actual production state machine. Archive the resulting object and compiler exit/log. Iteration02 contains the firmware build logs, tests, BIN/ELF, source inputs, patch and checksum manifest. Build success is separate from flashing and physical testing.

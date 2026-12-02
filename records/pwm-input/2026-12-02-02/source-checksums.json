@@ -1,0 +1,62 @@
+[
+  {
+    "path": "Marlin/Configuration.h",
+    "sha256": "eddfc7ae9622201842628e4de78435be915b47b48e538197470d01ab4ad29caf"
+  },
+  {
+    "path": "Marlin/Configuration_adv.h",
+    "sha256": "15d1e1e7b5b2f4249376f6715cc19c9e187cc04e0f50356151a29c76bbf7de47"
+  },
+  {
+    "path": "Marlin/src/MarlinCore.cpp",
+    "sha256": "f8706e4c4652924369ebb41b9b879f762fd6bf8db7275b06c2510895c403f798"
+  },
+  {
+    "path": "Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h",
+    "sha256": "30126f7cc681bd3b3f7af0ead3e238e1a5b8ae8806c170ae4a774bfd1d46ecc6"
+  },
+  {
+    "path": "Marlin/src/inc/SanityCheck.h",
+    "sha256": "1f8150e2d7975ee17277251cbe8dcb1c433e367b028d9669ca52ebf5c4a5d8c4"
+  },
+  {
+    "path": "Marlin/src/gcode/calibrate/G28.cpp",
+    "sha256": "8d8c0709133eafddc323fe8ede6ee10ff61c596d41fca8ad84c3b5b2e5d148b8"
+  },
+  {
+    "path": "Marlin/src/gcode/control/M380_M381.cpp",
+    "sha256": "34db6a7e1b147b5f13000397508c86652cd3d2b307494671caf088ab9ab1fcd5"
+  },
+  {
+    "path": "Marlin/src/gcode/host/M119.cpp",
+    "sha256": "7402a71050d2e09e4dae266b44536da4cdc399ac349ffb826e1448afe851dd78"
+  },
+  {
+    "path": "Marlin/src/feature/pwm_solenoid_sequence.h",
+    "sha256": "73ef85acfd1aa3420f65846054739146eb2c3850d86f6f187e9f46fb5d5f8090"
+  },
+  {
+    "path": "Marlin/src/feature/pwm_solenoid_trigger.h",
+    "sha256": "a2801c26538ececa7b7fdef04a8af9fbfbda77636ff17a84191e268a462c34d0"
+  },
+  {
+    "path": "Marlin/src/feature/pwm_solenoid_trigger.cpp",
+    "sha256": "fd02b686a6696e2c5f2cc317d5fb945ba1d73a6113c2819314db57a0c5addf81"
+  },
+  {
+    "path": "ini/features.ini",
+    "sha256": "052b1617c510f83ce3766f62e9ac8a1e785719ba592ee4b4a3711f09f5ac210c"
+  },
+  {
+    "path": "ini/stm32h7.ini",
+    "sha256": "96d6134de0fb8df8d12eaaf422641770c13a56912e1d5a15e16716b49d25130c"
+  },
+  {
+    "path": "platformio.ini",
+    "sha256": "999d3ce6da3705627f51ed0c27fe92376ccb0d5a57af208d2889a731d8f173d5"
+  },
+  {
+    "path": "buildroot/share/PlatformIO/variants/MARLIN_H723ZE/PeripheralPins.c",
+    "sha256": "67ff3ac248a8d9a77b67ad61bc63c2c9ac9abde009a54b5d038481f919dfe035"
+  }
+]

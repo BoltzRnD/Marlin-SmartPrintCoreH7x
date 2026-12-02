@@ -218,6 +218,11 @@
  *  Z   Home to the Z endstop
  */
 void GcodeSuite::G28() {
+  #if ENABLED(PWM_SOLENOID_TRIGGER)
+    SERIAL_ERROR_MSG("G28 disabled: X endstop PC0 is the PWM trigger input");
+    return;
+  #endif
+
   DEBUG_SECTION(log_G28, "G28", DEBUGGING(LEVELING));
   if (DEBUGGING(LEVELING)) log_machine_info();
 

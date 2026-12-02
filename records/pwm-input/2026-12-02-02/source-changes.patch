@@ -1,0 +1,204 @@
+diff --git a/Marlin/Configuration_adv.h b/Marlin/Configuration_adv.h
+index 83e810bc09..7773db91ea 100644
+--- a/Marlin/Configuration_adv.h
++++ b/Marlin/Configuration_adv.h
+@@ -927,6 +927,10 @@
+ // Board mapping: SOL0=PA10, SOL1=PE1, SOL2=PB11. No PWM or temperature control.
+ #define MANUAL_SOLENOID_CONTROL
+ 
++// PC0/X-endstop: 50Hz servo PWM triggers a one-shot 2s / 2s / 2s sequence.
++// 1000us arms, 2000us triggers; signal loss aborts. G28 is disabled in this mode.
++#define PWM_SOLENOID_TRIGGER
++
+ // @section homing
+ 
+ /**
+diff --git a/Marlin/src/MarlinCore.cpp b/Marlin/src/MarlinCore.cpp
+index f682545956..5120c59084 100644
+--- a/Marlin/src/MarlinCore.cpp
++++ b/Marlin/src/MarlinCore.cpp
+@@ -59,6 +59,9 @@
+ #include "gcode/queue.h"
+ 
+ #include "feature/pause.h"
++#if ENABLED(PWM_SOLENOID_TRIGGER)
++  #include "feature/pwm_solenoid_trigger.h"
++#endif
+ #include "sd/cardreader.h"
+ 
+ #include "lcd/marlinui.h"
+@@ -785,6 +788,10 @@ void idle(const bool no_stepper_sleep/*=false*/) {
+   // Return if setup() isn't completed
+   if (marlin_state == MarlinState::MF_INITIALIZING) goto IDLE_DONE;
+ 
++  #if ENABLED(PWM_SOLENOID_TRIGGER)
++    pwm_solenoid_trigger_tick();
++  #endif
++
+   // TODO: Still causing errors
+   TERN_(TOOL_SENSOR, (void)check_tool_sensor_stats(active_extruder, true));
+ 
+@@ -893,6 +900,7 @@ void idle(const bool no_stepper_sleep/*=false*/) {
+  * After this the machine will need to be reset.
+  */
+ void kill(FSTR_P const lcd_error/*=nullptr*/, FSTR_P const lcd_component/*=nullptr*/, const bool steppers_off/*=false*/) {
++  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel());
+   thermalManager.disable_all_heaters();
+ 
+   TERN_(HAS_CUTTER, cutter.kill()); // Full cutter shutdown including ISR control
+@@ -919,6 +927,7 @@ void kill(FSTR_P const lcd_error/*=nullptr*/, FSTR_P const lcd_component/*=nullp
+ }
+ 
+ void minkill(const bool steppers_off/*=false*/) {
++  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel());
+ 
+   // Wait a short time (allows messages to get out before shutting down.
+   for (int i = 1000; i--;) DELAY_US(600);
+@@ -965,6 +974,7 @@ void minkill(const bool steppers_off/*=false*/) {
+  * After a stop the machine may be resumed with M999
+  */
+ void stop() {
++  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel());
+   thermalManager.disable_all_heaters(); // 'unpause' taken care of in here
+ 
+   print_job_timer.stop();
+@@ -1687,6 +1697,10 @@ void setup() {
+     SETUP_RUN(ftMotion.init());
+   #endif
+ 
++  #if ENABLED(PWM_SOLENOID_TRIGGER)
++    SETUP_RUN(pwm_solenoid_trigger_init());
++  #endif
++
+   marlin_state = MarlinState::MF_RUNNING;
+ 
+   #ifdef STARTUP_TUNE
+diff --git a/Marlin/src/gcode/calibrate/G28.cpp b/Marlin/src/gcode/calibrate/G28.cpp
+index ac90756ded..42b26362e7 100644
+--- a/Marlin/src/gcode/calibrate/G28.cpp
++++ b/Marlin/src/gcode/calibrate/G28.cpp
+@@ -218,6 +218,11 @@
+  *  Z   Home to the Z endstop
+  */
+ void GcodeSuite::G28() {
++  #if ENABLED(PWM_SOLENOID_TRIGGER)
++    SERIAL_ERROR_MSG("G28 disabled: X endstop PC0 is the PWM trigger input");
++    return;
++  #endif
++
+   DEBUG_SECTION(log_G28, "G28", DEBUGGING(LEVELING));
+   if (DEBUGGING(LEVELING)) log_machine_info();
+ 
+diff --git a/Marlin/src/gcode/control/M380_M381.cpp b/Marlin/src/gcode/control/M380_M381.cpp
+index 20d24484ed..a79a9e3623 100644
+--- a/Marlin/src/gcode/control/M380_M381.cpp
++++ b/Marlin/src/gcode/control/M380_M381.cpp
+@@ -26,6 +26,9 @@
+ 
+ #include "../gcode.h"
+ #include "../../feature/solenoid.h"
++#if ENABLED(PWM_SOLENOID_TRIGGER)
++  #include "../../feature/pwm_solenoid_trigger.h"
++#endif
+ #include "../../module/motion.h"
+ 
+ /**
+@@ -34,6 +37,7 @@
+  *   S<index> to specify a solenoid (Requires MANUAL_SOLENOID_CONTROL)
+  */
+ void GcodeSuite::M380() {
++  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel(false));
+   #if ENABLED(MANUAL_SOLENOID_CONTROL)
+     enable_solenoid(parser.intval('S', active_extruder));
+   #else
+@@ -46,6 +50,7 @@ void GcodeSuite::M380() {
+  *       Disable selected/active solenoid if MANUAL_SOLENOID_CONTROL
+  */
+ void GcodeSuite::M381() {
++  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel(false));
+   #if ENABLED(MANUAL_SOLENOID_CONTROL)
+     disable_solenoid(parser.intval('S', active_extruder));
+   #else
+diff --git a/Marlin/src/gcode/host/M119.cpp b/Marlin/src/gcode/host/M119.cpp
+index f0066bddff..a680a4579b 100644
+--- a/Marlin/src/gcode/host/M119.cpp
++++ b/Marlin/src/gcode/host/M119.cpp
+@@ -22,6 +22,9 @@
+ 
+ #include "../gcode.h"
+ #include "../../module/endstops.h"
++#if ENABLED(PWM_SOLENOID_TRIGGER)
++  #include "../../feature/pwm_solenoid_trigger.h"
++#endif
+ 
+ /**
+  * M119: Output endstop states to serial output
+@@ -29,5 +32,6 @@
+ void GcodeSuite::M119() {
+ 
+   endstops.report_states();
++  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_report());
+ 
+ }
+diff --git a/Marlin/src/inc/SanityCheck.h b/Marlin/src/inc/SanityCheck.h
+index e5126c1d1b..225c4e753d 100644
+--- a/Marlin/src/inc/SanityCheck.h
++++ b/Marlin/src/inc/SanityCheck.h
+@@ -2485,9 +2485,9 @@ static_assert(NUM_SERVOS <= NUM_SERVO_PLUGS, "NUM_SERVOS (or some servo index) i
+  */
+ #if !IS_SCARA
+   // Delta and Cartesian require some kind of endstop
+-  #if   X_HOME_TO_MIN && !HAS_X_MIN_STATE
++  #if   X_HOME_TO_MIN && !HAS_X_MIN_STATE && DISABLED(PWM_SOLENOID_TRIGGER)
+     #error "X_MIN_PIN, X_STOP_PIN, or X_SPI_SENSORLESS is required for X axis homing."
+-  #elif X_HOME_TO_MAX && !HAS_X_MAX_STATE
++  #elif X_HOME_TO_MAX && !HAS_X_MAX_STATE && DISABLED(PWM_SOLENOID_TRIGGER)
+     #error "X_MAX_PIN, X_STOP_PIN, or X_SPI_SENSORLESS is required for X axis homing."
+   #elif Y_HOME_TO_MIN && !HAS_Y_MIN_STATE
+     #error "Y_MIN_PIN, Y_STOP_PIN, or Y_SPI_SENSORLESS is required for Y axis homing."
+diff --git a/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h b/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h
+index c888aa07c3..9f44d21827 100644
+--- a/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h
++++ b/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h
+@@ -75,7 +75,12 @@
+ 
+ 
+ // End Stops
+-#define X_STOP_PIN PC0
++#if ENABLED(PWM_SOLENOID_TRIGGER)
++  #define PWM_SOLENOID_TRIGGER_PIN PC0
++  #define X_STOP_PIN -1 // PC0 belongs exclusively to PWM capture.
++#else
++  #define X_STOP_PIN PC0
++#endif
+ #define Y_STOP_PIN PC1
+ #define Z_STOP_PIN PC2
+ 
+diff --git a/ini/features.ini b/ini/features.ini
+index b2e9d6884e..6fcd705744 100644
+--- a/ini/features.ini
++++ b/ini/features.ini
+@@ -263,6 +263,7 @@ POWER_LOSS_RECOVERY                    = build_src_filter=+<src/feature/powerlos
+ HAS_PTC                                = build_src_filter=+<src/feature/probe_temp_comp.cpp> +<src/gcode/calibrate/G76_M871.cpp>
+ HAS_FILAMENT_SENSOR                    = build_src_filter=+<src/feature/runout.cpp> +<src/gcode/feature/runout>
+ (EXT|MANUAL)_SOLENOID.*                = build_src_filter=+<src/feature/solenoid.cpp> +<src/gcode/control/M380_M381.cpp>
++PWM_SOLENOID_TRIGGER                  = build_src_filter=+<src/feature/pwm_solenoid_trigger.cpp>
+ MK2_MULTIPLEXER                        = build_src_filter=+<src/feature/snmm.cpp>
+ HAS_CUTTER                             = build_src_filter=+<src/feature/spindle_laser.cpp> +<src/gcode/control/M3-M5.cpp>
+ HAS_DRIVER_SAFE_POWER_PROTECT          = build_src_filter=+<src/feature/stepper_driver_safety.cpp>
+diff --git a/ini/stm32h7.ini b/ini/stm32h7.ini
+index 0149b3b354..3c4f79c42b 100644
+--- a/ini/stm32h7.ini
++++ b/ini/stm32h7.ini
+@@ -142,6 +142,11 @@ board                       = marlin_STM32H723ZG
+ # Boltz R&D SmartPrintCoreH7x (STM32H723VG ARM Cortex-M7)
+ #
+ [env:STM32H743Vx_spc]
++; Keep active dependencies declared before Marlin feature scanning, so PlatformIO
++; does not delete and reinstall them on every invocation.
++lib_deps                    = TMCStepper=https://github.com/MarlinFirmware/TMCStepper/archive/marlin-2.1.3.x.zip
++                              adafruit/Adafruit NeoPixel@~1.12.3
++                              marlinfirmware/U8glib-HAL@0.5.4
+ extends                     = stm32_variant
+ board                       = marlin_STM32H723ZE
+ platform                    = ststm32@15.4.1

@@ -1,0 +1,127 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 13,
+    "sha256": "c270f7ac8405294c7f3c7804acae937390de2e94e2d38fb457c514615ef6ac78"
+  },
+  {
+    "path": "artifacts/firmware.bin",
+    "bytes": 241028,
+    "sha256": "6ed753fe91ffd6f3be75fd560507e8e791d8b62ad42664d39fabc8e4d99a0a64"
+  },
+  {
+    "path": "artifacts/firmware.elf",
+    "bytes": 26178516,
+    "sha256": "980803a229b908b82377118aba638ddd9ecb677eb80a0154fe5ea38423c4ea82"
+  },
+  {
+    "path": "artifacts/sequence_tests.o",
+    "bytes": 768,
+    "sha256": "d2c393bbd931168caf07e60a41d6363dc9d3f0429f4bdc41a79d960a2426509a"
+  },
+  {
+    "path": "artifacts/source-inputs.zip",
+    "bytes": 205595,
+    "sha256": "675cf17c0877046c7834c9ff09bc4b5a832bc5d1a84505d97f563ef96f0806ce"
+  },
+  {
+    "path": "build-attempt-01.log",
+    "bytes": 1950,
+    "sha256": "d88fd0a252d6344f7a95a2bc6d6f61ec36238129f236995dafcbacffa913bf01"
+  },
+  {
+    "path": "build-attempt-02.log",
+    "bytes": 1950,
+    "sha256": "d88fd0a252d6344f7a95a2bc6d6f61ec36238129f236995dafcbacffa913bf01"
+  },
+  {
+    "path": "build-attempt-03.log",
+    "bytes": 1950,
+    "sha256": "d88fd0a252d6344f7a95a2bc6d6f61ec36238129f236995dafcbacffa913bf01"
+  },
+  {
+    "path": "build-attempt-04.log",
+    "bytes": 117454,
+    "sha256": "fec2d30d6caa254e59fd9e85320de9b205235b9e048143b701eeee79bb26cac3"
+  },
+  {
+    "path": "build-attempt-05.log",
+    "bytes": 110594,
+    "sha256": "a95870b32337392d4ff8d00ddb83d48156fdf0b7ef29e2bdcda5f94fb2e1089c"
+  },
+  {
+    "path": "build-final-confirmation.log",
+    "bytes": 5104,
+    "sha256": "5db8f4d04a470059dd3e4691e8bba94bb8fd92aa3db21036a5ade2d31c8f8147"
+  },
+  {
+    "path": "build-final-exit-code.txt",
+    "bytes": 3,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "dependency-recovery-02.log",
+    "bytes": 656,
+    "sha256": "9bd07e4afbe9ec8e5815b33a12ab1a0399c5188ca9ef09635cdc6ce19a40af21"
+  },
+  {
+    "path": "dependency-recovery-03.log",
+    "bytes": 656,
+    "sha256": "9bd07e4afbe9ec8e5815b33a12ab1a0399c5188ca9ef09635cdc6ce19a40af21"
+  },
+  {
+    "path": "dependency-recovery.log",
+    "bytes": 656,
+    "sha256": "9bd07e4afbe9ec8e5815b33a12ab1a0399c5188ca9ef09635cdc6ce19a40af21"
+  },
+  {
+    "path": "journal.md",
+    "bytes": 2345,
+    "sha256": "f1535394c54404fad25c3c61a847b06c678c6d76ca93e6241524659ee26476e9"
+  },
+  {
+    "path": "linked-symbols.txt",
+    "bytes": 279,
+    "sha256": "0eee31f902da7fdfb1577a334832e94d065f4880b006f8772d6d4e4818962dd0"
+  },
+  {
+    "path": "result.md",
+    "bytes": 1489,
+    "sha256": "b49f9752b622d9a96298145c291d175beb6894628d8f4b8cf0cd6e6988dedc41"
+  },
+  {
+    "path": "sequence-tests-attempt-01.log",
+    "bytes": 1414,
+    "sha256": "0ed9c9587bbf62577ebfc7ac622395b3d1617a63bbdb64e09989f7a3270bb3fc"
+  },
+  {
+    "path": "sequence-tests-attempt-02.log",
+    "bytes": 23,
+    "sha256": "5b2a2037d5d6ce8f06976ffc6aa74daa2edb16257dfafd733d8a5158ca67868f"
+  },
+  {
+    "path": "sequence-tests-attempt-03.log",
+    "bytes": 23,
+    "sha256": "5b2a2037d5d6ce8f06976ffc6aa74daa2edb16257dfafd733d8a5158ca67868f"
+  },
+  {
+    "path": "sequence_tests.cpp",
+    "bytes": 3965,
+    "sha256": "f63ed9b99211edc04f1d99c3c98dedd100afd91e42bcb48176ed7c779e6fb56c"
+  },
+  {
+    "path": "source-base-revision.txt",
+    "bytes": 41,
+    "sha256": "1f08fed83cdf27bef3ee30787cd1c76d129ad019c934452d1dfe2b89f0482dd4"
+  },
+  {
+    "path": "source-changes.patch",
+    "bytes": 8042,
+    "sha256": "20cce6bfcc2cccb506ecb73ac138a1656598f1af0e76d2044403dbbaa415ffb1"
+  },
+  {
+    "path": "source-checksums.json",
+    "bytes": 2141,
+    "sha256": "3282b23fd84b35d64cae1cbea4cf13e3a0e74ff48ec45dd9a8da8611828c952a"
+  }
+]

@@ -59,6 +59,9 @@
 #include "gcode/queue.h"
 
 #include "feature/pause.h"
+#if ENABLED(PWM_SOLENOID_TRIGGER)
+  #include "feature/pwm_solenoid_trigger.h"
+#endif
 #include "sd/cardreader.h"
 
 #include "lcd/marlinui.h"
@@ -785,6 +788,10 @@ void idle(const bool no_stepper_sleep/*=false*/) {
   // Return if setup() isn't completed
   if (marlin_state == MarlinState::MF_INITIALIZING) goto IDLE_DONE;
 
+  #if ENABLED(PWM_SOLENOID_TRIGGER)
+    pwm_solenoid_trigger_tick();
+  #endif
+
   // TODO: Still causing errors
   TERN_(TOOL_SENSOR, (void)check_tool_sensor_stats(active_extruder, true));
 
@@ -893,6 +900,7 @@ void idle(const bool no_stepper_sleep/*=false*/) {
  * After this the machine will need to be reset.
  */
 void kill(FSTR_P const lcd_error/*=nullptr*/, FSTR_P const lcd_component/*=nullptr*/, const bool steppers_off/*=false*/) {
+  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel());
   thermalManager.disable_all_heaters();
 
   TERN_(HAS_CUTTER, cutter.kill()); // Full cutter shutdown including ISR control
@@ -919,6 +927,7 @@ void kill(FSTR_P const lcd_error/*=nullptr*/, FSTR_P const lcd_component/*=nullp
 }
 
 void minkill(const bool steppers_off/*=false*/) {
+  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel());
 
   // Wait a short time (allows messages to get out before shutting down.
   for (int i = 1000; i--;) DELAY_US(600);
@@ -965,6 +974,7 @@ void minkill(const bool steppers_off/*=false*/) {
  * After a stop the machine may be resumed with M999
  */
 void stop() {
+  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel());
   thermalManager.disable_all_heaters(); // 'unpause' taken care of in here
 
   print_job_timer.stop();
@@ -1685,6 +1695,10 @@ void setup() {
 
   #if ENABLED(FT_MOTION)
     SETUP_RUN(ftMotion.init());
+  #endif
+
+  #if ENABLED(PWM_SOLENOID_TRIGGER)
+    SETUP_RUN(pwm_solenoid_trigger_init());
   #endif
 
   marlin_state = MarlinState::MF_RUNNING;

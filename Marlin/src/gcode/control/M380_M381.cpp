@@ -26,6 +26,9 @@
 
 #include "../gcode.h"
 #include "../../feature/solenoid.h"
+#if ENABLED(PWM_SOLENOID_TRIGGER)
+  #include "../../feature/pwm_solenoid_trigger.h"
+#endif
 #include "../../module/motion.h"
 
 /**
@@ -34,6 +37,7 @@
  *   S<index> to specify a solenoid (Requires MANUAL_SOLENOID_CONTROL)
  */
 void GcodeSuite::M380() {
+  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel(false));
   #if ENABLED(MANUAL_SOLENOID_CONTROL)
     enable_solenoid(parser.intval('S', active_extruder));
   #else
@@ -46,6 +50,7 @@ void GcodeSuite::M380() {
  *       Disable selected/active solenoid if MANUAL_SOLENOID_CONTROL
  */
 void GcodeSuite::M381() {
+  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_cancel(false));
   #if ENABLED(MANUAL_SOLENOID_CONTROL)
     disable_solenoid(parser.intval('S', active_extruder));
   #else

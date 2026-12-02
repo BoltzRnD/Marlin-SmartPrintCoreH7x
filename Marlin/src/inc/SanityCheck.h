@@ -2485,9 +2485,9 @@ static_assert(NUM_SERVOS <= NUM_SERVO_PLUGS, "NUM_SERVOS (or some servo index) i
  */
 #if !IS_SCARA
   // Delta and Cartesian require some kind of endstop
-  #if   X_HOME_TO_MIN && !HAS_X_MIN_STATE
+  #if   X_HOME_TO_MIN && !HAS_X_MIN_STATE && DISABLED(PWM_SOLENOID_TRIGGER)
     #error "X_MIN_PIN, X_STOP_PIN, or X_SPI_SENSORLESS is required for X axis homing."
-  #elif X_HOME_TO_MAX && !HAS_X_MAX_STATE
+  #elif X_HOME_TO_MAX && !HAS_X_MAX_STATE && DISABLED(PWM_SOLENOID_TRIGGER)
     #error "X_MAX_PIN, X_STOP_PIN, or X_SPI_SENSORLESS is required for X axis homing."
   #elif Y_HOME_TO_MIN && !HAS_Y_MIN_STATE
     #error "Y_MIN_PIN, Y_STOP_PIN, or Y_SPI_SENSORLESS is required for Y axis homing."

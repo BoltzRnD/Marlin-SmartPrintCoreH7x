@@ -927,6 +927,10 @@
 // Board mapping: SOL0=PA10, SOL1=PE1, SOL2=PB11. No PWM or temperature control.
 #define MANUAL_SOLENOID_CONTROL
 
+// PC0/X-endstop: 50Hz servo PWM triggers a one-shot 2s / 2s / 2s sequence.
+// 1000us arms, 2000us triggers; signal loss aborts. G28 is disabled in this mode.
+#define PWM_SOLENOID_TRIGGER
+
 // @section homing
 
 /**

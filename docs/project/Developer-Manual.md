@@ -10,7 +10,7 @@ Keep the architecture fixed without user consent. Complete Project-Tasklist.md s
 - SOL0=PA10, SOL1=PE1, SOL2=PB11 in the board pins header. BOARD_PREINIT drives all three LOW in push-pull GPIO output mode.
 - Remove FAN3, HEATER_0 and HEATER_CHAMBER assignments. TEMP_SENSOR_0=0 means HOTENDS=0 in this Marlin version while EXTRUDERS=1 preserves its motor. TEMP_SENSOR_CHAMBER=0 and disabled CHAMBER_FAN remove chamber ownership. PIDTEMP is disabled explicitly.
 - Native solenoid.cpp uses OUT_WRITE with HIGH/LOW; STM32 fastio.h sets GPIO OUTPUT and writes the BSRR register. It does not call PWM functions.
-- M380/M381 use S as a zero-based solenoid index. Bare M381 is not all-off under MANUAL_SOLENOID_CONTROL. These outputs remain latched through host disconnects and are not shut off by existing M112 heater handling.
+- M380/M381 use S as a zero-based solenoid index. Bare M381 is not all-off under MANUAL_SOLENOID_CONTROL. In the earlier non-PWM build these outputs remain latched through host disconnects and are not shut off by existing M112 heater handling.
 - The bed PB0 control is retained. Direct-pin M42 control stays disabled.
 
 Validation is in records/heater-build/2026-12-02-02: compiler macro dump, validation script/result, diff, build log, binaries and SHA256 manifest. No hardware tests are represented as passing.
@@ -18,3 +18,9 @@ Validation is in records/heater-build/2026-12-02-02: compiler macro dump, valida
 ## Native USB routing
 
 SERIAL_PORT=2 selects hardware UART2, not native USB. SERIAL_PORT_2=-1 enables USB CDC as the second G-code interface. STM32 HAL.h maps that configuration to MYSERIAL2=MSerialUSB. Windows USB enumeration alone does not prove Marlin routes G-code through USB. Probe with read-only M115/M105 and preserve raw responses. Do not change solenoid states to test serial communications.
+
+## PC0 input implementation
+
+PWM_SOLENOID_TRIGGER in Configuration_adv.h reserves PC0, sets X_STOP_PIN=-1, exempts only the X endstop availability check, and rejects G28 before any motion. Do not remove the G28 guard while that exemption is enabled. The feature module captures CHANGE edges via STM32 EXTI0 and micros(), with no solenoid writes or serial output in the ISR. Atomic snapshots feed pwm_solenoid_sequence.h, then the normal idle task applies stage changes with break-before-make. Unsigned arithmetic handles micros rollover. Missing capture samples cancel/disarm rather than asserting a consecutive pulse sequence.
+
+Manual M380/M381 cancel a running sequence before applying their command; stop/kill force S0/S1 off. S2 stays independent. PWM loss controls active PWM sequences, not idle USB manual outputs. The existing architecture baseline stays fixed; see Application-Architecture-PWM-Input.md for the user-approved extension. Static-assert tests compile the production state machine in C++14 and are preserved in iteration02. These do not validate connector electronics, ISR timing, waveform accuracy or physical solenoid switching.

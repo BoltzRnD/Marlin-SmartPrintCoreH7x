@@ -22,6 +22,9 @@
 
 #include "../gcode.h"
 #include "../../module/endstops.h"
+#if ENABLED(PWM_SOLENOID_TRIGGER)
+  #include "../../feature/pwm_solenoid_trigger.h"
+#endif
 
 /**
  * M119: Output endstop states to serial output
@@ -29,5 +32,6 @@
 void GcodeSuite::M119() {
 
   endstops.report_states();
+  TERN_(PWM_SOLENOID_TRIGGER, pwm_solenoid_trigger_report());
 
 }

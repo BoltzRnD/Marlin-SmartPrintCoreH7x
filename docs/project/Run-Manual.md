@@ -25,3 +25,9 @@ Verified 2026-12-02: after the user flashed iteration 03, live COM9 communicatio
 ## PW-Link UART connection
 
 For the PW-Link-compatible firmware, UART2/SBC_USART is 57600 baud, 8N1, with no hardware flow control. Connect PA2 TX to bridge RX, PA3 RX to bridge TX, GND together and the bridge's rated 5 V supply. Native USB remains available at the tested 250000 terminal setting. See records/pwlink-android/2026-12-02-01/integration-findings.md for wiring, sources and unverified hardware checks.
+
+## PC0 PWM input check
+
+First verify the connector signal circuit/voltage and disconnect solenoid loads. Flash the PWM build from records/pwm-input/2026-12-02-02/artifacts/firmware.bin. Keep USB at 250000, no flow control, DTR on. Send M115 to identify the running image and M119 for PWM width_us, period_us, age_us, armed and stage. Configure the chosen ArduPilot output for normal servo PWM at 50 Hz. Begin at 1000 us (armed=1 after three valid pulses). Verify the signal with M119 before any live actuator test. A subsequent 2000 us command starts the complete fixed 2/2/2-second sequence. Keep PWM running. Return to 1000 us after completion before retriggering. Disconnecting PWM during a run aborts S0/S1 after the 250 ms valid-signal timeout, subject to idle servicing latency. A static HIGH is not a valid trigger. Do not use G28 in this build.
+
+This procedure is documented, not a claim that physical testing has passed. No autopilot output pin or voltage has yet been identified/verified. Do not connect the servo power rail to the endstop signal.
