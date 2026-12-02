@@ -1,0 +1,26 @@
+diff --git a/.vscode/extensions.json b/.vscode/extensions.json
+index 52fe2a0bdb..f218689232 100644
+--- a/.vscode/extensions.json
++++ b/.vscode/extensions.json
+@@ -7,6 +7,7 @@
+     ],
+     "unwantedRecommendations": [
+         "ms-vscode-remote.remote-containers",
+-        "ms-vscode.cpptools-extension-pack"
++        "ms-vscode.cpptools-extension-pack",
++        "pioarduino.pioarduino-ide"
+     ]
+ }
+diff --git a/docs/project/Project-Tasklist.md b/docs/project/Project-Tasklist.md
+index ce77de5d51..bc5e5eca5f 100644
+--- a/docs/project/Project-Tasklist.md
++++ b/docs/project/Project-Tasklist.md
+@@ -18,3 +18,8 @@ Initial scope (M1-M2): inspect existing heater output control and build SmartPri
+ ## M4 - Solenoid firmware build
+ - [x] T4.1 Compile SmartPrintCoreH7x with the solenoid configuration.
+ - [x] T4.2 Archive inputs, validation, logs, artifacts and checksums; update manuals and commit.
++
++## M5 - USB COM9 communication (user requested)
++- [ ] T5.1 Identify COM9 and test read-only G-code communication; inspect serial routing.
++- [ ] T5.2 Correct USB serial routing if required and build the firmware.
++- [ ] T5.3 Archive diagnostics/build results, update manuals and commit; report any hardware verification still required.

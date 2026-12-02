@@ -1,0 +1,16 @@
+08009318 t _GLOBAL__sub_I_MSerialUSB
+08013c98 T GcodeSuite::M115()
+08011780 T GcodeSuite::M380()
+0801179a T GcodeSuite::M381()
+0800a938 W SerialBase<MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1> >::printFloat(double, unsigned char)
+0800a488 W SerialBase<MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1> >::printNumber_signed(long, PrintBase)
+08009d66 W SerialBase<MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1> >::printNumber_unsigned(unsigned long, PrintBase)
+08029238 W SerialBase<MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1> >::write(char const*)
+08029728 W SerialBase<MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1> >::println()
+080157c4 W MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1>::read(serial_index_t)
+0800a8f8 W MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1>::flush()
+08009d3c W MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1>::write(unsigned char)
+080157a4 W MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1>::available(serial_index_t)
+240012ac V gtn<MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1> >(MultiSerial<BaseSerial<MarlinSerial>, ForwardSerial<USBSerial>, (unsigned char)0, (unsigned char)1>*)::templateType
+24000770 B MSerialUSB
+240010c4 B multiSerial

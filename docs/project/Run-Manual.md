@@ -9,3 +9,13 @@ After installing this firmware, send each solenoid command from the serial G-cod
 Startup: firmware BOARD_PREINIT drives PA10, PE1 and PB11 LOW. Normal operation uses M380 S0/1/2 for ON and M381 S0/1/2 for OFF. Each output is independent. There is no automatic pulse timer. To shut down normally, send all three OFF commands before disconnecting.
 
 The native manual-solenoid feature does not participate in the existing M112 heater shutdown. Emergency de-energization requires cutting actuator power. This build has not been flashed or physically tested.
+
+## USB G-code connection (2026-12-02)
+
+The corrected USB build enables SERIAL_PORT_2=-1 for native USB CDC while retaining SERIAL_PORT=2 for the existing UART2 connection. Earlier archived builds did not route G-code through native USB, even though Windows could enumerate COM9.
+
+After flashing the corrected iteration 2026-12-02-03 firmware, reconnect the USB cable and select the board's STMicroelectronics Virtual COM Port (COM9 during diagnosis). Use 250000 baud, 8 data bits, no parity, 1 stop bit, no flow control and newline (LF or CRLF) command termination. Enable the terminal connection/DTR if available. Windows can assign a different COM number after reconnecting.
+
+Send M115 and expect FIRMWARE_NAME and an ok response. Send M105 to query configured temperatures. These commands do not actuate the solenoids. Close any other application holding the COM port before connecting.
+
+The pre-flash probes opened COM9 successfully with both DTR low and high but received no bytes. The diagnostic port was closed afterward. USB communication is not considered restored until the corrected image is installed and a response is received on the actual board.

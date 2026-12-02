@@ -18,3 +18,5 @@ This task does not upload firmware or test hardware. The existing MARLIN_DEV_MOD
 Dependency recovery for iteration 02 is recorded in dependency-repair.log and dependency-isolated-preparation.log. repair_dependency.py describes the first full ZIP repair; prepare_isolated_dependency.py describes the isolated source extraction (docs/examples omitted). The intact configured TMCStepper source ZIP is retained under iteration 02 artifacts. A successful build is separate from electrical validation.
 
 Latest build: iteration 2026-12-02-02 attempt 03 passed; flash 240072 bytes (45.8%), RAM 34548 bytes (6.0%). BIN/ELF and the intact TMC source ZIP are preserved in that iteration's artifacts folder.
+
+USB correction: use records/heater-build/2026-12-02-03/artifacts/firmware.bin. Build passed with native USB plus UART2, flash 241316 bytes (46.0%), RAM 34752 bytes (6.0%). Previous iteration 02 did not enable USB G-code routing. The new image has not been flashed or verified on COM9.

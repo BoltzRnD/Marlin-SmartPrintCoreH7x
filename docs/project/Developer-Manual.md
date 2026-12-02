@@ -14,3 +14,7 @@ Keep the architecture fixed without user consent. Complete Project-Tasklist.md s
 - The bed PB0 control is retained. Direct-pin M42 control stays disabled.
 
 Validation is in records/heater-build/2026-12-02-02: compiler macro dump, validation script/result, diff, build log, binaries and SHA256 manifest. No hardware tests are represented as passing.
+
+## Native USB routing
+
+SERIAL_PORT=2 selects hardware UART2, not native USB. SERIAL_PORT_2=-1 enables USB CDC as the second G-code interface. STM32 HAL.h maps that configuration to MYSERIAL2=MSerialUSB. Windows USB enumeration alone does not prove Marlin routes G-code through USB. Probe with read-only M115/M105 and preserve raw responses. Do not change solenoid states to test serial communications.

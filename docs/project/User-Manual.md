@@ -36,3 +36,7 @@ The bed on PB0 retains its previous heater control. Hotend/chamber temperature s
 These manual outputs are not automatically turned off by the existing M112 heater/stepper shutdown or a host disconnect. Send the three OFF commands before a normal shutdown; after an emergency halt, G-code cannot be relied upon to turn them off. Use the board's power removal for emergency de-energization.
 
 Commands and source configuration are verified in the build archive. Physical output levels, wiring polarity and timing have not been tested on hardware. The previous firmware inspection is preserved under records/heater-build/2026-12-02-01; current solenoid iteration is 2026-12-02-02.
+
+## USB console
+
+Use the USB-enabled firmware from records/heater-build/2026-12-02-03 after it is flashed. Select the STMicroelectronics USB COM port (COM9 at diagnosis), 250000 baud, no flow control, and newline termination. Test with M115; a working link returns firmware information and ok. M105 queries temperatures. USB and the retained UART2 interface accept the same solenoid commands listed above.

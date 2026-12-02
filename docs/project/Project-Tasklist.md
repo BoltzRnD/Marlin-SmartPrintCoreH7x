@@ -18,3 +18,8 @@ Initial scope (M1-M2): inspect existing heater output control and build SmartPri
 ## M4 - Solenoid firmware build
 - [x] T4.1 Compile SmartPrintCoreH7x with the solenoid configuration.
 - [x] T4.2 Archive inputs, validation, logs, artifacts and checksums; update manuals and commit.
+
+## M5 - USB COM9 communication (user requested)
+- [x] T5.1 Identify COM9 and test read-only G-code communication; inspect serial routing.
+- [x] T5.2 Correct USB serial routing if required and build the firmware.
+- [x] T5.3 Archive diagnostics/build results, update manuals and commit; report any hardware verification still required.
