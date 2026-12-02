@@ -1,0 +1,2 @@
+# Firmware/bootloader COM-number handling - 2026-12-02
+User reports different COM numbers across USB modes. Inspected current uploader.py: ports_to_try splits comma-separated explicit ports, and the main retry loop scans them. Windows does not expand COM* wildcards. Runtime function check under Windows platform selection passed COM9,COM10 -> both ports. Updated fixed build instructions and run manual. No firmware change or physical transfer test performed. Actual user's two COM numbers remain unspecified; examples are placeholders.
