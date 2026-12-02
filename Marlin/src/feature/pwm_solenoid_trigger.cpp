@@ -37,7 +37,9 @@ void pwm_solenoid_trigger_init() {
   disable_solenoid(0);
   disable_solenoid(1);
   sequence.reset();
-  SET_INPUT_PULLDOWN(PWM_SOLENOID_TRIGGER_PIN);
+  // FT_ha 5V tolerance requires both internal pulls disabled (DS13313 Rev5).
+  // Use external input bias if needed; verify the board connector circuit.
+  SET_INPUT(PWM_SOLENOID_TRIGGER_PIN);
   attachInterrupt(digitalPinToInterrupt(PWM_SOLENOID_TRIGGER_PIN), capture_edge, CHANGE);
   SERIAL_ECHOLNPGM("PWM PC0: 1000us arm, 2000us trigger, 2s/2s/2s, loss=OFF");
 }

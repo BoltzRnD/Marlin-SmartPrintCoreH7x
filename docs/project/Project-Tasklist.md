@@ -46,3 +46,4 @@ T8.2 physical status (2026-12-02): stock CUAV query identified from official HFl
 - [x] T9.2 Implement PC0 PWM capture and one-shot 2s/2s/2s sequence; release X endstop and reject homing while this mode is enabled.
 - [x] T9.3 Verify timing, rearming, invalid/lost signal handling and compile SmartPrintCoreH7x.
 - [x] T9.4 Archive build/source/results, update manuals and commit; physical input/actuator test remains separate.
+- [x] T9.5 Verify PC0 5V tolerance and firmware pull configuration; correct, rebuild and archive findings.

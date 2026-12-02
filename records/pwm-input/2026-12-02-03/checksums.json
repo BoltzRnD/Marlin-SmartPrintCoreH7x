@@ -1,0 +1,67 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 13,
+    "sha256": "c270f7ac8405294c7f3c7804acae937390de2e94e2d38fb457c514615ef6ac78"
+  },
+  {
+    "path": "artifacts/DS13313-Rev5.pdf",
+    "bytes": 3195081,
+    "sha256": "0a5bec4bfab75d44768e917943db1ffc8ebf7f291b6cdd2a17b8d1642e210492"
+  },
+  {
+    "path": "artifacts/firmware.bin",
+    "bytes": 241028,
+    "sha256": "76d8d46889bab83f84d8579d597d49e2cf8465fec942ed72357a6de7827b9fde"
+  },
+  {
+    "path": "artifacts/firmware.elf",
+    "bytes": 26178516,
+    "sha256": "707f8716ad5e47073095362407d7d5584dc19544342b9013c9d45dde299856a9"
+  },
+  {
+    "path": "artifacts/source-inputs-attempt01-partial.zip",
+    "bytes": 3720,
+    "sha256": "84f5f651dfd4fdce58cc284a1718387a3a3cc61c7df4385229f7154c8d30364d"
+  },
+  {
+    "path": "artifacts/source-inputs.zip",
+    "bytes": 8300,
+    "sha256": "ecad78e13f7e5984282f0dbc8b88119b243f89085f8466e099cc7684dac163e9"
+  },
+  {
+    "path": "build-exit-code.txt",
+    "bytes": 3,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "build.log",
+    "bytes": 5518,
+    "sha256": "7de4c6ab974af0057c1ca925c46e2dda0406b2126650c0688a10a6b02b822ec8"
+  },
+  {
+    "path": "datasheet-download.json",
+    "bytes": 196,
+    "sha256": "a9715f62e0790ee5a8b2ea0ec451bcc79cdd0d8de12f41494c6304e84905622c"
+  },
+  {
+    "path": "journal.md",
+    "bytes": 1976,
+    "sha256": "d57619c36dc9e1a5a5de10767071e1dd24c60af4aebe21a07ac4c667fc36d463"
+  },
+  {
+    "path": "result.md",
+    "bytes": 980,
+    "sha256": "a9e7e21e1f6243a04ed85affcb8e62d19ba08ca8b61bf43589bcae34c614d40f"
+  },
+  {
+    "path": "source-base-revision.txt",
+    "bytes": 41,
+    "sha256": "8da881648f742eb34e87f01af7a76fa56ce818b89bde6dc47b540f30789bb9aa"
+  },
+  {
+    "path": "source-changes.patch",
+    "bytes": 780,
+    "sha256": "97051cf14b026b5742f7ee7dc7d6ec0bcc33b58f2847e53f7b49ed9dcd119e4e"
+  }
+]

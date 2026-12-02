@@ -45,7 +45,7 @@ USB communication verified on the actual board on 2026-12-02: COM9, 250000 baud,
 
 ## PC0 PWM sequence build
 
-Use records/pwm-input/2026-12-02-02/artifacts/firmware.bin after building/flashing. X-endstop signal PC0 is now the PWM input; X homing and G28 are unavailable in this build. Y/PC1 and Z/PC2 are not reassigned. USB and UART2 stay enabled. SOL0/PA10, SOL1/PE1 and SOL2/PB11 remain digital ON/OFF outputs.
+Use records/pwm-input/2026-12-02-03/artifacts/firmware.bin after building/flashing. X-endstop signal PC0 is now the PWM input; X homing and G28 are unavailable in this build. Y/PC1 and Z/PC2 are not reassigned. USB and UART2 stay enabled. SOL0/PA10, SOL1/PE1 and SOL2/PB11 remain digital ON/OFF outputs.
 
 Use a standard approximately 50 Hz servo PWM output from ArduPilot (not DShot). A 1000 us command arms; a 2000 us command triggers. Three consecutive valid pulses are required for each. Full cycle: S0 ON for 2 seconds, S0 OFF and wait 2 seconds, S1 ON for 2 seconds, S1 OFF. Holding high never repeats. After completion, command low again before the next high. A low command during the sequence does not queue another run. Keep PWM present throughout the sequence.
 
@@ -54,3 +54,5 @@ Valid pulse range: 900-2100 us; accepted period: 10000-30000 us. Low threshold <
 Board electrical interface is not verified from a schematic. Confirm signal voltage, connector pinout and input conditioning before connecting. Use a verified compatible 3.3 V logic signal and shared GND; do not put the servo rail supply on PC0. Do the first input checks with solenoid loads disconnected. M119 over USB reports last width/period/age, armed flag and stage (0=idle, 1=S0, 2=wait, 3=S1). No received edges reports age 4294967295. M119 is read-only.
 
 M380/M381 remain available. A manual solenoid command cancels an active PWM sequence, switches S0/S1 off, then applies the requested command; a new low/high is required to retrigger. While idle, manual solenoid commands retain independent output behavior. Do not run the Android macro and PWM trigger simultaneously. M112/stop in this build turn S0/S1 off; S2 still requires its own off command or power removal. Manual idle outputs do not acquire a PWM-loss watchdog. Firmware timing is serviced by Marlin idle; long blocking operations can delay transitions and loss handling. Physical waveform and actuator timing are not yet tested.
+
+PC0 voltage check: ST DS13313 Rev5 lists PC0 as FT_ha, a 5V-tolerant digital I/O. Latest iteration03 disables both internal pulls, as required for an above-supply signal. Earlier iteration02 enabled an internal pulldown and is superseded for 5V use. Keep the controller powered while applying 5V; observe supply-dependent limits. Connector conditioning remains unverified. If no suitable board bias exists, use an external weak pulldown (e.g.47k to GND) after checking the circuit. This is a datasheet/source check, not a physical 5V test.
