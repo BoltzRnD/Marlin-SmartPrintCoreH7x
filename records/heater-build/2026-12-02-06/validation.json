@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "port": "COM9",
+  "baudrate": 250000,
+  "format": "8N1",
+  "flow_control": "none",
+  "dtr": true,
+  "rts": false,
+  "M115_replies": 12,
+  "M105_replies": 6,
+  "line_endings_verified": [
+    "LF",
+    "CRLF"
+  ],
+  "capture_completed": true,
+  "port_closed": true,
+  "actuator_commands_sent": false,
+  "reset_requested": false
+}

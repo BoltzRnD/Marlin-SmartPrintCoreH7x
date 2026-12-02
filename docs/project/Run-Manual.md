@@ -19,3 +19,5 @@ After flashing the corrected iteration 2026-12-02-03 firmware, reconnect the USB
 Send M115 and expect FIRMWARE_NAME and an ok response. Send M105 to query configured temperatures. These commands do not actuate the solenoids. Close any other application holding the COM port before connecting.
 
 The pre-flash probes opened COM9 successfully with both DTR low and high but received no bytes. The diagnostic port was closed afterward. USB communication is not considered restored until the corrected image is installed and a response is received on the actual board.
+
+Verified 2026-12-02: after the user flashed iteration 03, live COM9 communication passed with 12 M115 replies and 6 M105 replies, at 250000 baud, 8N1, no flow control, DTR on, RTS off. LF and CRLF both worked. The diagnostic closed COM9 afterward. See iteration 06 for the full raw/decoded capture.

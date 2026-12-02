@@ -40,3 +40,5 @@ Commands and source configuration are verified in the build archive. Physical ou
 ## USB console
 
 Use the USB-enabled firmware from records/heater-build/2026-12-02-03 after it is flashed. Select the STMicroelectronics USB COM port (COM9 at diagnosis), 250000 baud, no flow control, and newline termination. Test with M115; a working link returns firmware information and ok. M105 queries temperatures. USB and the retained UART2 interface accept the same solenoid commands listed above.
+
+USB communication verified on the actual board on 2026-12-02: COM9, 250000 baud, 8N1, no flow control, DTR enabled; LF or CRLF. M115 and M105 returned valid replies. Close other serial monitors before opening the port.
