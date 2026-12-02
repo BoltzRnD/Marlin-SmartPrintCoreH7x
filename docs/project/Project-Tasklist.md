@@ -35,5 +35,8 @@ Initial scope (M1-M2): inspect existing heater output control and build SmartPri
 - [x] T7.2 Implement UDP handshake, complete onboard-timed S0/X/OFF/Y/S1/Z/OFF macro and completion reporting; prevent duplicate triggers.
 
 ## M8 - Build, validation and delivery
-- [ ] T8.1 Test sequence boundaries/order and UDP communication using a simulated bridge; compile an installable APK and inspect the UI where tooling permits.
+- [x] T8.1 Test sequence boundaries/order and UDP communication using a simulated bridge; compile an installable APK and inspect the UI where tooling permits.
 - [ ] T8.2 Archive all attempts/results, update user/build/developer/run manuals, commit feature groups and report physical hardware checks separately.
+
+T8.2 physical status (2026-12-02): stock CUAV query identified from official HFlight; two Wi-Fi-bound query attempts received no reply. Android/PC module-only loopback also received no data. Archived iterations06/07; physical controller Wi-Fi handshake and actuator sequence remain unverified.
+

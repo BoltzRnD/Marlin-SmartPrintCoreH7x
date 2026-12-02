@@ -26,6 +26,25 @@ public final class BridgeClient implements AutoCloseable {
     private String pending, activeId;
     private long completionDeadline;
     private int peerPort;
+    private boolean loopbackProbe;
+    private boolean stockQuery;
+    public void setStockQuery(boolean enabled) { stockQuery = enabled; }
+
+    public void setLoopbackProbe(boolean enabled) { loopbackProbe = enabled; }
+
+    private void sendHeartbeat(int port) throws IOException {
+        byte[] frame = {(byte)254,9,0,(byte)255,(byte)190,0,0,0,0,0,6,8,0,4,3,0,0};
+        int crc = 65535;
+        for (int i = 1; i <= 15; i++) {
+            int value = i == 15 ? 50 : frame[i] & 255; // HEARTBEAT CRC extra = 50.
+            int tmp = value ^ (crc & 255);
+            tmp = (tmp ^ (tmp << 4)) & 255;
+            crc = ((crc >> 8) ^ (tmp << 8) ^ (tmp << 3) ^ (tmp >> 4)) & 65535;
+        }
+        frame[15] = (byte)crc; frame[16] = (byte)(crc >> 8);
+        System.out.println("PWLINK LOOPBACK MAVLINK TX port=" + port);
+        socket.send(new DatagramPacket(frame, frame.length, host, port));
+    }
 
     public BridgeClient(InetAddress host, int remotePort, int localPort, Binder binder, Listener listener) {
         this(host, remotePort, localPort, binder, listener, 8000, 8000);
@@ -73,14 +92,15 @@ public final class BridgeClient implements AutoCloseable {
             socket = connection;
             if (closed) { connection.close(); return; }
             connection.setReuseAddress(false);
-            connection.bind(new InetSocketAddress(localPort));
+            connection.bind(new InetSocketAddress(stockQuery ? 0 : localPort));
             if (binder != null) binder.bind(connection);
             connection.setSoTimeout(100);
             connection.setBroadcast(true);
             byte[] buffer = new byte[8192];
             while (!closed) {
                 if (state == State.CONNECTING && now() >= nextProbe) {
-                    if (configuredPort != 0) send("M118 P0 PWLINK_RX_PROBE\nM115\n", configuredPort);
+                    if (stockQuery) send("wifilink -q", 14520);
+                    else if (configuredPort != 0) send("M118 P0 PWLINK_RX_PROBE\nM115\n", configuredPort);
                     else {
                         // 14550 is documented by CUAV; 14555 is a common alternate bridge input.
                         // These are read-only discovery requests, not actuator retries.
@@ -88,6 +108,10 @@ public final class BridgeClient implements AutoCloseable {
                         send("M118 P0 PWLINK_RX_PROBE\nM115\n", 14555);
                     }
                     nextProbe = now() + 1500;
+                    if (loopbackProbe) {
+                        sendHeartbeat(configuredPort == 0 ? 14550 : configuredPort);
+                        if (configuredPort == 0) sendHeartbeat(14555);
+                    }
                 }
                 String payload;
                 synchronized (this) { payload = pending; pending = null; }
@@ -96,6 +120,18 @@ public final class BridgeClient implements AutoCloseable {
                     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                     connection.receive(packet);
                     System.out.println("PWLINK RX " + packet.getAddress().getHostAddress() + ":" + packet.getPort() + " bytes=" + packet.getLength());
+                    if (stockQuery) {
+                        String[] fields = new String(packet.getData(), packet.getOffset(), packet.getLength(), StandardCharsets.UTF_8).split(",", -1);
+                        if (fields.length > 2) fields[2] = "<password redacted>";
+                        System.out.println("PWLINK STOCK_REPLY " + String.join(",", fields));
+                        closed = true;
+                        change(State.DISCONNECTED, "Stock module settings reply received; no settings changed.");
+                        break;
+                    }
+                    StringBuilder hex = new StringBuilder();
+                    for (int i = 0; i < Math.min(packet.getLength(), 64); i++)
+                        hex.append(Integer.toHexString((packet.getData()[packet.getOffset() + i] & 255) | 256).substring(1));
+                    System.out.println("PWLINK RX HEX " + hex);
                     if (!packet.getAddress().equals(host)) continue;
                     input.append(new String(packet.getData(), packet.getOffset(), packet.getLength(), StandardCharsets.UTF_8));
                     int newline;

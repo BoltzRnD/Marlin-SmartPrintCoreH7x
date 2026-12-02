@@ -265,9 +265,7 @@ public final class MainActivity extends Activity {
             remotePort = Integer.parseInt(port.getText().toString().trim());
             if (remotePort < 0 || remotePort > 65535) throw new IllegalArgumentException("UDP port must be 0–65535.");
         } catch (Exception error) { status.setText("Check connection settings: " + error.getMessage()); return; }
-        disconnect();
         savePreferences();
-        final int session = generation;
         // Some OEMs reject a second temporary request for an already joined,
         // internet-less hotspot. Bind directly to its on-link Wi-Fi network.
         for (Network existing : connectivity.getAllNetworks()) {
@@ -278,10 +276,12 @@ public final class MainActivity extends Activity {
             for (android.net.RouteInfo route : links.getRoutes())
                 if (!route.hasGateway() && route.matches(destination)) onLink = true;
             if (onLink) {
-                startBridge(existing, destination, remotePort, session);
+                startBridge(existing, destination, remotePort, generation);
                 return;
             }
         }
+        disconnect();
+        final int session = generation;
         try {
             WifiNetworkSpecifier.Builder wifi = new WifiNetworkSpecifier.Builder();
             String name = ssid.getText().toString().trim();
@@ -322,11 +322,14 @@ public final class MainActivity extends Activity {
     }
 
     private void startBridge(Network network, InetAddress destination, int remotePort, int session) {
+        System.out.println("PWLINK NETWORK " + network + " " + connectivity.getLinkProperties(network));
         if (bridge != null) bridge.close();
         bridge = new BridgeClient(destination, remotePort, 14550, network::bindSocket,
                 (state, message) -> ui.post(() -> {
                     if (session == generation && !destroyed) render(state, message);
                 }));
+        bridge.setLoopbackProbe(getIntent().getBooleanExtra("loopback_probe", false));
+        bridge.setStockQuery(getIntent().getBooleanExtra("stock_query", false));
         bridge.start();
     }
 

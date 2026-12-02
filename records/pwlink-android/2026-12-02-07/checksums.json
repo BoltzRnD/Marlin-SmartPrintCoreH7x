@@ -1,0 +1,122 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 12,
+    "sha256": "61ecd80c1c585de0ca18605e6ecdfde2ad603356bbbda856d87653c83f0a36e7"
+  },
+  {
+    "path": "android-stock-query-build.log",
+    "bytes": 8426,
+    "sha256": "fe17bd521b71529d5d6deddcfd6f736d0396dc3f26b0e4e2b849cdd82abbf04f"
+  },
+  {
+    "path": "android-stock-query-ephemeral-build.log",
+    "bytes": 8016,
+    "sha256": "52581b1267ac323133579935c3732ff7e34c3fcd3cb86b9468bc3f8dc43cc5b2"
+  },
+  {
+    "path": "apk-packages.txt",
+    "bytes": 17145757,
+    "sha256": "00ac2e7b74b09255f0ce5c9ba52fb712fec53a9f2ce202bf31bc50f12ab1a5c9"
+  },
+  {
+    "path": "apk-string-findings.txt",
+    "bytes": 296,
+    "sha256": "8cdc5443579760a2769dd5927afe47b3033a8a32adfcc12eedb7be1a60ae197e"
+  },
+  {
+    "path": "artifacts\\HFlight-official.apk",
+    "bytes": 16286394,
+    "sha256": "a40befd5e4689deaf1e15ede7b7cb8b232cc38f1d05135d996ea7cceb3609fac"
+  },
+  {
+    "path": "artifacts\\pwlink-solenoids-stock-query.apk",
+    "bytes": 87951,
+    "sha256": "bd76f7ca916696a3eb0c75decbb45ed5e2cd0b05c5f65fcf04dbc7f9753c220c"
+  },
+  {
+    "path": "constant-data.smali.txt",
+    "bytes": 8877,
+    "sha256": "525734982c5841a6a18ad3826e592443b8fd3b5f047a00e8770c1299b8cb0575"
+  },
+  {
+    "path": "hlink-settings.smali.txt",
+    "bytes": 155760,
+    "sha256": "9d50d0a8bbe544ad378ec951009326bbeaeca5fcd1d74e413ff355a2739a4a30"
+  },
+  {
+    "path": "journal.md",
+    "bytes": 1949,
+    "sha256": "d2c008c6725136969a682cc6251e9578f7a9b7ceaba635c94acd5a63274d893d"
+  },
+  {
+    "path": "network-classes.txt",
+    "bytes": 742,
+    "sha256": "e370ac6dac809b2035ddafb9eab8e7e1c411b1445b041022efe822f2716db722"
+  },
+  {
+    "path": "settings-strings.txt",
+    "bytes": 613,
+    "sha256": "29db920bdb67789dfa663b428ec2bc75858a94d9c8e6115c1ca7507ea52795c7"
+  },
+  {
+    "path": "source-diff.patch",
+    "bytes": 7393,
+    "sha256": "18c27ebc42c81ac15e909f97621abfed75e57949c6759cfec73c6ebd641967c2"
+  },
+  {
+    "path": "stock-query-log.txt",
+    "bytes": 4231,
+    "sha256": "6293dabb6fb01a0b3f277abf682db0f785ce5ede73e577cd5a635db3291767c0"
+  },
+  {
+    "path": "stock-query-wifi-after.txt",
+    "bytes": 1266,
+    "sha256": "4e728a44f7583a543ab433648bb15e46e8661ec61685a1dc0737b283a7a6dff1"
+  },
+  {
+    "path": "stock-query-wifi-before.txt",
+    "bytes": 1273,
+    "sha256": "95ea46ec1a461f454b2c290bd7707e3990c37b426e5d72b86de9677705916179"
+  },
+  {
+    "path": "stock_query.py",
+    "bytes": 1142,
+    "sha256": "fa971850d807c175e3ee80d0f61b43435d0a5bb31d960290627198ff5c66d415"
+  },
+  {
+    "path": "WlinkSettingsActivity$2.smali.txt",
+    "bytes": 5466,
+    "sha256": "433a6c3d488aa05c5dab03520c5995a2bb79d0ef34127cfdd23948b58d561e25"
+  },
+  {
+    "path": "WlinkSettingsActivity$3.smali.txt",
+    "bytes": 12204,
+    "sha256": "2099168db2bb16f2c318dca2d16caeb591da6a56e7f128168db15a6832bed7b5"
+  },
+  {
+    "path": "WlinkSettingsActivity$4.smali.txt",
+    "bytes": 2258,
+    "sha256": "cd53454bff3f5696c99156055321c5b7d9e60432a842fb5ed5ae29446144b75a"
+  },
+  {
+    "path": "WlinkSettingsActivity$5.smali.txt",
+    "bytes": 10602,
+    "sha256": "cdd59648e56b6cb55c9e80d4ee74fa7fce94759fc60884a7ab9d6c0af13ee77c"
+  },
+  {
+    "path": "WlinkSettingsActivity$6.smali.txt",
+    "bytes": 8858,
+    "sha256": "753829a8a890894dcf305c2ace918d9ccc5669eddae1abb7f1eb787be34959d0"
+  },
+  {
+    "path": "WlinkSettingsActivity$7.smali.txt",
+    "bytes": 10590,
+    "sha256": "2e8fa31baf823aa2577bf6d0ed72dd57308792b1a7730ae2246e1e48eb6a4262"
+  },
+  {
+    "path": "WlinkSettingsActivity.smali.txt",
+    "bytes": 19057,
+    "sha256": "b3e3763b032e00146f5da137e81283777f3f89d823773145476f6371278bf120"
+  }
+]

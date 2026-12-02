@@ -1,0 +1,13 @@
+14550
+CONFIGURATION_WIFI_SSID
+DEFAULT_WIFI_SSID
+PREF_CUSTOM_VIDEO_UDP_PORT
+SET_WIFI_SSID
+SET_WIFI_SSID_NO ACK
+SET_WIFI_SSID_OK ACK
+custom_video_provider_udp_port
+extra_video_props_udp_port
+!hint_custom_video_stream_udp_port
+label_udp_port
+pref_custom_video_udp_port
+wifiSettingsLayout

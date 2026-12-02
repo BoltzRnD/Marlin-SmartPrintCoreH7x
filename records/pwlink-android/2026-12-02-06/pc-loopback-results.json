@@ -1,0 +1,176 @@
+[
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "add",
+      "profile",
+      "filename=C:\\Users\\yatin\\OneDrive\\Triterria\\Projects\\Fire Fighting Ball Thrower Drone\\Ball Launcher\\Controller\\FW\\Marlin-SmartPrintCoreH7x\\records\\pwlink-android\\2026-12-02-06\\temporary-wifi-profile.xml",
+      "user=current"
+    ],
+    "returncode": 0,
+    "stdout": "Profile Codex-PWLink-loopback is added on interface Wi-Fi.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "connect",
+      "name=Codex-PWLink-loopback",
+      "interface=Wi-Fi"
+    ],
+    "returncode": 0,
+    "stdout": "Connection request was completed successfully.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "show",
+      "interfaces"
+    ],
+    "returncode": 0,
+    "stdout": "\nThere is 1 interface on the system: \n\n    Name                   : Wi-Fi\n    Description            : Intel(R) Wi-Fi 7 BE200 320MHz\n    GUID                   : b2e60cc9-945d-481e-9a66-026061bb131f\n    Physical address       : a0:b3:39:65:90:f0\n    Interface type         : Primary\n    State                  : disconnecting\n    Radio status           : Hardware On\n                             Software On\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "show",
+      "interfaces"
+    ],
+    "returncode": 0,
+    "stdout": "\nThere is 1 interface on the system: \n\n    Name                   : Wi-Fi\n    Description            : Intel(R) Wi-Fi 7 BE200 320MHz\n    GUID                   : b2e60cc9-945d-481e-9a66-026061bb131f\n    Physical address       : a0:b3:39:65:90:f0\n    Interface type         : Primary\n    State                  : connected\n    SSID                   : CUAVWLink_41224a\n    AP BSSID               : ce:7b:5c:41:22:4a\n    Band                   : 2.4 GHz\n    Channel                : 11\n    Connected Akm-cipher   : [ akm = 00-0f-ac:02, cipher =  00-0f-ac:04 ]\n    Network type           : Infrastructure\n    Radio type             : 802.11g\n    Authentication         : WPA2-Personal\n    Cipher                 : CCMP\n    Connection mode        : Profile\n    Receive rate (Mbps)    : 54\n    Transmit rate (Mbps)   : 54\n    Signal                 : 99% \n    Rssi                   : -30\n    Profile                : Codex-PWLink-loopback \n    QoS MSCS Configured         : 0\n    QoS Map Configured          : 0\n    QoS Map Allowed by Policy   : 0\n\n",
+    "stderr": ""
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14550,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "tx_port": 14555,
+    "hex": "50574c494e4b5f50435f4c4f4f504241434b5f32303236313230320a"
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "connect",
+      "name=Airtel_gaur_7214",
+      "interface=Wi-Fi"
+    ],
+    "returncode": 0,
+    "stdout": "Connection request was completed successfully.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "show",
+      "interfaces"
+    ],
+    "returncode": 0,
+    "stdout": "\nThere is 1 interface on the system: \n\n    Name                   : Wi-Fi\n    Description            : Intel(R) Wi-Fi 7 BE200 320MHz\n    GUID                   : b2e60cc9-945d-481e-9a66-026061bb131f\n    Physical address       : a0:b3:39:65:90:f0\n    Interface type         : Primary\n    State                  : disconnecting\n    Radio status           : Hardware On\n                             Software On\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "show",
+      "interfaces"
+    ],
+    "returncode": 0,
+    "stdout": "\nThere is 1 interface on the system: \n\n    Name                   : Wi-Fi\n    Description            : Intel(R) Wi-Fi 7 BE200 320MHz\n    GUID                   : b2e60cc9-945d-481e-9a66-026061bb131f\n    Physical address       : a0:b3:39:65:90:f0\n    Interface type         : Primary\n    State                  : connected\n    SSID                   : Airtel_gaur_7214\n    AP BSSID               : f0:ed:b8:05:db:42\n    Band                   : 5 GHz\n    Channel                : 48\n    Connected Akm-cipher   : [ akm = 00-0f-ac:02, cipher =  00-0f-ac:04 ]\n    Network type           : Infrastructure\n    Radio type             : 802.11ac\n    Authentication         : WPA2-Personal\n    Cipher                 : CCMP\n    Connection mode        : Profile\n    Receive rate (Mbps)    : 650\n    Transmit rate (Mbps)   : 650\n    Signal                 : 83% \n    Rssi                   : -58\n    Profile                : Airtel_gaur_7214 \n    QoS MSCS Configured         : 0\n    QoS Map Configured          : 0\n    QoS Map Allowed by Policy   : 0\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "netsh",
+      "wlan",
+      "delete",
+      "profile",
+      "name=Codex-PWLink-loopback",
+      "interface=Wi-Fi"
+    ],
+    "returncode": 0,
+    "stdout": "Profile \"Codex-PWLink-loopback\" is deleted from interface \"Wi-Fi\".\n",
+    "stderr": ""
+  }
+]

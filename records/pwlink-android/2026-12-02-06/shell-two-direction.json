@@ -1,0 +1,16 @@
+[
+  {
+    "remote_port": 14550,
+    "returncode": 0,
+    "phone_rx": "",
+    "phone_error": "",
+    "usb": "echo:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\n"
+  },
+  {
+    "remote_port": 14555,
+    "returncode": 0,
+    "phone_rx": "",
+    "phone_error": "",
+    "usb": "echo:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\necho:M118 P1 PWLINK_SHELL_TX\r\nok\n"
+  }
+]

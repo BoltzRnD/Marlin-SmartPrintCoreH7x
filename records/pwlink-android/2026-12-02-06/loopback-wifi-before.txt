@@ -1,0 +1,13 @@
+Wifi is enabled
+Wifi scanning is always available
+==== Primary ClientModeManager instance ====
+Wifi is connected to "CUAVWLink_41224a"
+WifiInfo: SSID: "CUAVWLink_41224a", BSSID: ce:7b:5c:41:22:4a, MAC: 1a:37:a1:fb:71:5c, IP: /192.168.4.2, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -25, Link speed: 54Mbps, Tx Link speed: 54Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 54Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2462MHz, Net ID: 21, Metered hint: false, score: 30, isUsable: false, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"CUAVWLink_41224a"wpa2-pskMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+successfulTxPackets: 160
+successfulTxPacketsPerSecond: 5.8185015049585506E-6
+retriedTxPackets: 7
+retriedTxPacketsPerSecond: 1.5376212905941362E-15
+lostTxPackets: 0
+lostTxPacketsPerSecond: 0.0
+successfulRxPackets: 108
+successfulRxPacketsPerSecond: 2.881384452520752E-6

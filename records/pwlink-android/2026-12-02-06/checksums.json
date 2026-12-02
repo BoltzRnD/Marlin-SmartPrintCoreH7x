@@ -1,0 +1,72 @@
+[
+  {
+    "path": "all-loopback-events.txt",
+    "bytes": 4838,
+    "sha256": "ae88b6bfa712da7b6d46c774f0a22880d9171aa0e773c042a693d5f7107d4911"
+  },
+  {
+    "path": "android-preserve-network-build.log",
+    "bytes": 8448,
+    "sha256": "fcd7279e50e9461495fd60a057a4bb1841b1e93826ea3d8f89908d9f916fadf4"
+  },
+  {
+    "path": "android-protocol-loopback-build.log",
+    "bytes": 8426,
+    "sha256": "0b5f8c393749d661a6b3168236acefe677040634bd0e8b8285aa9a930dc241d7"
+  },
+  {
+    "path": "journal.md",
+    "bytes": 1345,
+    "sha256": "0310ee92592bebfa26b1b2afda1c963b52a2db7d2df99bc9d6f1ec121d771ef5"
+  },
+  {
+    "path": "loopback-wifi-after.txt",
+    "bytes": 1266,
+    "sha256": "247293682796d697123983f153f2bd55cc27c9cd320614354fc77b4d01fcea5e"
+  },
+  {
+    "path": "loopback-wifi-before.txt",
+    "bytes": 1274,
+    "sha256": "66aad56729d9c7d05320bb526f79171bab77d1756e86b292bd7df27bfffd1e03"
+  },
+  {
+    "path": "module-loopback-log.txt",
+    "bytes": 3986,
+    "sha256": "6075f313fad3bc9eb2ccef701bfd8eeccb75d60d9e6fd962dae91a6e95af6acf"
+  },
+  {
+    "path": "module_loopback.py",
+    "bytes": 1138,
+    "sha256": "432aac3676067f4a19f08b3397556cd8b725ef6f5ce774b42329a3c457375643"
+  },
+  {
+    "path": "pc-loopback-console.log",
+    "bytes": 14012,
+    "sha256": "ad3e22cde00c78dae745261c556d83901a60f30a57da86073613cf990c0d8433"
+  },
+  {
+    "path": "pc-loopback-results.json",
+    "bytes": 7003,
+    "sha256": "33017a453d113b28eaa39e405a98be311ff8a24f8603e827115a98393238f4f7"
+  },
+  {
+    "path": "pc_loopback_probe.py",
+    "bytes": 2489,
+    "sha256": "7c68d6a045adec56251ac216f120164d58d97b896aa2920a68c35e2a53e574eb"
+  },
+  {
+    "path": "protocol-loopback-log.txt",
+    "bytes": 3986,
+    "sha256": "6075f313fad3bc9eb2ccef701bfd8eeccb75d60d9e6fd962dae91a6e95af6acf"
+  },
+  {
+    "path": "shell-two-direction.json",
+    "bytes": 675,
+    "sha256": "5a5d50e8dffbfed711c085ac391383f1c9cdf0f538d49f3951059327aa8ca696"
+  },
+  {
+    "path": "temporary-wifi-profile.xml",
+    "bytes": 557,
+    "sha256": "fdf52d7d54f935c9a9c8fc9a89dbf43502e2b63c0f42f77189096d9560e89bd6"
+  }
+]

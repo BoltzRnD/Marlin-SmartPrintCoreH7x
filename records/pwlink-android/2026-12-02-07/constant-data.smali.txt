@@ -1,0 +1,220 @@
+.class public final Lorg/droidplanner/android/util/ConstantData;
+.super Ljava/lang/Object;
+.source "ConstantData.java"
+
+
+# static fields
+.field public static final APK_NAME_PREFIX:Ljava/lang/String; = "HFlight_"
+
+.field public static final APK_VERSION_ADDRESS:Ljava/lang/String; = "APK_VERSION"
+
+.field public static final APP_DEBUG_TAG:Ljava/lang/String; = "cuavlink"
+
+.field public static final ARTOO_REMOTE_UPLOAD_DIR:Ljava/lang/String; = "/home/artoo/"
+
+.field public static final CONFIGURATION_FILE:Ljava/lang/String; = "CUAVHLINK"
+
+.field public static final CONFIGURATION_STM32_VERSION:Ljava/lang/String; = "STM32VERSION"
+
+.field public static final CONFIGURATION_SYSTEM_VERSION:Ljava/lang/String; = "SYSTEMVERSION"
+
+.field public static final CONFIGURATION_WIFI_SSID:Ljava/lang/String; = "WIFISSID"
+
+.field public static final CONTROLLER_REMOTE_UPLOAD_DIR:Ljava/lang/String; = "/home/controller/"
+
+.field public static final CUAV_REMOTE_DOWNLOAD_DIR:Ljava/lang/String; = "/home/cuav/"
+
+.field public static final CUAV_REMOTE_UPLOAD_HLINK_DIR:Ljava/lang/String; = "/home/artoo/"
+
+.field public static final CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+.field public static final CUAV_SYSTEM_FILETYPE:Ljava/lang/String; = ".tar.gz"
+
+.field public static final CUAV_SYSTEM_RX_FILEPREFIX:Ljava/lang/String; = "controller_"
+
+.field public static final CUAV_SYSTEM_TX_FILEPREFIX:Ljava/lang/String; = "drone_"
+
+.field public static final CUAV_SYSTEM_VERSION:Ljava/lang/String; = "version.json"
+
+.field public static final DEFAULT_STM32_VERSION:Ljava/lang/String; = "9.9.9"
+
+.field public static final DEFAULT_SYSTEM_VERSION:Ljava/lang/String; = "9.9.9"
+
+.field public static final DEFAULT_WIFI_SSID:Ljava/lang/String; = "HackLink_wifi"
+
+.field public static final DOCUMENT_DESCRIPTION_WEBSITE:Ljava/lang/String; = "http://doc.cuav.net"
+
+.field public static final DRONE_SERVER_IP:Ljava/lang/String; = "10.1.1.10"
+
+.field public static final FTP_CONNECT_FAIL:Ljava/lang/String; = "ftp\u8fde\u63a5\u5931\u8d25"
+
+.field public static final FTP_CONNECT_SUCCESS:Ljava/lang/String; = "ftp\u8fde\u63a5\u6210\u529f"
+
+.field public static final FTP_DELETE_FAIL:Ljava/lang/String; = "ftp\u6587\u4ef6\u5220\u9664\u5931\u8d25"
+
+.field public static final FTP_DELETE_SUCCESS:Ljava/lang/String; = "ftp\u6587\u4ef6\u5220\u9664\u6210\u529f"
+
+.field public static final FTP_DISCONNECT_SUCCESS:Ljava/lang/String; = "ftp\u65ad\u5f00\u8fde\u63a5"
+
+.field public static final FTP_DOWN_FAIL:Ljava/lang/String; = "ftp\u6587\u4ef6\u4e0b\u8f7d\u5931\u8d25"
+
+.field public static final FTP_DOWN_LOADING:Ljava/lang/String; = "ftp\u6587\u4ef6\u6b63\u5728\u4e0b\u8f7d"
+
+.field public static final FTP_DOWN_SUCCESS:Ljava/lang/String; = "ftp\u6587\u4ef6\u4e0b\u8f7d\u6210\u529f"
+
+.field public static final FTP_FILE_NOTEXISTS:Ljava/lang/String; = "ftp\u4e0a\u6587\u4ef6\u4e0d\u5b58\u5728"
+
+.field public static final FTP_HOSTNAME_DOWN:Ljava/lang/String; = "115.28.66.145"
+
+.field public static final FTP_HOSTNAME_HLINK_UP:Ljava/lang/String; = "10.1.1.10"
+
+.field public static final FTP_HOSTNAME_UP:Ljava/lang/String; = "10.1.1.1"
+
+.field public static final FTP_UPLOAD_FAIL:Ljava/lang/String; = "ftp\u6587\u4ef6\u4e0a\u4f20\u5931\u8d25"
+
+.field public static final FTP_UPLOAD_LOADING:Ljava/lang/String; = "ftp\u6587\u4ef6\u6b63\u5728\u4e0a\u4f20"
+
+.field public static final FTP_UPLOAD_SUCCESS:Ljava/lang/String; = "ftp\u6587\u4ef6\u4e0a\u4f20\u6210\u529f"
+
+.field public static final FTP_USERNAME_DOWN:Ljava/lang/String; = "cuav"
+
+.field public static final FTP_USERNAME_HLINK_UP:Ljava/lang/String; = "anonymous"
+
+.field public static final FTP_USERNAME_UP:Ljava/lang/String; = "anonymous"
+
+.field public static final FTP_USERPASSWORD_DOWN:Ljava/lang/String; = "cuavxp"
+
+.field public static final FTP_USERPASSWORD_HLINK_UP:Ljava/lang/String; = ""
+
+.field public static final FTP_USERPASSWORD_UP:Ljava/lang/String; = ""
+
+.field public static final HTTP_APK_ADDRESS:Ljava/lang/String; = "http://fw.cuav.net/apk/"
+
+.field public static final NETWORK_IDENTIFY:Ljava/lang/String; = "HackLink_"
+
+.field public static final NETWORK_IDENTIFY2:Ljava/lang/String; = "SoloLink_"
+
+.field public static final NETWORK_IDENTIFY3:Ljava/lang/String; = "CUAVWLink_"
+
+.field public static final NETWORK_IDENTIFY4:Ljava/lang/String; = "CUAVWTR_"
+
+.field public static final PROTOCOL_CHECK_DRONEFILE_OK:Ljava/lang/String; = "DRONE_CHECK_OK ACK"
+
+.field public static final PROTOCOL_CHECK_SYSTEMFILE:Ljava/lang/String; = "FILE_CHECK"
+
+.field public static final PROTOCOL_CHECK_SYSTEMFILE_NO:Ljava/lang/String; = "FILE_CHECK_NO ACK"
+
+.field public static final PROTOCOL_CHECK_SYSTEMFILE_OK:Ljava/lang/String; = "FILE_CHECK_OK ACK"
+
+.field public static final PROTOCOL_CHECK_SYSTEMINFO:Ljava/lang/String; = "CHECK_SYSTEM_INFO"
+
+.field public static final PROTOCOL_CMD:Ljava/lang/String; = "SYSTEM_CMD"
+
+.field public static final PROTOCOL_DRONE_REBOOT_OK:Ljava/lang/String; = "DRONE_REBOOT_OK ACK"
+
+.field public static final PROTOCOL_IDENT_SSID:Ljava/lang/String; = "SET_WIFI_SSID"
+
+.field public static final PROTOCOL_SET_SYSTEM_REBOOT_NO:Ljava/lang/String; = "SET_SYSTEM_REBOOT_NO ACK"
+
+.field public static final PROTOCOL_SET_SYSTEM_REBOOT_OK:Ljava/lang/String; = "SET_SYSTEM_REBOOT_OK ACK"
+
+.field public static final PROTOCOL_SET_WIFI_CHANNEL:Ljava/lang/String; = "SET_WIFI_CHANNEL"
+
+.field public static final PROTOCOL_SET_WIFI_CHANNEL_OK:Ljava/lang/String; = "SET_WIFI_CHANNEL_OK ACK"
+
+.field public static final PROTOCOL_SET_WIFI_RCTIME:Ljava/lang/String; = "SET_WIFI_RCTIME"
+
+.field public static final PROTOCOL_SET_WIFI_RCTIME_NO:Ljava/lang/String; = "SET_RCTIME_NO ACK"
+
+.field public static final PROTOCOL_SET_WIFI_RCTIME_OK:Ljava/lang/String; = "SET_RCTIME_OK ACK"
+
+.field public static final PROTOCOL_SSID_RESPONSE_NO:Ljava/lang/String; = "SET_WIFI_SSID_NO ACK"
+
+.field public static final PROTOCOL_SSID_RESPONSE_OK:Ljava/lang/String; = "SET_WIFI_SSID_OK ACK"
+
+.field public static final PROTOCOL_SYSTEMINFO_RESPONSE:Ljava/lang/String; = "systeminfo"
+
+.field public static final PROTOCOL_SYSTEM_REBOOT:Ljava/lang/String; = "SET_SYSTEM_REBOOT"
+
+.field public static final PROTOCOL_SYSTEM_REBOOT_OK:Ljava/lang/String; = "REBOOT_OK ACK"
+
+.field public static final PROTOCOL_UPDATE_STM32:Ljava/lang/String; = "UPDATE_STM32"
+
+.field public static final PROTOCOL_UPDATE_STM32_RESPONSE_NO:Ljava/lang/String; = "UPDATE_STM32_NO ACK"
+
+.field public static final PROTOCOL_UPDATE_STM32_RESPONSE_OK:Ljava/lang/String; = "UPDATE_STM32_OK ACK"
+
+.field public static final PROTOCOL_UPDATE_WIFI_MESSAGE:Ljava/lang/String; = "UPDATE_WIFI_MESSAGE"
+
+.field public static final PROTOCOL_UPDATE_WIFI_MESSAGE_OK:Ljava/lang/String; = "UPDATE_WIFI_MESSAGE_OK ACK"
+
+.field public static final PROTOCOL_WLINK:Ljava/lang/String; = "wifilink"
+
+.field public static final PROTOCOL_WLINK_QUETY:Ljava/lang/String; = "wifilink -q"
+
+.field public static final PROTOCOL_WLINK_SETTING:Ljava/lang/String; = "wifilink -s"
+
+.field public static final SERVER_IP:Ljava/lang/String; = "10.1.1.1"
+
+.field public static final SERVER_PORT:I = 0x543f
+
+.field public static final SERVER_PORT_DRONE:I = 0x543e
+
+.field public static final UPDATE_SERVER_MESSAGE_JSON:Ljava/lang/String; = "http://fw.cuav.net/picture/update.json"
+
+.field public static final USB_NETWORK_IP:Ljava/lang/String; = "192.168.42.110"
+
+.field public static final WLINK_DEFAULT_VERSION:Ljava/lang/String; = "1.5.0"
+
+.field public static final WLINK_VERSION_ADDRESS:Ljava/lang/String; = "wlinkversion"
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    .prologue
+    .line 150
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
+
+    move-result-object v1
+
+    .line 151
+    invoke-virtual {v1}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "/cuav_system/"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    .line 150
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 1
+
+    .prologue
+    .line 13
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+

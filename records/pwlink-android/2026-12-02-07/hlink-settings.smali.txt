@@ -1,0 +1,4634 @@
+.class public Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+.super Lorg/droidplanner/android/activities/helpers/SuperUI;
+.source "HlinkSettingsActivity.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;
+    }
+.end annotation
+
+
+# instance fields
+.field AnalysisData:Ljava/lang/Runnable;
+
+.field SystemUpdateState:Z
+
+.field private apkUpdateDialog:Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+
+.field private apkUpdateVerStr:Ljava/lang/String;
+
+.field apkVersioncmp:Ljava/lang/Runnable;
+
+.field artooFileHandle:Ljava/lang/Runnable;
+
+.field artooUploadSuccess:Ljava/lang/Runnable;
+
+.field private controllerUploadProcess:I
+
+.field private dataInputStream:Ljava/io/DataInputStream;
+
+.field private dataOutputStream:Ljava/io/OutputStream;
+
+.field private droneUploadProcess:I
+
+.field droneUploadSuccess:Ljava/lang/Runnable;
+
+.field droneUploadView:Ljava/lang/Runnable;
+
+.field private editor:Landroid/content/SharedPreferences$Editor;
+
+.field private fileDownloadProgress:I
+
+.field private fileDownloadState:I
+
+.field private fileDownloadStateStr:Ljava/lang/String;
+
+.field private fileDownloadSuccessCnt:I
+
+.field private fileTransferLayout:Landroid/widget/LinearLayout;
+
+.field private fileUploadProBar:Landroid/widget/ProgressBar;
+
+.field private fileUploadState:I
+
+.field private fileUploadStateStr:Ljava/lang/String;
+
+.field private fileUploadStateTxt:Landroid/widget/TextView;
+
+.field fileUploadStateView:Ljava/lang/Runnable;
+
+.field private fileUploadSuccessCnt:I
+
+.field handler:Landroid/os/Handler;
+
+.field isSystemReboot:Z
+
+.field private leftFileTransLayout:Landroid/widget/LinearLayout;
+
+.field private messageTipStr:Ljava/lang/String;
+
+.field messageTipView:Ljava/lang/Runnable;
+
+.field private networkConnectState:Z
+
+.field networkMsgStr:Ljava/lang/String;
+
+.field private networkReceiver:Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;
+
+.field private networkState:Z
+
+.field rctimeStr:Ljava/lang/String;
+
+.field private readSharedPreferences:Landroid/content/SharedPreferences;
+
+.field private rebootDialog:Lorg/droidplanner/android/dialog/RebootDialog;
+
+.field private reconnectDroneLayout:Landroid/widget/RelativeLayout;
+
+.field private recvState:Z
+
+.field private recvStr:Ljava/lang/String;
+
+.field private rightFileTransLayout:Landroid/widget/LinearLayout;
+
+.field private sendStr:Ljava/lang/String;
+
+.field private setChannelDialog:Lorg/droidplanner/android/dialog/SetChannelDialog;
+
+.field private setChannelImage:Landroid/widget/ImageView;
+
+.field private socket:Ljava/net/Socket;
+
+.field private ssidTxt:Landroid/widget/TextView;
+
+.field private stm32DownloadLengthStr:Ljava/lang/String;
+
+.field private stm32DownloadState:Z
+
+.field private stm32DownloadVerStr:Ljava/lang/String;
+
+.field private stm32UpdateDialog:Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+
+.field private stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+.field private stm32UpdateState:Z
+
+.field private stm32UpdateVerStr:Ljava/lang/String;
+
+.field stm32VersionCmp:Ljava/lang/Runnable;
+
+.field private stm32VersionTxt:Landroid/widget/TextView;
+
+.field private stm32VersionUpdateLayout:Landroid/widget/LinearLayout;
+
+.field private systemDownloadState:Z
+
+.field private systemDownloadVerStr:Ljava/lang/String;
+
+.field systemFileCheckHandle:Ljava/lang/Runnable;
+
+.field systemFileProgress:Ljava/lang/Runnable;
+
+.field systemFileTransmissionHandle:Ljava/lang/Runnable;
+
+.field private systemUpdateFlagTxt:Landroid/widget/TextView;
+
+.field private systemUpdateState:Z
+
+.field systemUpdateTipView:Ljava/lang/Runnable;
+
+.field systemUpdateUntipView:Ljava/lang/Runnable;
+
+.field private systemUpdateVerStr:Ljava/lang/String;
+
+.field private systemVersionTxt:Landroid/widget/TextView;
+
+.field private systemVersionUpdateLayout:Landroid/widget/LinearLayout;
+
+.field upProbarView:Ljava/lang/Runnable;
+
+.field private usbShareState:Z
+
+.field versionFileHandle:Ljava/lang/Runnable;
+
+.field wifiChannelStr:Ljava/lang/String;
+
+.field private wifiDialog:Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+
+.field wifiPsdStr:Ljava/lang/String;
+
+.field private wifiSettingsLayout:Landroid/widget/LinearLayout;
+
+.field wifiSsidStr:Ljava/lang/String;
+
+.field private writeSharedPreferences:Landroid/content/SharedPreferences;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 4
+
+    .prologue
+    const/4 v2, 0x0
+
+    const/4 v1, 0x0
+
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/helpers/SuperUI;-><init>()V
+
+    .line 72
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiSettingsLayout:Landroid/widget/LinearLayout;
+
+    .line 73
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionUpdateLayout:Landroid/widget/LinearLayout;
+
+    .line 74
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionUpdateLayout:Landroid/widget/LinearLayout;
+
+    .line 75
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileTransferLayout:Landroid/widget/LinearLayout;
+
+    .line 76
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->leftFileTransLayout:Landroid/widget/LinearLayout;
+
+    .line 77
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rightFileTransLayout:Landroid/widget/LinearLayout;
+
+    .line 78
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ssidTxt:Landroid/widget/TextView;
+
+    .line 79
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionTxt:Landroid/widget/TextView;
+
+    .line 80
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionTxt:Landroid/widget/TextView;
+
+    .line 81
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiDialog:Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+
+    .line 82
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateDialog:Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+
+    .line 83
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rebootDialog:Lorg/droidplanner/android/dialog/RebootDialog;
+
+    .line 84
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkUpdateDialog:Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+
+    .line 85
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelDialog:Lorg/droidplanner/android/dialog/SetChannelDialog;
+
+    .line 86
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    .line 87
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    .line 88
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateTxt:Landroid/widget/TextView;
+
+    .line 89
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadProBar:Landroid/widget/ProgressBar;
+
+    .line 90
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->reconnectDroneLayout:Landroid/widget/RelativeLayout;
+
+    .line 92
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelImage:Landroid/widget/ImageView;
+
+    .line 94
+    const-string v0, ""
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiSsidStr:Ljava/lang/String;
+
+    .line 95
+    const-string v0, ""
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiPsdStr:Ljava/lang/String;
+
+    .line 96
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->SystemUpdateState:Z
+
+    .line 97
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->isSystemReboot:Z
+
+    .line 98
+    const-string v0, ""
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiChannelStr:Ljava/lang/String;
+
+    .line 99
+    const-string v0, ""
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rctimeStr:Ljava/lang/String;
+
+    .line 100
+    const-string v0, ""
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkMsgStr:Ljava/lang/String;
+
+    .line 101
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->messageTipStr:Ljava/lang/String;
+
+    .line 102
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->socket:Ljava/net/Socket;
+
+    .line 103
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendStr:Ljava/lang/String;
+
+    .line 104
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->recvStr:Ljava/lang/String;
+
+    .line 105
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->recvState:Z
+
+    .line 106
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dataInputStream:Ljava/io/DataInputStream;
+
+    .line 107
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dataOutputStream:Ljava/io/OutputStream;
+
+    .line 108
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->writeSharedPreferences:Landroid/content/SharedPreferences;
+
+    .line 109
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    .line 110
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->editor:Landroid/content/SharedPreferences$Editor;
+
+    .line 111
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateState:Z
+
+    .line 112
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadState:Z
+
+    .line 113
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateState:Z
+
+    .line 114
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    .line 121
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->controllerUploadProcess:I
+
+    .line 122
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->droneUploadProcess:I
+
+    .line 123
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkState:Z
+
+    .line 124
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    .line 125
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    .line 126
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateStr:Ljava/lang/String;
+
+    .line 127
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadSuccessCnt:I
+
+    .line 128
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    .line 129
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadStateStr:Ljava/lang/String;
+
+    .line 130
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    .line 131
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadProgress:I
+
+    .line 132
+    iput-boolean v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->usbShareState:Z
+
+    .line 696
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$13;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$13;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->messageTipView:Ljava/lang/Runnable;
+
+    .line 706
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$14;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$14;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateTipView:Ljava/lang/Runnable;
+
+    .line 717
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$15;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$15;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateUntipView:Ljava/lang/Runnable;
+
+    .line 728
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$16;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$16;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateView:Ljava/lang/Runnable;
+
+    .line 741
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$17;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$17;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->droneUploadView:Ljava/lang/Runnable;
+
+    .line 751
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$18;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$18;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->upProbarView:Ljava/lang/Runnable;
+
+    .line 761
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$19;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$19;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->artooUploadSuccess:Ljava/lang/Runnable;
+
+    .line 776
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$20;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$20;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->droneUploadSuccess:Ljava/lang/Runnable;
+
+    .line 897
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$21;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$21;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkVersioncmp:Ljava/lang/Runnable;
+
+    .line 917
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$22;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$22;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionCmp:Ljava/lang/Runnable;
+
+    .line 944
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$23;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$23;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->artooFileHandle:Ljava/lang/Runnable;
+
+    .line 961
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$24;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$24;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemFileTransmissionHandle:Ljava/lang/Runnable;
+
+    .line 971
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$25;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$25;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemFileProgress:Ljava/lang/Runnable;
+
+    .line 981
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$26;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$26;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemFileCheckHandle:Ljava/lang/Runnable;
+
+    .line 1043
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$27;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$27;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->versionFileHandle:Ljava/lang/Runnable;
+
+    .line 1085
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-direct {v0}, Landroid/os/Handler;-><init>()V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->handler:Landroid/os/Handler;
+
+    .line 1086
+    new-instance v0, Lorg/droidplanner/android/activities/HlinkSettingsActivity$28;
+
+    invoke-direct {v0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$28;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->AnalysisData:Ljava/lang/Runnable;
+
+    return-void
+.end method
+
+.method static synthetic access$000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Lorg/droidplanner/android/dialog/SetChannelDialog;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelDialog:Lorg/droidplanner/android/dialog/SetChannelDialog;
+
+    return-object v0
+.end method
+
+.method static synthetic access$100(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpArtooDownloadThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$102(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$1100(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    return v0
+.end method
+
+.method static synthetic access$1102(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    return p1
+.end method
+
+.method static synthetic access$1200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    return v0
+.end method
+
+.method static synthetic access$1202(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    return p1
+.end method
+
+.method static synthetic access$1208(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 3
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    iput v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    return v0
+.end method
+
+.method static synthetic access$1300(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/ProgressBar;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadProBar:Landroid/widget/ProgressBar;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1400(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/LinearLayout;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->leftFileTransLayout:Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1500(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/LinearLayout;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rightFileTransLayout:Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1600(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/LinearLayout;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileTransferLayout:Landroid/widget/LinearLayout;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1700(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpSystemDownloadThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$1800(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$1802(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$1900(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    return v0
+.end method
+
+.method static synthetic access$1902(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    return p1
+.end method
+
+.method static synthetic access$200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->usbShareState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$2000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->controllerUploadProcess:I
+
+    return v0
+.end method
+
+.method static synthetic access$2002(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->controllerUploadProcess:I
+
+    return p1
+.end method
+
+.method static synthetic access$202(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->usbShareState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$2100(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->droneUploadProcess:I
+
+    return v0
+.end method
+
+.method static synthetic access$2102(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->droneUploadProcess:I
+
+    return p1
+.end method
+
+.method static synthetic access$2200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpControllerUploadThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$2300(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendMsgDroneThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$2400(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiDialog:Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+
+    return-object v0
+.end method
+
+.method static synthetic access$2500(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/content/SharedPreferences;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    return-object v0
+.end method
+
+.method static synthetic access$2600(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/TextView;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionTxt:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$2700(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateVerStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$2800(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$2802(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$2900(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/TextView;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionTxt:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$300(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendMsgThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$3000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateVerStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3100(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$3102(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$3200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadVerStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3202(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadVerStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$3300(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/RelativeLayout;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->reconnectDroneLayout:Landroid/widget/RelativeLayout;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3400(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->messageTipStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3500(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/TextView;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3600(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3602(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$3700(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/TextView;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateTxt:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$3800(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpDroneUploadThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$3900(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)Ljava/lang/String;
+    .registers 3
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    invoke-direct {p0, p1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getVersionInfo(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$400(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->receiveMsgThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$4000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkUpdateDialog:Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+
+    return-object v0
+.end method
+
+.method static synthetic access$4100(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadLengthStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$4102(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadLengthStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$4200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/TextView;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$4300(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/content/SharedPreferences$Editor;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->editor:Landroid/content/SharedPreferences$Editor;
+
+    return-object v0
+.end method
+
+.method static synthetic access$4400(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadStateStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$4402(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadStateStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$4500(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadProgress:I
+
+    return v0
+.end method
+
+.method static synthetic access$4502(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadProgress:I
+
+    return p1
+.end method
+
+.method static synthetic access$4600(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 3
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    invoke-direct {p0, p1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getFileMD5(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$4700(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/io/InputStream;)Ljava/lang/String;
+    .registers 3
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/io/InputStream;
+
+    .prologue
+    .line 70
+    invoke-direct {p0, p1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->inputStreamToString(Ljava/io/InputStream;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$4800(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)V
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    invoke-direct {p0, p1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->downloadSystemVersionCmp(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method static synthetic access$4900(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->recvStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$4902(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->recvStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$500(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkUpdateVerStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$5000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Landroid/widget/TextView;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ssidTxt:Landroid/widget/TextView;
+
+    return-object v0
+.end method
+
+.method static synthetic access$502(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkUpdateVerStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method static synthetic access$5100(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Lorg/droidplanner/android/dialog/RebootDialog;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rebootDialog:Lorg/droidplanner/android/dialog/RebootDialog;
+
+    return-object v0
+.end method
+
+.method static synthetic access$5200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->versionComparisonStm32()V
+
+    return-void
+.end method
+
+.method static synthetic access$5300(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemCheckThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$5400(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->versionComparisonSystem()V
+
+    return-void
+.end method
+
+.method static synthetic access$5500(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadSuccessCnt:I
+
+    return v0
+.end method
+
+.method static synthetic access$5502(Lorg/droidplanner/android/activities/HlinkSettingsActivity;I)I
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # I
+
+    .prologue
+    .line 70
+    iput p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadSuccessCnt:I
+
+    return p1
+.end method
+
+.method static synthetic access$5508(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)I
+    .registers 3
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadSuccessCnt:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    iput v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadSuccessCnt:I
+
+    return v0
+.end method
+
+.method static synthetic access$5600(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->recvState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$5602(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->recvState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$5700(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/net/Socket;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->socket:Ljava/net/Socket;
+
+    return-object v0
+.end method
+
+.method static synthetic access$5702(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/net/Socket;)Ljava/net/Socket;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/net/Socket;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->socket:Ljava/net/Socket;
+
+    return-object p1
+.end method
+
+.method static synthetic access$5800(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/io/OutputStream;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dataOutputStream:Ljava/io/OutputStream;
+
+    return-object v0
+.end method
+
+.method static synthetic access$5802(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/io/OutputStream;)Ljava/io/OutputStream;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/io/OutputStream;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dataOutputStream:Ljava/io/OutputStream;
+
+    return-object p1
+.end method
+
+.method static synthetic access$5900(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/io/DataInputStream;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dataInputStream:Ljava/io/DataInputStream;
+
+    return-object v0
+.end method
+
+.method static synthetic access$5902(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/io/DataInputStream;)Ljava/io/DataInputStream;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/io/DataInputStream;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dataInputStream:Ljava/io/DataInputStream;
+
+    return-object p1
+.end method
+
+.method static synthetic access$600(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateDialog:Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+
+    return-object v0
+.end method
+
+.method static synthetic access$6000(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$6002(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$6102(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$6200(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpVersionDownloadThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$700(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateState:Z
+
+    return v0
+.end method
+
+.method static synthetic access$702(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Z)Z
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Z
+
+    .prologue
+    .line 70
+    iput-boolean p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateState:Z
+
+    return p1
+.end method
+
+.method static synthetic access$800(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+    .registers 1
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpArtooUploadThread()V
+
+    return-void
+.end method
+
+.method static synthetic access$900(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+
+    .prologue
+    .line 70
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadVerStr:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$902(Lorg/droidplanner/android/activities/HlinkSettingsActivity;Ljava/lang/String;)Ljava/lang/String;
+    .registers 2
+    .param p0, "x0"    # Lorg/droidplanner/android/activities/HlinkSettingsActivity;
+    .param p1, "x1"    # Ljava/lang/String;
+
+    .prologue
+    .line 70
+    iput-object p1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadVerStr:Ljava/lang/String;
+
+    return-object p1
+.end method
+
+.method private downloadSystemVersionCmp(Ljava/lang/String;)V
+    .registers 15
+    .param p1, "versionStr"    # Ljava/lang/String;
+
+    .prologue
+    .line 795
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v11, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, "controller_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, ".tar.gz.md5"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 796
+    .local v2, "controllerMD5Str":Ljava/lang/String;
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v11, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, "drone_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, ".tar.gz.md5"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 797
+    .local v6, "droneMD5Str":Ljava/lang/String;
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v11, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, "controller_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, ".tar.gz"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 798
+    .local v3, "controllerStr":Ljava/lang/String;
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v11, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, "drone_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    const-string v11, ".tar.gz"
+
+    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 799
+    .local v7, "droneStr":Ljava/lang/String;
+    new-instance v1, Ljava/io/File;
+
+    invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 800
+    .local v1, "controllerMD5File":Ljava/io/File;
+    new-instance v5, Ljava/io/File;
+
+    invoke-direct {v5, v6}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 801
+    .local v5, "droneMD5File":Ljava/io/File;
+    new-instance v0, Ljava/io/File;
+
+    invoke-direct {v0, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 802
+    .local v0, "controllerFile":Ljava/io/File;
+    new-instance v4, Ljava/io/File;
+
+    invoke-direct {v4, v7}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 803
+    .local v4, "droneFile":Ljava/io/File;
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v11, "SYSTEMVERSION"
+
+    const-string v12, "9.9.9"
+
+    invoke-interface {v10, v11, v12}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v9
+
+    .line 804
+    .local v9, "preSysVer":Ljava/lang/String;
+    invoke-virtual {p1, v9}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
+
+    move-result v10
+
+    if-lez v10, :cond_154
+
+    .line 805
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_1db
+
+    invoke-virtual {v5}, Ljava/io/File;->exists()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_1db
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_1db
+
+    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_1db
+
+    .line 806
+    invoke-direct {p0, v2}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getFileMD5(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 807
+    .local v8, "filemd5":Ljava/lang/String;
+    if-eqz v8, :cond_155
+
+    invoke-static {v3, v8}, Lorg/droidplanner/android/util/CheckMD5;->CheckFileMD5(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_155
+
+    .line 808
+    invoke-direct {p0, v6}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getFileMD5(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 809
+    if-eqz v8, :cond_d0
+
+    invoke-static {v7, v8}, Lorg/droidplanner/android/util/CheckMD5;->CheckFileMD5(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v10
+
+    if-nez v10, :cond_154
+
+    .line 810
+    :cond_d0
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const v11, 0x7f0902e4
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setText(I)V
+
+    .line 811
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 812
+    const/4 v10, 0x1
+
+    iput-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    .line 813
+    const-string v10, "cuavlink"
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "\u91cd\u8fde\u6807\u5fd7: "
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    iget-boolean v12, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 814
+    const-string v10, "cuavlink"
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "\u6587\u4ef6\u4e0b\u8f7d\u72b6\u6001\uff1a"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    iget v12, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 815
+    iget-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    if-eqz v10, :cond_154
+
+    iget v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    if-eqz v10, :cond_154
+
+    .line 816
+    const-string v10, "cuavlink"
+
+    const-string v11, "\u6587\u4ef6\u91cd\u65b0\u4e0b\u8f7d\u7ebf\u7a0b\u5f00\u542f"
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 817
+    const/4 v10, 0x0
+
+    iput-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    .line 818
+    const/4 v10, 0x0
+
+    iput v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    .line 819
+    const/4 v10, 0x0
+
+    iput v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    .line 820
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadProBar:Landroid/widget/ProgressBar;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 821
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->leftFileTransLayout:Landroid/widget/LinearLayout;
+
+    const v11, 0x7f020200
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
+
+    .line 822
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rightFileTransLayout:Landroid/widget/LinearLayout;
+
+    const v11, 0x7f0201e2
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
+
+    .line 823
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileTransferLayout:Landroid/widget/LinearLayout;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 824
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpSystemDownloadThread()V
+
+    .line 864
+    .end local v8    # "filemd5":Ljava/lang/String;
+    :cond_154
+    :goto_154
+    return-void
+
+    .line 828
+    .restart local v8    # "filemd5":Ljava/lang/String;
+    :cond_155
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const v11, 0x7f0902e4
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setText(I)V
+
+    .line 829
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 830
+    const/4 v10, 0x1
+
+    iput-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    .line 831
+    const-string v10, "cuavlink"
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "\u91cd\u8fde\u6807\u5fd7: "
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    iget-boolean v12, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 832
+    const-string v10, "cuavlink"
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "\u6587\u4ef6\u4e0b\u8f7d\u72b6\u6001\uff1a"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    iget v12, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 833
+    iget-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    if-eqz v10, :cond_154
+
+    iget v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    if-eqz v10, :cond_154
+
+    .line 834
+    const-string v10, "cuavlink"
+
+    const-string v11, "\u6587\u4ef6\u91cd\u65b0\u4e0b\u8f7d\u7ebf\u7a0b\u5f00\u542f"
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 835
+    const/4 v10, 0x0
+
+    iput-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    .line 836
+    const/4 v10, 0x0
+
+    iput v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    .line 837
+    const/4 v10, 0x0
+
+    iput v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    .line 838
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadProBar:Landroid/widget/ProgressBar;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 839
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->leftFileTransLayout:Landroid/widget/LinearLayout;
+
+    const v11, 0x7f020200
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
+
+    .line 840
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rightFileTransLayout:Landroid/widget/LinearLayout;
+
+    const v11, 0x7f0201e2
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
+
+    .line 841
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileTransferLayout:Landroid/widget/LinearLayout;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 842
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpSystemDownloadThread()V
+
+    goto/16 :goto_154
+
+    .line 846
+    .end local v8    # "filemd5":Ljava/lang/String;
+    :cond_1db
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const v11, 0x7f0902e4
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setText(I)V
+
+    .line 847
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 848
+    const/4 v10, 0x1
+
+    iput-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    .line 849
+    const-string v10, "cuavlink"
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "\u91cd\u8fde\u6807\u5fd7: "
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    iget-boolean v12, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 850
+    const-string v10, "cuavlink"
+
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "\u6587\u4ef6\u4e0b\u8f7d\u72b6\u6001\uff1a"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    iget v12, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v11
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 851
+    iget-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    if-eqz v10, :cond_154
+
+    iget v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    if-eqz v10, :cond_154
+
+    .line 852
+    const-string v10, "cuavlink"
+
+    const-string v11, "\u6587\u4ef6\u91cd\u65b0\u4e0b\u8f7d\u7ebf\u7a0b\u5f00\u542f"
+
+    invoke-static {v10, v11}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 853
+    const/4 v10, 0x0
+
+    iput-boolean v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkConnectState:Z
+
+    .line 854
+    const/4 v10, 0x0
+
+    iput v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    .line 855
+    const/4 v10, 0x0
+
+    iput v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadSuccessCnt:I
+
+    .line 856
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadProBar:Landroid/widget/ProgressBar;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 857
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->leftFileTransLayout:Landroid/widget/LinearLayout;
+
+    const v11, 0x7f020200
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
+
+    .line 858
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rightFileTransLayout:Landroid/widget/LinearLayout;
+
+    const v11, 0x7f0201e2
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
+
+    .line 859
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileTransferLayout:Landroid/widget/LinearLayout;
+
+    const/4 v11, 0x0
+
+    invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 860
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpSystemDownloadThread()V
+
+    goto/16 :goto_154
+.end method
+
+.method private ftpArtooDownloadThread()V
+    .registers 3
+
+    .prologue
+    .line 1498
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$35;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$35;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1506
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1507
+    return-void
+.end method
+
+.method private ftpArtooUploadThread()V
+    .registers 3
+
+    .prologue
+    .line 1367
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$30;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$30;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1373
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1374
+    return-void
+.end method
+
+.method private ftpControllerUploadThread()V
+    .registers 3
+
+    .prologue
+    .line 1380
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$31;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$31;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1401
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1402
+    return-void
+.end method
+
+.method private ftpDroneUploadThread()V
+    .registers 3
+
+    .prologue
+    .line 1408
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$32;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$32;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1417
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1418
+    return-void
+.end method
+
+.method private ftpSystemDownloadThread()V
+    .registers 3
+
+    .prologue
+    .line 1514
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$36;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$36;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1528
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1529
+    return-void
+.end method
+
+.method private ftpVersionDownloadThread()V
+    .registers 3
+
+    .prologue
+    .line 1481
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$34;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$34;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1491
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1492
+    return-void
+.end method
+
+.method private getFileMD5(Ljava/lang/String;)Ljava/lang/String;
+    .registers 12
+    .param p1, "filedir"    # Ljava/lang/String;
+
+    .prologue
+    .line 1240
+    new-instance v2, Ljava/io/File;
+
+    invoke-direct {v2, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 1241
+    .local v2, "filecheck":Ljava/io/File;
+    invoke-virtual {v2}, Ljava/io/File;->length()J
+
+    move-result-wide v6
+
+    const-wide/16 v8, 0x1
+
+    cmp-long v6, v6, v8
+
+    if-gez v6, :cond_11
+
+    const/4 v5, 0x0
+
+    .line 1257
+    :goto_10
+    return-object v5
+
+    .line 1242
+    :cond_11
+    const-string v5, ""
+
+    .line 1244
+    .local v5, "line":Ljava/lang/String;
+    :try_start_13
+    new-instance v4, Ljava/io/FileInputStream;
+
+    invoke-direct {v4, v2}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    .line 1245
+    .local v4, "instream":Ljava/io/InputStream;
+    new-instance v3, Ljava/io/InputStreamReader;
+
+    invoke-direct {v3, v4}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
+
+    .line 1246
+    .local v3, "inputreader":Ljava/io/InputStreamReader;
+    new-instance v0, Ljava/io/BufferedReader;
+
+    invoke-direct {v0, v3}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+    :try_end_22
+    .catch Ljava/io/FileNotFoundException; {:try_start_13 .. :try_end_22} :catch_4f
+
+    .line 1248
+    .local v0, "buffreader":Ljava/io/BufferedReader;
+    :try_start_22
+    invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 1249
+    const/4 v6, 0x0
+
+    const-string v7, " "
+
+    invoke-virtual {v5, v7}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v7
+
+    invoke-virtual {v5, v6, v7}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 1250
+    const-string v6, "cuavlink"
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "\u6821\u9a8cMD5\u503c\uff1a"
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v6, v7}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_49
+    .catch Ljava/io/IOException; {:try_start_22 .. :try_end_49} :catch_4a
+    .catch Ljava/io/FileNotFoundException; {:try_start_22 .. :try_end_49} :catch_4f
+
+    goto :goto_10
+
+    .line 1251
+    :catch_4a
+    move-exception v1
+
+    .line 1252
+    .local v1, "e":Ljava/io/IOException;
+    :try_start_4b
+    invoke-virtual {v1}, Ljava/io/IOException;->printStackTrace()V
+    :try_end_4e
+    .catch Ljava/io/FileNotFoundException; {:try_start_4b .. :try_end_4e} :catch_4f
+
+    goto :goto_10
+
+    .line 1254
+    .end local v0    # "buffreader":Ljava/io/BufferedReader;
+    .end local v1    # "e":Ljava/io/IOException;
+    .end local v3    # "inputreader":Ljava/io/InputStreamReader;
+    .end local v4    # "instream":Ljava/io/InputStream;
+    :catch_4f
+    move-exception v1
+
+    .line 1255
+    .local v1, "e":Ljava/io/FileNotFoundException;
+    invoke-virtual {v1}, Ljava/io/FileNotFoundException;->printStackTrace()V
+
+    goto :goto_10
+.end method
+
+.method private getVersionInfo(I)Ljava/lang/String;
+    .registers 11
+    .param p1, "flags"    # I
+
+    .prologue
+    .line 873
+    invoke-virtual {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v2
+
+    .line 875
+    .local v2, "packageManager":Landroid/content/pm/PackageManager;
+    invoke-virtual {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 877
+    .local v3, "packageName":Ljava/lang/String;
+    const/4 v1, 0x0
+
+    .line 878
+    .local v1, "packageInfo":Landroid/content/pm/PackageInfo;
+    const-string v6, "cuavlink"
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "\u7cfb\u7edf\u5305\u540d\uff1a"
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v6, v7}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 881
+    const/4 v6, 0x0
+
+    :try_start_22
+    invoke-virtual {v2, v3, v6}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+    :try_end_25
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_22 .. :try_end_25} :catch_61
+
+    move-result-object v1
+
+    .line 885
+    :goto_26
+    iget v6, v1, Landroid/content/pm/PackageInfo;->versionCode:I
+
+    invoke-static {v6}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 886
+    .local v4, "versionCode":Ljava/lang/String;
+    iget-object v5, v1, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
+
+    .line 887
+    .local v5, "versionName":Ljava/lang/String;
+    const-string v6, "cuavlink"
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "\u5f53\u524dapk\u7248\u672c\u53f7\uff1a"
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v6, v7}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 888
+    const-string v6, "cuavlink"
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "\u5f53\u524dapk\u7248\u672c\u540d\u79f0\uff1a"
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v6, v7}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 890
+    if-nez p1, :cond_66
+
+    .line 891
+    .end local v4    # "versionCode":Ljava/lang/String;
+    :goto_60
+    return-object v4
+
+    .line 882
+    .end local v5    # "versionName":Ljava/lang/String;
+    :catch_61
+    move-exception v0
+
+    .line 883
+    .local v0, "e":Landroid/content/pm/PackageManager$NameNotFoundException;
+    invoke-virtual {v0}, Landroid/content/pm/PackageManager$NameNotFoundException;->printStackTrace()V
+
+    goto :goto_26
+
+    .end local v0    # "e":Landroid/content/pm/PackageManager$NameNotFoundException;
+    .restart local v4    # "versionCode":Ljava/lang/String;
+    .restart local v5    # "versionName":Ljava/lang/String;
+    :cond_66
+    move-object v4, v5
+
+    .line 891
+    goto :goto_60
+.end method
+
+.method private inputStreamToString(Ljava/io/InputStream;)Ljava/lang/String;
+    .registers 8
+    .param p1, "is"    # Ljava/io/InputStream;
+
+    .prologue
+    .line 1027
+    const-string v3, ""
+
+    .line 1029
+    .local v3, "s":Ljava/lang/String;
+    new-instance v2, Ljava/io/BufferedReader;
+
+    new-instance v4, Ljava/io/InputStreamReader;
+
+    invoke-direct {v4, p1}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
+
+    invoke-direct {v2, v4}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+
+    .line 1031
+    .local v2, "rd":Ljava/io/BufferedReader;
+    :goto_c
+    :try_start_c
+    invoke-virtual {v2}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object v1
+
+    .local v1, "line":Ljava/lang/String;
+    if-eqz v1, :cond_2c
+
+    .line 1032
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :try_end_22
+    .catch Ljava/lang/Exception; {:try_start_c .. :try_end_22} :catch_24
+
+    move-result-object v3
+
+    goto :goto_c
+
+    .line 1034
+    .end local v1    # "line":Ljava/lang/String;
+    :catch_24
+    move-exception v0
+
+    .line 1035
+    .local v0, "e":Ljava/lang/Exception;
+    const-string v4, "cuavlink"
+
+    const-string v5, "\u6d41\u6570\u636e\u8f6c\u5b57\u7b26\u4e32\u5f02\u5e38: "
+
+    invoke-static {v4, v5, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 1037
+    .end local v0    # "e":Ljava/lang/Exception;
+    :cond_2c
+    return-object v3
+.end method
+
+.method private receiveMsgThread()V
+    .registers 3
+
+    .prologue
+    .line 1667
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$40;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$40;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1704
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1705
+    return-void
+.end method
+
+.method private sendMsgDroneThread()V
+    .registers 3
+
+    .prologue
+    .line 1630
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$39;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$39;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1660
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1661
+    return-void
+.end method
+
+.method private sendMsgThread()V
+    .registers 3
+
+    .prologue
+    .line 1581
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$38;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$38;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1623
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1624
+    return-void
+.end method
+
+.method private systemCheckThread()V
+    .registers 3
+
+    .prologue
+    .line 1228
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$29;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$29;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 1233
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 1234
+    return-void
+.end method
+
+.method private versionComparisonStm32()V
+    .registers 15
+
+    .prologue
+    .line 1316
+    new-instance v8, Ljava/io/File;
+
+    sget-object v9, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-direct {v8, v9}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v8}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v3
+
+    .line 1317
+    .local v3, "files":[Ljava/io/File;
+    if-nez v3, :cond_e
+
+    .line 1361
+    :cond_d
+    :goto_d
+    return-void
+
+    .line 1318
+    :cond_e
+    const/4 v0, 0x0
+
+    .line 1319
+    .local v0, "count":I
+    array-length v9, v3
+
+    const/4 v8, 0x0
+
+    :goto_11
+    if-ge v8, v9, :cond_2c
+
+    aget-object v1, v3, v8
+
+    .line 1320
+    .local v1, "file":Ljava/io/File;
+    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_29
+
+    .line 1321
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v11, "artoo_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_29
+
+    .line 1322
+    add-int/lit8 v0, v0, 0x1
+
+    .line 1319
+    :cond_29
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_11
+
+    .line 1326
+    .end local v1    # "file":Ljava/io/File;
+    :cond_2c
+    new-array v2, v0, [Ljava/lang/String;
+
+    .line 1327
+    .local v2, "filename":[Ljava/lang/String;
+    const/4 v0, 0x0
+
+    .line 1328
+    array-length v9, v3
+
+    const/4 v8, 0x0
+
+    :goto_31
+    if-ge v8, v9, :cond_52
+
+    aget-object v1, v3, v8
+
+    .line 1329
+    .restart local v1    # "file":Ljava/io/File;
+    invoke-virtual {v1}, Ljava/io/File;->isFile()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_4f
+
+    .line 1330
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v11, "artoo_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_4f
+
+    .line 1331
+    invoke-virtual {v1}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    aput-object v10, v2, v0
+
+    .line 1332
+    add-int/lit8 v0, v0, 0x1
+
+    .line 1328
+    :cond_4f
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_31
+
+    .line 1336
+    .end local v1    # "file":Ljava/io/File;
+    :cond_52
+    iget-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionTxt:Landroid/widget/TextView;
+
+    invoke-virtual {v8}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v8
+
+    invoke-interface {v8}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 1338
+    .local v6, "presentVerTxt":Ljava/lang/String;
+    const-string v8, "unknow"
+
+    invoke-virtual {v6, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_f5
+
+    const-string v5, "artoo_0.0.0.bin"
+
+    .line 1340
+    .local v5, "presentVerStr":Ljava/lang/String;
+    :goto_66
+    const-string v8, "cuavlink"
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "\u5355\u7247\u673a\u76ee\u524d\u7248\u672c: "
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-static {v8, v9}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1341
+    invoke-static {v2}, Ljava/util/Arrays;->sort([Ljava/lang/Object;)V
+
+    .line 1342
+    array-length v8, v2
+
+    if-eqz v8, :cond_d
+
+    .line 1343
+    array-length v8, v2
+
+    add-int/lit8 v4, v8, -0x1
+
+    .local v4, "i":I
+    :goto_87
+    if-ltz v4, :cond_d
+
+    .line 1344
+    aget-object v8, v2, v4
+
+    invoke-virtual {v8, v5}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
+
+    move-result v8
+
+    if-lez v8, :cond_110
+
+    .line 1345
+    const-string v8, "cuavlink"
+
+    aget-object v9, v2, v4
+
+    invoke-static {v8, v9}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1346
+    new-instance v7, Ljava/io/File;
+
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v9, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    aget-object v9, v2, v4
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-direct {v7, v8}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 1347
+    .local v7, "updateFile":Ljava/io/File;
+    invoke-virtual {v7}, Ljava/io/File;->length()J
+
+    move-result-wide v8
+
+    iget-object v10, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    aget-object v11, v2, v4
+
+    const-wide/16 v12, 0x0
+
+    invoke-interface {v10, v11, v12, v13}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+
+    move-result-wide v10
+
+    cmp-long v8, v8, v10
+
+    if-nez v8, :cond_119
+
+    .line 1348
+    const-string v8, "cuavlink"
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "\u5355\u7247\u673a\u66f4\u65b0\u7248\u672c: "
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    aget-object v10, v2, v4
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-static {v8, v9}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1349
+    aget-object v8, v2, v4
+
+    iput-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateVerStr:Ljava/lang/String;
+
+    .line 1350
+    iget-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    const v9, 0x7f0902e5
+
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(I)V
+
+    .line 1351
+    iget-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 1352
+    const/4 v8, 0x1
+
+    iput-boolean v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateState:Z
+
+    goto/16 :goto_d
+
+    .line 1339
+    .end local v4    # "i":I
+    .end local v5    # "presentVerStr":Ljava/lang/String;
+    .end local v7    # "updateFile":Ljava/io/File;
+    :cond_f5
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "artoo_"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, ".bin"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    .restart local v5    # "presentVerStr":Ljava/lang/String;
+    goto/16 :goto_66
+
+    .line 1356
+    .restart local v4    # "i":I
+    :cond_110
+    iget-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v9, ""
+
+    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    goto/16 :goto_d
+
+    .line 1343
+    .restart local v7    # "updateFile":Ljava/io/File;
+    :cond_119
+    add-int/lit8 v4, v4, -0x1
+
+    goto/16 :goto_87
+.end method
+
+.method private versionComparisonSystem()V
+    .registers 14
+
+    .prologue
+    const/4 v8, 0x0
+
+    .line 1264
+    new-instance v9, Ljava/io/File;
+
+    sget-object v10, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-direct {v9, v10}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v9}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v5
+
+    .line 1265
+    .local v5, "files":[Ljava/io/File;
+    if-nez v5, :cond_f
+
+    .line 1310
+    :cond_e
+    :goto_e
+    return-void
+
+    .line 1266
+    :cond_f
+    const/4 v0, 0x0
+
+    .line 1267
+    .local v0, "count":I
+    array-length v10, v5
+
+    move v9, v8
+
+    :goto_12
+    if-ge v9, v10, :cond_39
+
+    aget-object v2, v5, v9
+
+    .line 1268
+    .local v2, "file":Ljava/io/File;
+    invoke-virtual {v2}, Ljava/io/File;->isFile()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_36
+
+    .line 1269
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v11
+
+    const-string v12, "controller_"
+
+    invoke-virtual {v11, v12}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v11
+
+    if-eqz v11, :cond_36
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v11
+
+    const-string v12, ".md5"
+
+    invoke-virtual {v11, v12}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v11
+
+    if-nez v11, :cond_36
+
+    .line 1270
+    add-int/lit8 v0, v0, 0x1
+
+    .line 1267
+    :cond_36
+    add-int/lit8 v9, v9, 0x1
+
+    goto :goto_12
+
+    .line 1274
+    .end local v2    # "file":Ljava/io/File;
+    :cond_39
+    new-array v4, v0, [Ljava/lang/String;
+
+    .line 1275
+    .local v4, "filename":[Ljava/lang/String;
+    const/4 v0, 0x0
+
+    .line 1276
+    array-length v9, v5
+
+    :goto_3d
+    if-ge v8, v9, :cond_6a
+
+    aget-object v2, v5, v8
+
+    .line 1277
+    .restart local v2    # "file":Ljava/io/File;
+    invoke-virtual {v2}, Ljava/io/File;->isFile()Z
+
+    move-result v10
+
+    if-eqz v10, :cond_67
+
+    .line 1278
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v11, "controller_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_67
+
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v11, ".md5"
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    if-nez v10, :cond_67
+
+    .line 1279
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    aput-object v10, v4, v0
+
+    .line 1280
+    add-int/lit8 v0, v0, 0x1
+
+    .line 1276
+    :cond_67
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_3d
+
+    .line 1284
+    .end local v2    # "file":Ljava/io/File;
+    :cond_6a
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "controller_"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    iget-object v9, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionTxt:Landroid/widget/TextView;
+
+    invoke-virtual {v9}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v9
+
+    invoke-interface {v9}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, ".tar.gz"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 1285
+    .local v7, "presentVerStr":Ljava/lang/String;
+    const-string v8, "cuavlink"
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "\u7cfb\u7edf\u76ee\u524d\u7248\u672c: "
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-static {v8, v9}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1286
+    invoke-static {v4}, Ljava/util/Arrays;->sort([Ljava/lang/Object;)V
+
+    .line 1288
+    array-length v8, v4
+
+    if-eqz v8, :cond_e
+
+    .line 1289
+    array-length v8, v4
+
+    add-int/lit8 v6, v8, -0x1
+
+    .local v6, "i":I
+    :goto_ae
+    if-ltz v6, :cond_e
+
+    .line 1290
+    aget-object v8, v4, v6
+
+    invoke-virtual {v8, v7}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
+
+    move-result v8
+
+    if-lez v8, :cond_180
+
+    .line 1291
+    const-string v8, "cuavlink"
+
+    aget-object v9, v4, v6
+
+    invoke-static {v8, v9}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1292
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v9, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    aget-object v9, v4, v6
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, ".md5"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-direct {p0, v8}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getFileMD5(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1293
+    .local v3, "filemd5":Ljava/lang/String;
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v9, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    aget-object v9, v4, v6
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8, v3}, Lorg/droidplanner/android/util/CheckMD5;->CheckFileMD5(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_189
+
+    .line 1294
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "drone"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    aget-object v9, v4, v6
+
+    aget-object v10, v4, v6
+
+    const-string v11, "_"
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+
+    move-result v10
+
+    aget-object v11, v4, v6
+
+    invoke-virtual {v11}, Ljava/lang/String;->length()I
+
+    move-result v11
+
+    invoke-virtual {v9, v10, v11}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 1295
+    .local v1, "droneVerStr":Ljava/lang/String;
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v9, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    const-string v9, ".md5"
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-direct {p0, v8}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getFileMD5(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 1296
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v9, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8, v3}, Lorg/droidplanner/android/util/CheckMD5;->CheckFileMD5(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_189
+
+    .line 1297
+    const-string v8, "cuavlink"
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v10, "\u7cfb\u7edf\u66f4\u65b0\u7248\u672c: "
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    aget-object v10, v4, v6
+
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-static {v8, v9}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1298
+    aget-object v8, v4, v6
+
+    iput-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateVerStr:Ljava/lang/String;
+
+    .line 1299
+    const/4 v8, 0x1
+
+    iput-boolean v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateState:Z
+
+    .line 1300
+    iget-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->handler:Landroid/os/Handler;
+
+    iget-object v9, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateTipView:Ljava/lang/Runnable;
+
+    invoke-virtual {v8, v9}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    goto/16 :goto_e
+
+    .line 1305
+    .end local v1    # "droneVerStr":Ljava/lang/String;
+    .end local v3    # "filemd5":Ljava/lang/String;
+    :cond_180
+    iget-object v8, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->handler:Landroid/os/Handler;
+
+    iget-object v9, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateUntipView:Ljava/lang/Runnable;
+
+    invoke-virtual {v8, v9}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    goto/16 :goto_e
+
+    .line 1289
+    .restart local v3    # "filemd5":Ljava/lang/String;
+    :cond_189
+    add-int/lit8 v6, v6, -0x1
+
+    goto/16 :goto_ae
+.end method
+
+
+# virtual methods
+.method public dialog_Exit(Landroid/content/Context;)V
+    .registers 5
+    .param p1, "context"    # Landroid/content/Context;
+
+    .prologue
+    .line 598
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v0, p1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    .line 599
+    .local v0, "builder":Landroid/app/AlertDialog$Builder;
+    const v1, 0x7f0902ac
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(I)Landroid/app/AlertDialog$Builder;
+
+    .line 600
+    const v1, 0x7f0902aa
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(I)Landroid/app/AlertDialog$Builder;
+
+    .line 601
+    const v1, 0x1080027
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setIcon(I)Landroid/app/AlertDialog$Builder;
+
+    .line 602
+    const v1, 0x7f09029c
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$11;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$11;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    .line 612
+    const v1, 0x7f090295
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$12;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$12;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    .line 619
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
+
+    .line 620
+    return-void
+.end method
+
+.method public ftpDownload(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)V
+    .registers 11
+    .param p1, "url"    # Ljava/lang/String;
+    .param p2, "username"    # Ljava/lang/String;
+    .param p3, "password"    # Ljava/lang/String;
+    .param p4, "remotePath"    # Ljava/lang/String;
+    .param p5, "fileList"    # [Ljava/lang/String;
+    .param p6, "downloadPath"    # Ljava/lang/String;
+
+    .prologue
+    .line 1532
+    const-string v2, "cuavlink"
+
+    const-string v3, "enter ftpDownload"
+
+    invoke-static {v2, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1533
+    new-instance v0, Lorg/droidplanner/android/util/FTPUtils;
+
+    invoke-direct {v0, p1, p2, p3}, Lorg/droidplanner/android/util/FTPUtils;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 1535
+    .local v0, "downFtpUtils":Lorg/droidplanner/android/util/FTPUtils;
+    :try_start_c
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$37;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$37;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v0, p4, p5, p6, v2}, Lorg/droidplanner/android/util/FTPUtils;->downloadSingleFile(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Lorg/droidplanner/android/util/FTPUtils$DownLoadProgressListener;)V
+    :try_end_14
+    .catch Ljava/lang/Exception; {:try_start_c .. :try_end_14} :catch_15
+
+    .line 1575
+    :goto_14
+    return-void
+
+    .line 1571
+    :catch_15
+    move-exception v1
+
+    .line 1572
+    .local v1, "e":Ljava/lang/Exception;
+    invoke-virtual {v1}, Ljava/lang/Exception;->printStackTrace()V
+
+    goto :goto_14
+.end method
+
+.method public ftpUpload(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 12
+    .param p1, "url"    # Ljava/lang/String;
+    .param p2, "username"    # Ljava/lang/String;
+    .param p3, "password"    # Ljava/lang/String;
+    .param p4, "remotePath"    # Ljava/lang/String;
+    .param p5, "fileNamePath"    # Ljava/lang/String;
+    .param p6, "fileName"    # Ljava/lang/String;
+
+    .prologue
+    .line 1424
+    const-string v3, "cuavlink"
+
+    const-string v4, "enter ftpUpload"
+
+    invoke-static {v3, v4}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 1425
+    new-instance v2, Lorg/droidplanner/android/util/FTPUtils;
+
+    invoke-direct {v2, p1, p2, p3}, Lorg/droidplanner/android/util/FTPUtils;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 1426
+    .local v2, "ftpUtils":Lorg/droidplanner/android/util/FTPUtils;
+    new-instance v1, Ljava/io/File;
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-direct {v1, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 1427
+    .local v1, "file":Ljava/io/File;
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-nez v3, :cond_3d
+
+    .line 1428
+    const v3, 0x7f0902ab
+
+    invoke-virtual {p0, v3}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->messageTipStr:Ljava/lang/String;
+
+    .line 1429
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->handler:Landroid/os/Handler;
+
+    iget-object v4, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->messageTipView:Ljava/lang/Runnable;
+
+    invoke-virtual {v3, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 1475
+    :goto_3c
+    return-void
+
+    .line 1433
+    :cond_3d
+    :try_start_3d
+    new-instance v3, Lorg/droidplanner/android/activities/HlinkSettingsActivity$33;
+
+    invoke-direct {v3, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$33;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v2, v1, p4, v3}, Lorg/droidplanner/android/util/FTPUtils;->uploadSingleFile(Ljava/io/File;Ljava/lang/String;Lorg/droidplanner/android/util/FTPUtils$UploadProgressListener;)V
+    :try_end_45
+    .catch Ljava/lang/Exception; {:try_start_3d .. :try_end_45} :catch_46
+
+    goto :goto_3c
+
+    .line 1472
+    :catch_46
+    move-exception v0
+
+    .line 1473
+    .local v0, "e":Ljava/lang/Exception;
+    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
+
+    goto :goto_3c
+.end method
+
+.method protected getToolbarId()I
+    .registers 2
+
+    .prologue
+    .line 624
+    const v0, 0x7f1000be
+
+    return v0
+.end method
+
+.method public onCreate(Landroid/os/Bundle;)V
+    .registers 7
+    .param p1, "savedInstanceState"    # Landroid/os/Bundle;
+
+    .prologue
+    const/4 v4, 0x0
+
+    .line 136
+    invoke-super {p0, p1}, Lorg/droidplanner/android/activities/helpers/SuperUI;->onCreate(Landroid/os/Bundle;)V
+
+    .line 137
+    const v1, 0x7f040025
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setContentView(I)V
+
+    .line 139
+    const-string v1, "CUAVHLINK"
+
+    invoke-virtual {p0, v1, v4}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->writeSharedPreferences:Landroid/content/SharedPreferences;
+
+    .line 141
+    const-string v1, "CUAVHLINK"
+
+    invoke-virtual {p0, v1, v4}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    .line 143
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->writeSharedPreferences:Landroid/content/SharedPreferences;
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->editor:Landroid/content/SharedPreferences$Editor;
+
+    .line 144
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v2, "APK_VERSION"
+
+    const-string v3, "unknow"
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "unknow"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_48
+
+    .line 145
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->editor:Landroid/content/SharedPreferences$Editor;
+
+    const-string v2, "APK_VERSION"
+
+    invoke-direct {p0, v4}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getVersionInfo(I)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 146
+    sget-object v1, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-static {v1}, Lorg/droidplanner/android/util/FileOperation;->DeleteFolder(Ljava/lang/String;)Z
+
+    .line 149
+    :cond_48
+    sget-object v1, Lorg/droidplanner/android/util/ConstantData;->CUAV_SYSTEM_DIR:Ljava/lang/String;
+
+    invoke-static {v1}, Lorg/droidplanner/android/util/FileOperation;->CreateFolder(Ljava/lang/String;)Z
+
+    .line 151
+    new-instance v0, Landroid/content/IntentFilter;
+
+    const-string v1, "android.net.conn.CONNECTIVITY_CHANGE"
+
+    invoke-direct {v0, v1}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
+
+    .line 152
+    .local v0, "filter":Landroid/content/IntentFilter;
+    new-instance v1, Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkReceiver:Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;
+
+    .line 153
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkReceiver:Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;
+
+    invoke-virtual {p0, v1, v0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+
+    .line 156
+    const v1, 0x7f1000dd
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiSettingsLayout:Landroid/widget/LinearLayout;
+
+    .line 157
+    const v1, 0x7f1000df
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionUpdateLayout:Landroid/widget/LinearLayout;
+
+    .line 158
+    const v1, 0x7f1000e2
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionUpdateLayout:Landroid/widget/LinearLayout;
+
+    .line 159
+    const v1, 0x7f1000e5
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileTransferLayout:Landroid/widget/LinearLayout;
+
+    .line 160
+    const v1, 0x7f1000e9
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/RelativeLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->reconnectDroneLayout:Landroid/widget/RelativeLayout;
+
+    .line 161
+    const v1, 0x7f1000e6
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->leftFileTransLayout:Landroid/widget/LinearLayout;
+
+    .line 162
+    const v1, 0x7f1000ea
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/LinearLayout;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rightFileTransLayout:Landroid/widget/LinearLayout;
+
+    .line 163
+    const v1, 0x7f1000de
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ssidTxt:Landroid/widget/TextView;
+
+    .line 164
+    const v1, 0x7f1000e1
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionTxt:Landroid/widget/TextView;
+
+    .line 165
+    const v1, 0x7f1000e4
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionTxt:Landroid/widget/TextView;
+
+    .line 166
+    const v1, 0x7f1000e0
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    .line 167
+    const v1, 0x7f1000e3
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    .line 168
+    const v1, 0x7f1000e7
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/TextView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadStateTxt:Landroid/widget/TextView;
+
+    .line 169
+    const v1, 0x7f1000e8
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/ProgressBar;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadProBar:Landroid/widget/ProgressBar;
+
+    .line 170
+    const v1, 0x7f1000eb
+
+    invoke-virtual {p0, v1}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/ImageView;
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelImage:Landroid/widget/ImageView;
+
+    .line 171
+    new-instance v1, Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/dialog/SetWifiMsgDialog;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiDialog:Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+
+    .line 172
+    new-instance v1, Lorg/droidplanner/android/dialog/RebootDialog;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/dialog/RebootDialog;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rebootDialog:Lorg/droidplanner/android/dialog/RebootDialog;
+
+    .line 173
+    new-instance v1, Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/dialog/Stm32UpdateDialog;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateDialog:Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+
+    .line 174
+    new-instance v1, Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/dialog/ApkUpdateDialog;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkUpdateDialog:Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+
+    .line 175
+    new-instance v1, Lorg/droidplanner/android/dialog/SetChannelDialog;
+
+    invoke-direct {v1, p0}, Lorg/droidplanner/android/dialog/SetChannelDialog;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelDialog:Lorg/droidplanner/android/dialog/SetChannelDialog;
+
+    .line 177
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelDialog:Lorg/droidplanner/android/dialog/SetChannelDialog;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$1;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$1;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Lorg/droidplanner/android/dialog/SetChannelDialog;->setVDialogOnClickListener(Lorg/droidplanner/android/dialog/SetChannelDialog$VDialogClickListener;)V
+
+    .line 206
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->apkUpdateDialog:Lorg/droidplanner/android/dialog/ApkUpdateDialog;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$2;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$2;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Lorg/droidplanner/android/dialog/ApkUpdateDialog;->setVDialogOnClickListener(Lorg/droidplanner/android/dialog/ApkUpdateDialog$VDialogClickListener;)V
+
+    .line 222
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateDialog:Lorg/droidplanner/android/dialog/Stm32UpdateDialog;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$3;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$3;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Lorg/droidplanner/android/dialog/Stm32UpdateDialog;->setVDialogOnClickListener(Lorg/droidplanner/android/dialog/Stm32UpdateDialog$VDialogClickListener;)V
+
+    .line 276
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->rebootDialog:Lorg/droidplanner/android/dialog/RebootDialog;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$4;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$4;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Lorg/droidplanner/android/dialog/RebootDialog;->setVDialogOnClickListener(Lorg/droidplanner/android/dialog/RebootDialog$VDialogClickListener;)V
+
+    .line 312
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiDialog:Lorg/droidplanner/android/dialog/SetWifiMsgDialog;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$5;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$5;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Lorg/droidplanner/android/dialog/SetWifiMsgDialog;->setVDialogOnClickListener(Lorg/droidplanner/android/dialog/SetWifiMsgDialog$VDialogClickListener;)V
+
+    .line 370
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->setChannelImage:Landroid/widget/ImageView;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$6;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$6;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+
+    .line 463
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->wifiSettingsLayout:Landroid/widget/LinearLayout;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$7;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$7;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 482
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionUpdateLayout:Landroid/widget/LinearLayout;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$8;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$8;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 513
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionUpdateLayout:Landroid/widget/LinearLayout;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$9;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$9;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 545
+    iget-object v1, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->reconnectDroneLayout:Landroid/widget/RelativeLayout;
+
+    new-instance v2, Lorg/droidplanner/android/activities/HlinkSettingsActivity$10;
+
+    invoke-direct {v2, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity$10;-><init>(Lorg/droidplanner/android/activities/HlinkSettingsActivity;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/RelativeLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 560
+    return-void
+.end method
+
+.method public onDestroy()V
+    .registers 4
+
+    .prologue
+    const/4 v2, 0x0
+
+    .line 575
+    const-string v0, "cuavlink"
+
+    const-string v1, "\u7cfb\u7edf\u8bbe\u7f6e\u9875\u9762\u64a4\u9500"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 576
+    invoke-super {p0}, Lorg/droidplanner/android/activities/helpers/SuperUI;->onDestroy()V
+
+    .line 578
+    invoke-static {v2}, Lorg/droidplanner/android/util/VariableData;->setFileDownloadFlags(Z)V
+
+    .line 579
+    invoke-static {v2}, Lorg/droidplanner/android/util/VariableData;->setFileUploadFlags(Z)V
+
+    .line 581
+    iget-object v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->networkReceiver:Lorg/droidplanner/android/activities/HlinkSettingsActivity$ConnectionChangeReceiver;
+
+    invoke-virtual {p0, v0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+
+    .line 582
+    return-void
+.end method
+
+.method public onKeyDown(ILandroid/view/KeyEvent;)Z
+    .registers 6
+    .param p1, "keyCode"    # I
+    .param p2, "event"    # Landroid/view/KeyEvent;
+
+    .prologue
+    .line 586
+    const/4 v0, 0x4
+
+    if-eq p1, v0, :cond_6
+
+    const/4 v0, 0x3
+
+    if-ne p1, v0, :cond_3f
+
+    .line 588
+    :cond_6
+    invoke-virtual {p2}, Landroid/view/KeyEvent;->getRepeatCount()I
+
+    move-result v0
+
+    if-nez v0, :cond_3f
+
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    if-nez v0, :cond_14
+
+    iget v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    if-eqz v0, :cond_3f
+
+    .line 589
+    :cond_14
+    const-string v0, "cuavlink"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u6587\u4ef6\u4e0b\u8f7d\u6807\u5fd7\uff1a"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " \u6587\u4ef6\u4e0a\u4f20\u72b6\u6001\uff1a"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 590
+    invoke-virtual {p0, p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->dialog_Exit(Landroid/content/Context;)V
+
+    .line 594
+    :goto_3d
+    const/4 v0, 0x0
+
+    return v0
+
+    .line 592
+    :cond_3f
+    invoke-virtual {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->finish()V
+
+    goto :goto_3d
+.end method
+
+.method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
+    .registers 3
+    .param p1, "item"    # Landroid/view/MenuItem;
+
+    .prologue
+    .line 629
+    invoke-interface {p1}, Landroid/view/MenuItem;->getItemId()I
+
+    move-result v0
+
+    packed-switch v0, :pswitch_data_12
+
+    .line 634
+    invoke-super {p0, p1}, Lorg/droidplanner/android/activities/helpers/SuperUI;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
+
+    move-result v0
+
+    :goto_b
+    return v0
+
+    .line 631
+    :pswitch_c
+    invoke-virtual {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->onBackPressed()V
+
+    .line 632
+    const/4 v0, 0x1
+
+    goto :goto_b
+
+    .line 629
+    nop
+
+    :pswitch_data_12
+    .packed-switch 0x102002c
+        :pswitch_c
+    .end packed-switch
+.end method
+
+.method protected onStart()V
+    .registers 2
+
+    .prologue
+    const/4 v0, 0x0
+
+    .line 564
+    invoke-super {p0}, Lorg/droidplanner/android/activities/helpers/SuperUI;->onStart()V
+
+    .line 565
+    iput-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateState:Z
+
+    .line 566
+    iput-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32DownloadState:Z
+
+    .line 567
+    iput-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateState:Z
+
+    .line 568
+    iput-boolean v0, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemDownloadState:Z
+
+    .line 569
+    const/4 v0, 0x1
+
+    invoke-static {v0}, Lorg/droidplanner/android/util/VariableData;->setFileDownloadFlags(Z)V
+
+    .line 570
+    invoke-virtual {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sysInfoUpdate()V
+
+    .line 571
+    return-void
+.end method
+
+.method public sysInfoUpdate()V
+    .registers 7
+
+    .prologue
+    const/4 v4, 0x1
+
+    .line 643
+    invoke-static {p0}, Lorg/droidplanner/android/util/NetState;->isNetworkConnected(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_aa
+
+    .line 644
+    invoke-virtual {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v2
+
+    const-string v3, "wifi"
+
+    invoke-virtual {v2, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/net/wifi/WifiManager;
+
+    .line 645
+    .local v1, "wifiManager":Landroid/net/wifi/WifiManager;
+    invoke-virtual {v1}, Landroid/net/wifi/WifiManager;->getConnectionInfo()Landroid/net/wifi/WifiInfo;
+
+    move-result-object v0
+
+    .line 646
+    .local v0, "wifiInfo":Landroid/net/wifi/WifiInfo;
+    invoke-virtual {v0}, Landroid/net/wifi/WifiInfo;->getSSID()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "HackLink_"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_2f
+
+    .line 647
+    invoke-virtual {v0}, Landroid/net/wifi/WifiInfo;->getSSID()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "SoloLink_"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4c
+
+    .line 648
+    :cond_2f
+    iget v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    if-nez v2, :cond_4b
+
+    .line 649
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 650
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 652
+    const-string v2, "CHECK_SYSTEM_INFO"
+
+    iput-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendStr:Ljava/lang/String;
+
+    .line 654
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendMsgThread()V
+
+    .line 655
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->receiveMsgThread()V
+
+    .line 691
+    .end local v0    # "wifiInfo":Landroid/net/wifi/WifiInfo;
+    .end local v1    # "wifiManager":Landroid/net/wifi/WifiManager;
+    :cond_4b
+    :goto_4b
+    return-void
+
+    .line 658
+    .restart local v0    # "wifiInfo":Landroid/net/wifi/WifiInfo;
+    .restart local v1    # "wifiManager":Landroid/net/wifi/WifiManager;
+    :cond_4c
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ssidTxt:Landroid/widget/TextView;
+
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v4, "WIFISSID"
+
+    const-string v5, "HackLink_wifi"
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 659
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionTxt:Landroid/widget/TextView;
+
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v4, "STM32VERSION"
+
+    const-string v5, "9.9.9"
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 660
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionTxt:Landroid/widget/TextView;
+
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v4, "SYSTEMVERSION"
+
+    const-string v5, "9.9.9"
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 661
+    invoke-virtual {v0}, Landroid/net/wifi/WifiInfo;->getSSID()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "CUAVWLink_"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_4b
+
+    .line 662
+    invoke-virtual {v0}, Landroid/net/wifi/WifiInfo;->getSSID()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "CUAVWTR_"
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_4b
+
+    .line 663
+    iget v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    if-nez v2, :cond_4b
+
+    .line 665
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 666
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 667
+    const/4 v2, 0x0
+
+    iput v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileDownloadState:I
+
+    .line 669
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ftpVersionDownloadThread()V
+
+    goto :goto_4b
+
+    .line 673
+    .end local v0    # "wifiInfo":Landroid/net/wifi/WifiInfo;
+    .end local v1    # "wifiManager":Landroid/net/wifi/WifiManager;
+    :cond_aa
+    const-string v2, "192.168.42.110"
+
+    invoke-static {v2}, Lorg/droidplanner/android/util/NetState;->isPingIpState(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_d2
+
+    .line 674
+    iget v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->fileUploadState:I
+
+    if-nez v2, :cond_4b
+
+    .line 675
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32UpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 676
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemUpdateFlagTxt:Landroid/widget/TextView;
+
+    const-string v3, ""
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 678
+    const-string v2, "CHECK_SYSTEM_INFO"
+
+    iput-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendStr:Ljava/lang/String;
+
+    .line 680
+    iput-boolean v4, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->usbShareState:Z
+
+    .line 682
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->sendMsgThread()V
+
+    .line 683
+    invoke-direct {p0}, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->receiveMsgThread()V
+
+    goto/16 :goto_4b
+
+    .line 686
+    :cond_d2
+    const v2, 0x7f0902db
+
+    invoke-static {p0, v2, v4}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/widget/Toast;->show()V
+
+    .line 687
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->ssidTxt:Landroid/widget/TextView;
+
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v4, "WIFISSID"
+
+    const-string v5, "HackLink_wifi"
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 688
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->stm32VersionTxt:Landroid/widget/TextView;
+
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v4, "STM32VERSION"
+
+    const-string v5, "9.9.9"
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 689
+    iget-object v2, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->systemVersionTxt:Landroid/widget/TextView;
+
+    iget-object v3, p0, Lorg/droidplanner/android/activities/HlinkSettingsActivity;->readSharedPreferences:Landroid/content/SharedPreferences;
+
+    const-string v4, "SYSTEMVERSION"
+
+    const-string v5, "9.9.9"
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    goto/16 :goto_4b
+.end method
+

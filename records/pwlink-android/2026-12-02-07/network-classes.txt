@@ -1,0 +1,17 @@
+Landroid/net/ConnectivityManager$NetworkCallback;
+Landroid/net/Network;
+Landroid/net/NetworkInfo$State;
+Landroid/net/NetworkInfo;
+Landroid/net/NetworkRequest$Builder;
+Landroid/net/NetworkRequest;
+Landroid/net/wifi/ScanResult;
+Landroid/net/wifi/WifiConfiguration;
+Landroid/net/wifi/WifiInfo;
+Landroid/net/wifi/WifiManager;
+Lio/fabric/sdk/android/services/network/DefaultHttpRequestFactory;
+Lio/fabric/sdk/android/services/network/HttpMethod;
+Lio/fabric/sdk/android/services/network/HttpRequest;
+Lio/fabric/sdk/android/services/network/HttpRequestFactory;
+Lio/fabric/sdk/android/services/network/PinningInfoProvider;
+Lorg/droidplanner/android/droneshare/NetworkConnectivityReceiver;
+Lorg/droidplanner/android/utils/NetworkUtils;
