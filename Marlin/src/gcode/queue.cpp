@@ -25,6 +25,10 @@
  */
 
 #include "queue.h"
+#if defined(SMARTPRINTCORE_PX4_BOOTLOADER)
+  #include "../feature/mavlink_bootloader_request.h"
+  #include "../feature/solenoid.h"
+#endif
 GCodeQueue queue;
 
 #include "gcode.h"
@@ -457,6 +461,22 @@ void GCodeQueue::get_serial_commands() {
         SERIAL_FLUSH();
         continue;
       }
+
+      #if defined(SMARTPRINTCORE_PX4_BOOTLOADER)
+        static MavlinkBootloaderRequest boot_request[NUM_SERIAL];
+        if (boot_request[p].consume(uint8_t(c), millis())) {
+          if (boot_request[p].reboot) {
+            disable_all_solenoids();
+            HAL_PWR_EnableBkUpAccess();
+            __HAL_RCC_RTC_CLK_ENABLE();
+            __HAL_RCC_RTC_ENABLE();
+            RTC->BKP0R = 0xb0070001U; // ArduPilot RTC_BOOT_HOLD
+            __DSB();
+            NVIC_SystemReset();
+          }
+          continue;
+        }
+      #endif
 
       const char serial_char = (char)c;
       SerialState &serial = serial_state[p];

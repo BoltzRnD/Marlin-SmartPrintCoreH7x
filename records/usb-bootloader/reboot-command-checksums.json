@@ -1,0 +1,86 @@
+[
+  {
+    "path": "records\\usb-bootloader\\reboot-command-build-confirmation.log",
+    "sha256": "b72f37f5a955abdc33854d13a719f9561843e59524e547cde0a0b4b709b50f69"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-build-exit.txt",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-build-final.log",
+    "sha256": "d5d8e25d304b37b77773e1805e5e936fe91848e26dad4988923da1e31a3716fd"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-build.log",
+    "sha256": "960a4024b9e4159185148088eade247b72d499c260dc47579c3283f6168b1f1a"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-journal.md",
+    "sha256": "3b745b3921ac99885a8f660edc0171a15fca0229339cb2d5368e29dc08a75e6a"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-package-validation.txt",
+    "sha256": "b3814fbc2bc40a70d656e204ad4eaf8d7ad5271cf474440d69e9a7d8c08d45f1"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-source.zip",
+    "sha256": "1c10168ccaf70df47116d9621fca98c2bce82cdd919b390340c24c7c86095e46"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-tests-final.log",
+    "sha256": "2c9c6319f3fda667efd58947c777179a064a547dd83bb10abe941acab8b93e5e"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-tests.log",
+    "sha256": "2c9c6319f3fda667efd58947c777179a064a547dd83bb10abe941acab8b93e5e"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-v2-tests-retry.log",
+    "sha256": "58b3baac5217ce2fdbdcdfff91ba34551fe47105ebbb39a17dff74674646cf95"
+  },
+  {
+    "path": "records\\usb-bootloader\\reboot-command-v2-tests.log",
+    "sha256": "cfb2a2b14812f82afdd59c93ebed8a927d6dbab8cdadb33321ae3571f1145ae5"
+  },
+  {
+    "path": "builds\\.gitignore",
+    "sha256": "385638635cc622d30ddeaee23db477e481354e4a96c60905d3b77bdb4f6a7a8d"
+  },
+  {
+    "path": "builds\\application.bin",
+    "sha256": "c186843ddbfc1ca8b7061c39e23ba047dbc4b270b439852b42fb4506391690c7"
+  },
+  {
+    "path": "builds\\application.elf",
+    "sha256": "ead7fe9268bdc3b2cd288bb7255d150125880525512dd9a127640a414b8acaac"
+  },
+  {
+    "path": "builds\\bootloader.bin",
+    "sha256": "36b1035360d723e799cd73e2a775533b32d50babbe39c264ffc3a093714a8332"
+  },
+  {
+    "path": "builds\\bootloader.elf",
+    "sha256": "dda7ab80f190e7828af9f3dbacc98b40c68c4242d9bd8cb3b8dab63afee3a8e8"
+  },
+  {
+    "path": "builds\\firmware.apj",
+    "sha256": "9d95ed9f4a78244e0c4d3203d9f70c04666ac23d1067058ecb1bb94858d97eff"
+  },
+  {
+    "path": "builds\\initial-install.bin",
+    "sha256": "d98f36006787d7877c52d3ec92c9624255cba18d381ddc119c7523e749199365"
+  },
+  {
+    "path": "builds\\README.md",
+    "sha256": "6f1400ca29e1ed117e09d4b38f7fbded2a868b177398c7dfcdec56701f89a6d6"
+  },
+  {
+    "path": "builds\\SHA256SUMS.txt",
+    "sha256": "7d0949a88ef4f59d3f629885ff53f4dcd17f698c68df438c8355de730384fb57"
+  },
+  {
+    "path": "builds\\uploader.py",
+    "sha256": "d1c687983314838d2f317b5e5d0f17d09f091f3e1d1e20fdda2f59a1e0be2c7f"
+  }
+]

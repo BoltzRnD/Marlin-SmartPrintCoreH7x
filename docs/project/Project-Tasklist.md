@@ -57,3 +57,5 @@ T8.2 physical status (2026-12-02): stock CUAV query identified from official HFl
 M10 delivery: software and documentation complete; physical installation/USB transfer remain untested and require the initial SWD/ROM-DFU connection. No hardware write has been performed.
 
 - [x] T10.5 Investigate user-reported bootloader exit/Marlin USB failure; add board-specific vector checks and reset-like handoff, rebuild and archive. Physical retest pending.
+
+- [x] T10.6 Add CRC-checked MAVLink reboot-to-bootloader support, verify uploader compatibility, and publish builds through one fixed folder.
