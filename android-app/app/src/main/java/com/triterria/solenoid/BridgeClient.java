@@ -59,6 +59,7 @@ public final class BridgeClient implements AutoCloseable {
     }
 
     private void send(String value, int port) throws IOException {
+        System.out.println("PWLINK TX " + host.getHostAddress() + ":" + port + " bytes=" + value.length());
         byte[] bytes = value.getBytes(StandardCharsets.US_ASCII);
         socket.send(new DatagramPacket(bytes, bytes.length, host, port));
     }
@@ -79,12 +80,12 @@ public final class BridgeClient implements AutoCloseable {
             byte[] buffer = new byte[8192];
             while (!closed) {
                 if (state == State.CONNECTING && now() >= nextProbe) {
-                    if (configuredPort != 0) send("M115\n", configuredPort);
+                    if (configuredPort != 0) send("M118 P0 PWLINK_RX_PROBE\nM115\n", configuredPort);
                     else {
                         // 14550 is documented by CUAV; 14555 is a common alternate bridge input.
                         // These are read-only discovery requests, not actuator retries.
-                        send("M115\n", 14550);
-                        send("M115\n", 14555);
+                        send("M118 P0 PWLINK_RX_PROBE\nM115\n", 14550);
+                        send("M118 P0 PWLINK_RX_PROBE\nM115\n", 14555);
                     }
                     nextProbe = now() + 1500;
                 }
@@ -94,6 +95,7 @@ public final class BridgeClient implements AutoCloseable {
                 try {
                     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                     connection.receive(packet);
+                    System.out.println("PWLINK RX " + packet.getAddress().getHostAddress() + ":" + packet.getPort() + " bytes=" + packet.getLength());
                     if (!packet.getAddress().equals(host)) continue;
                     input.append(new String(packet.getData(), packet.getOffset(), packet.getLength(), StandardCharsets.UTF_8));
                     int newline;

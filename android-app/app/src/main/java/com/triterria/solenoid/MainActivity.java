@@ -268,6 +268,20 @@ public final class MainActivity extends Activity {
         disconnect();
         savePreferences();
         final int session = generation;
+        // Some OEMs reject a second temporary request for an already joined,
+        // internet-less hotspot. Bind directly to its on-link Wi-Fi network.
+        for (Network existing : connectivity.getAllNetworks()) {
+            NetworkCapabilities capabilities = connectivity.getNetworkCapabilities(existing);
+            android.net.LinkProperties links = connectivity.getLinkProperties(existing);
+            if (capabilities == null || links == null || !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) continue;
+            boolean onLink = false;
+            for (android.net.RouteInfo route : links.getRoutes())
+                if (!route.hasGateway() && route.matches(destination)) onLink = true;
+            if (onLink) {
+                startBridge(existing, destination, remotePort, session);
+                return;
+            }
+        }
         try {
             WifiNetworkSpecifier.Builder wifi = new WifiNetworkSpecifier.Builder();
             String name = ssid.getText().toString().trim();
@@ -283,12 +297,7 @@ public final class MainActivity extends Activity {
                 @Override public void onAvailable(Network network) {
                     ui.post(() -> {
                         if (session != generation || destroyed) return;
-                        if (bridge != null) bridge.close();
-                        bridge = new BridgeClient(destination, remotePort, 14550, network::bindSocket,
-                                (state, message) -> ui.post(() -> {
-                                    if (session == generation && !destroyed) render(state, message);
-                                }));
-                        bridge.start();
+                        startBridge(network, destination, remotePort, session);
                     });
                 }
                 @Override public void onUnavailable() {
@@ -310,6 +319,15 @@ public final class MainActivity extends Activity {
         boolean wasRunning = running;
         disconnect();
         render(wasRunning ? BridgeClient.State.UNCERTAIN : BridgeClient.State.DISCONNECTED, message);
+    }
+
+    private void startBridge(Network network, InetAddress destination, int remotePort, int session) {
+        if (bridge != null) bridge.close();
+        bridge = new BridgeClient(destination, remotePort, 14550, network::bindSocket,
+                (state, message) -> ui.post(() -> {
+                    if (session == generation && !destroyed) render(state, message);
+                }));
+        bridge.start();
     }
 
     private void disconnect() {

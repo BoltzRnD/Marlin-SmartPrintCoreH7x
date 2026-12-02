@@ -32,7 +32,7 @@ public class BridgeClientTest {
                         socket.receive(packet);
                         String value = new String(packet.getData(), 0, packet.getLength(), StandardCharsets.US_ASCII);
                         received.add(value);
-                        if (value.equals("M115\n")) {
+                        if (value.endsWith("M115\n")) {
                             reply(packet, "FIRMWARE_NA");
                             reply(packet, "ME:Marlin simulator\nok\n");
                         } else if (value.contains("M380 S0")) {
