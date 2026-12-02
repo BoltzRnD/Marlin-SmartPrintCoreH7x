@@ -1,0 +1,106 @@
+diff --git a/Marlin/Configuration.h b/Marlin/Configuration.h
+index 0308597b89..7fbf648452 100644
+--- a/Marlin/Configuration.h
++++ b/Marlin/Configuration.h
+@@ -566,7 +566,7 @@
+  *   998 : Dummy Table that ALWAYS reads 25°C or the temperature defined below.
+  *   999 : Dummy Table that ALWAYS reads 100°C or the temperature defined below.
+  */
+-#define TEMP_SENSOR_0 1
++#define TEMP_SENSOR_0 0 // No hotend: PB11 is a manually controlled solenoid output.
+ #define TEMP_SENSOR_1 0
+ #define TEMP_SENSOR_2 0
+ #define TEMP_SENSOR_3 0
+@@ -576,7 +576,7 @@
+ #define TEMP_SENSOR_7 0
+ #define TEMP_SENSOR_BED 1
+ #define TEMP_SENSOR_PROBE 0
+-#define TEMP_SENSOR_CHAMBER 1
++#define TEMP_SENSOR_CHAMBER 0 // No chamber heater: PA10 is a solenoid output.
+ #define TEMP_SENSOR_COOLER 0
+ #define TEMP_SENSOR_BOARD 0
+ #define TEMP_SENSOR_SOC 100
+@@ -688,7 +688,7 @@
+  * PIDTEMP : PID temperature control (~4.1K)
+  * MPCTEMP : Predictive Model temperature control. (~1.8K without auto-tune)
+  */
+-#define PIDTEMP           // See the PID Tuning Guide at https://reprap.org/wiki/PID_Tuning
++//#define PIDTEMP         // Hotend control disabled; PB11 is a digital solenoid output.
+ //#define MPCTEMP         // See https://marlinfw.org/docs/features/model_predictive_control.html
+ 
+ #define PID_MAX  255      // Limit hotend current while PID is active (see PID_FUNCTIONAL_RANGE below); 255=full current
+diff --git a/Marlin/Configuration_adv.h b/Marlin/Configuration_adv.h
+index 654f6e716f..83e810bc09 100644
+--- a/Marlin/Configuration_adv.h
++++ b/Marlin/Configuration_adv.h
+@@ -226,7 +226,7 @@
+     #endif
+   #endif
+ 
+-  #define CHAMBER_FAN               // Enable a fan on the chamber
++  //#define CHAMBER_FAN             // PE1 is a digital solenoid output.
+   #if ENABLED(CHAMBER_FAN)
+     #define CHAMBER_FAN_INDEX   3   // Index of a fan to repurpose as the chamber fan. (Default: first unused fan)
+     #define CHAMBER_FAN_MODE      0   // Fan control mode: 0=Static; 1=Linear increase when temp is higher than target; 2=V-shaped curve; 3=similar to 1 but fan is always on.
+@@ -923,6 +923,10 @@
+ // Define SOL0_PIN, SOL1_PIN, etc., for each extruder that has a solenoid.
+ //#define EXT_SOLENOID
+ 
++// Independent digital outputs: M380 S0/1/2 = ON, M381 S0/1/2 = OFF.
++// Board mapping: SOL0=PA10, SOL1=PE1, SOL2=PB11. No PWM or temperature control.
++#define MANUAL_SOLENOID_CONTROL
++
+ // @section homing
+ 
+ /**
+diff --git a/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h b/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h
+index b768d409ec..c888aa07c3 100644
+--- a/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h
++++ b/Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h
+@@ -83,7 +83,7 @@
+ #define FAN0_PIN PB1
+ //#define FAN1_PIN PB3
+ #define FAN2_PIN PB4
+-#define FAN3_PIN PE1
++// PE1 is reserved for SOL1 (manual digital solenoid control).
+ 
+ // Extruder (E0)
+ #define E0_STEP_PIN PF4
+@@ -111,13 +111,13 @@
+ 
+ // Chamber
+ #define TEMP_CHAMBER_PIN PF11
+-#define HEATER_CHAMBER_PIN PA10
++// PA10 is reserved for SOL0 (not a chamber heater).
+ 
+ // Heaters
+-//#define HEATER_0_PIN PA10
+-#define HEATER_0_PIN PB11
+-//#define HEATER_1_PIN PE1
+-//#define HEATER_2_PIN PB11
++// Former heater ports are independent active-high digital solenoid outputs.
++#define SOL0_PIN PA10
++#define SOL1_PIN PE1
++#define SOL2_PIN PB11
+ #define TEMP_0_PIN PF12
+ //#define TEMP_1_PIN PF13
+ //#define TEMP_2_PIN PF14
+@@ -125,8 +125,9 @@
+ #define Z_MIN_PROBE_PIN PA4
+ 
+ #define BOARD_PREINIT() { \
+-  OUT_WRITE_OD(PA10, 0); \
+-  OUT_WRITE_OD(HEATER_0_PIN, 0); \
++  OUT_WRITE(SOL0_PIN, LOW); \
++  OUT_WRITE(SOL1_PIN, LOW); \
++  OUT_WRITE(SOL2_PIN, LOW); \
+   OUT_WRITE_OD(HEATER_BED_PIN, 0); \
+   OUT_WRITE_OD(FAN0_PIN, 0); \
+ }
+@@ -428,4 +429,4 @@
+ #define LCD_P2_06_PIN                         PE3
+ #define LCD_P2_07_PIN                         PE2
+ #define LCD_P2_08_PIN                         PE6
+-#define LCD_P2_09_PIN                         PE5
+\ No newline at end of file
++#define LCD_P2_09_PIN                         PE5

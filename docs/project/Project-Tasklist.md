@@ -1,6 +1,6 @@
 # Project Tasklist
 
-Scope: inspect existing heater output control and build SmartPrintCoreH7x. No heater behavior changes requested.
+Initial scope (M1-M2): inspect existing heater output control and build SmartPrintCoreH7x. Follow-up scope (M3-M4): repurpose PA10, PE1 and PB11 as manual digital solenoids and document G-codes.
 
 ## M1 - Heater control inspection
 - [x] T1.1 Trace active settings, board pins and output implementation.
@@ -10,3 +10,11 @@ Scope: inspect existing heater output control and build SmartPrintCoreH7x. No he
 - [x] T2.1 Build the existing configuration using STM32H743Vx_spc.
 - [x] T2.2 Archive inputs, build log, available binaries, checksums and results.
 - [x] T2.3 Update manuals and commit this task's records.
+
+## M3 - Digital solenoid outputs (user requested)
+- [x] T3.1 Map PA10, PE1 and PB11 to independent manual solenoids; remove heater/fan ownership and initialize off.
+- [x] T3.2 Verify source control path and document on/off G-codes.
+
+## M4 - Solenoid firmware build
+- [x] T4.1 Compile SmartPrintCoreH7x with the solenoid configuration.
+- [x] T4.2 Archive inputs, validation, logs, artifacts and checksums; update manuals and commit.

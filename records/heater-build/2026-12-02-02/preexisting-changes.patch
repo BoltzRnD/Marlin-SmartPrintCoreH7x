@@ -1,0 +1,29 @@
+diff --git a/.vscode/extensions.json b/.vscode/extensions.json
+index 52fe2a0bdb..f218689232 100644
+--- a/.vscode/extensions.json
++++ b/.vscode/extensions.json
+@@ -7,6 +7,7 @@
+     ],
+     "unwantedRecommendations": [
+         "ms-vscode-remote.remote-containers",
+-        "ms-vscode.cpptools-extension-pack"
++        "ms-vscode.cpptools-extension-pack",
++        "pioarduino.pioarduino-ide"
+     ]
+ }
+diff --git a/docs/project/Project-Tasklist.md b/docs/project/Project-Tasklist.md
+index d64f582fd4..b2322e77d2 100644
+--- a/docs/project/Project-Tasklist.md
++++ b/docs/project/Project-Tasklist.md
+@@ -10,3 +10,11 @@ Scope: inspect existing heater output control and build SmartPrintCoreH7x. No he
+ - [x] T2.1 Build the existing configuration using STM32H743Vx_spc.
+ - [x] T2.2 Archive inputs, build log, available binaries, checksums and results.
+ - [x] T2.3 Update manuals and commit this task's records.
++
++## M3 - Digital solenoid outputs (user requested)
++- [ ] T3.1 Map PA10, PE1 and PB11 to independent manual solenoids; remove heater/fan ownership and initialize off.
++- [ ] T3.2 Verify source control path and document on/off G-codes.
++
++## M4 - Solenoid firmware build
++- [ ] T4.1 Compile SmartPrintCoreH7x with the solenoid configuration.
++- [ ] T4.2 Archive inputs, validation, logs, artifacts and checksums; update manuals and commit.

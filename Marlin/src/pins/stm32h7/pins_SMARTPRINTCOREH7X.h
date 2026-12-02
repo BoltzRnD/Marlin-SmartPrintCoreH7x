@@ -83,7 +83,7 @@
 #define FAN0_PIN PB1
 //#define FAN1_PIN PB3
 #define FAN2_PIN PB4
-#define FAN3_PIN PE1
+// PE1 is reserved for SOL1 (manual digital solenoid control).
 
 // Extruder (E0)
 #define E0_STEP_PIN PF4
@@ -111,13 +111,13 @@
 
 // Chamber
 #define TEMP_CHAMBER_PIN PF11
-#define HEATER_CHAMBER_PIN PA10
+// PA10 is reserved for SOL0 (not a chamber heater).
 
 // Heaters
-//#define HEATER_0_PIN PA10
-#define HEATER_0_PIN PB11
-//#define HEATER_1_PIN PE1
-//#define HEATER_2_PIN PB11
+// Former heater ports are independent active-high digital solenoid outputs.
+#define SOL0_PIN PA10
+#define SOL1_PIN PE1
+#define SOL2_PIN PB11
 #define TEMP_0_PIN PF12
 //#define TEMP_1_PIN PF13
 //#define TEMP_2_PIN PF14
@@ -125,8 +125,9 @@
 #define Z_MIN_PROBE_PIN PA4
 
 #define BOARD_PREINIT() { \
-  OUT_WRITE_OD(PA10, 0); \
-  OUT_WRITE_OD(HEATER_0_PIN, 0); \
+  OUT_WRITE(SOL0_PIN, LOW); \
+  OUT_WRITE(SOL1_PIN, LOW); \
+  OUT_WRITE(SOL2_PIN, LOW); \
   OUT_WRITE_OD(HEATER_BED_PIN, 0); \
   OUT_WRITE_OD(FAN0_PIN, 0); \
 }

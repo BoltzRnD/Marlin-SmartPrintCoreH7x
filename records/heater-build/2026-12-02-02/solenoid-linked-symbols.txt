@@ -1,0 +1,5 @@
+0800bafc T enable_solenoid(unsigned char)
+0800bb02 T disable_solenoid(unsigned char)
+0800ba78 t set_solenoid(unsigned char, unsigned char)
+080116c8 T GcodeSuite::M380()
+080116e2 T GcodeSuite::M381()

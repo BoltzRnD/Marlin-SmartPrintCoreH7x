@@ -226,7 +226,7 @@
     #endif
   #endif
 
-  #define CHAMBER_FAN               // Enable a fan on the chamber
+  //#define CHAMBER_FAN             // PE1 is a digital solenoid output.
   #if ENABLED(CHAMBER_FAN)
     #define CHAMBER_FAN_INDEX   3   // Index of a fan to repurpose as the chamber fan. (Default: first unused fan)
     #define CHAMBER_FAN_MODE      0   // Fan control mode: 0=Static; 1=Linear increase when temp is higher than target; 2=V-shaped curve; 3=similar to 1 but fan is always on.
@@ -922,6 +922,10 @@
 // Activate a solenoid on the active extruder with M380. Disable all with M381.
 // Define SOL0_PIN, SOL1_PIN, etc., for each extruder that has a solenoid.
 //#define EXT_SOLENOID
+
+// Independent digital outputs: M380 S0/1/2 = ON, M381 S0/1/2 = OFF.
+// Board mapping: SOL0=PA10, SOL1=PE1, SOL2=PB11. No PWM or temperature control.
+#define MANUAL_SOLENOID_CONTROL
 
 // @section homing
 

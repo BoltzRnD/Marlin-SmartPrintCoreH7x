@@ -3,5 +3,6 @@
 | Iteration | Scope | Record |
 | --- | --- | --- |
 | 2026-12-02-01 | Existing heater modes and SmartPrintCoreH7x build | [Journal](2026-12-02-01/journal.md), [inspection](2026-12-02-01/inspection.md) |
+| 2026-12-02-02 | Digital solenoids PA10/PE1/PB11 and rebuilt firmware | [Journal](2026-12-02-02/journal.md), [verification](2026-12-02-02/verification.md) |
 
-Each iteration retains its attempts, inputs, source revision and SHA256 manifest. Ignored ELF/HEX and binary artifacts remain in the local artifacts folder; do not delete them as temporary build files.
+Each iteration retains its attempts, inputs, source revision and SHA256 manifest. Binary artifacts remain in the durable local artifacts folder, excluded from Git; do not delete them as temporary build files.

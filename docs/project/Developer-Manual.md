@@ -3,3 +3,14 @@
 Inspect Configuration.h, Configuration_adv.h, the SmartPrintCoreH7x pins header and temperature.cpp together. A digital GPIO write can still be part of software PWM. Do not infer on/off-only control from a pin definition.
 
 Keep the architecture fixed without user consent. Complete Project-Tasklist.md sequentially. Archive each test/build attempt with inputs, source revision, log, results and SHA256 manifest. Commit only changes belonging to this task; preserve pre-existing user edits.
+
+## Manual solenoid configuration (2026-12-02)
+
+- Configuration_adv.h enables MANUAL_SOLENOID_CONTROL; EXT_SOLENOID remains disabled to avoid tool-change switching.
+- SOL0=PA10, SOL1=PE1, SOL2=PB11 in the board pins header. BOARD_PREINIT drives all three LOW in push-pull GPIO output mode.
+- Remove FAN3, HEATER_0 and HEATER_CHAMBER assignments. TEMP_SENSOR_0=0 means HOTENDS=0 in this Marlin version while EXTRUDERS=1 preserves its motor. TEMP_SENSOR_CHAMBER=0 and disabled CHAMBER_FAN remove chamber ownership. PIDTEMP is disabled explicitly.
+- Native solenoid.cpp uses OUT_WRITE with HIGH/LOW; STM32 fastio.h sets GPIO OUTPUT and writes the BSRR register. It does not call PWM functions.
+- M380/M381 use S as a zero-based solenoid index. Bare M381 is not all-off under MANUAL_SOLENOID_CONTROL. These outputs remain latched through host disconnects and are not shut off by existing M112 heater handling.
+- The bed PB0 control is retained. Direct-pin M42 control stays disabled.
+
+Validation is in records/heater-build/2026-12-02-02: compiler macro dump, validation script/result, diff, build log, binaries and SHA256 manifest. No hardware tests are represented as passing.

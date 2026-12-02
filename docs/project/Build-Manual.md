@@ -1,17 +1,20 @@
 # Build Manual
 
-From the repository root, run:
+From the repository root, use the existing SmartPrintCoreH7x environment. It is named STM32H743Vx_spc but selects STM32H723ZET6 (marlin_STM32H723ZE); preserve that existing MCU/flash definition unless the hardware is checked.
 
+For an isolated build that avoids VS Code project-init dependency conflicts:
 ```powershell
+$env:PLATFORMIO_LIBDEPS_DIR = Join-Path (Get-Location) '.pio-solenoid/libdeps'
+$env:PLATFORMIO_BUILD_DIR = Join-Path (Get-Location) '.pio-solenoid/build'
 & "$env:USERPROFILE/.platformio/penv/Scripts/platformio.exe" run -e STM32H743Vx_spc
 ```
 
-Build products appear under .pio/build/STM32H743Vx_spc. Preserve the log and copy the final binaries into a new records/heater-build iteration. A successful compilation is not a hardware test.
+Products appear under .pio-solenoid/build/STM32H743Vx_spc. The usual command without these overrides uses .pio/build/STM32H743Vx_spc. Use the new solenoid artifact from iteration 2026-12-02-02; the earlier iteration 01 contains the original heater/PWM firmware.
 
-Build archive: records/heater-build/2026-12-02-01. Attempt 01 could not access PlatformIO's shared cache within the sandbox; attempt 02 uses the same command with that access enabled. Keep both logs.
+Archive every attempt in records/heater-build with its log, exact inputs, source patch/revision, available binaries and SHA256SUMS.txt. Keep failed attempts. Archive BIN and ELF files outside the temporary PlatformIO directories.
 
-The environment name contains H743, but its board JSON selects STM32H723ZET6. Do not change MCU or upload offsets without checking the actual hardware.
+This task does not upload firmware or test hardware. The existing MARLIN_DEV_MODE remains enabled and produces its final-build warning plus the long/int-size warning.
 
-Latest result: 2026-12-02 attempt 02 passed; flash 250996 bytes, RAM 34712 bytes. Durable BIN/ELF files are in records/heater-build/2026-12-02-01/artifacts/. See result.md and SHA256SUMS.txt there.
+Dependency recovery for iteration 02 is recorded in dependency-repair.log and dependency-isolated-preparation.log. repair_dependency.py describes the first full ZIP repair; prepare_isolated_dependency.py describes the isolated source extraction (docs/examples omitted). The intact configured TMCStepper source ZIP is retained under iteration 02 artifacts. A successful build is separate from electrical validation.
 
-The successful build retains existing MARLIN_DEV_MODE and emits its final-build warning plus a long/int-size warning. See the full build log.
+Latest build: iteration 2026-12-02-02 attempt 03 passed; flash 240072 bytes (45.8%), RAM 34548 bytes (6.0%). BIN/ELF and the intact TMC source ZIP are preserved in that iteration's artifacts folder.
