@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.triterria.solenoid.SequenceMacroTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-02T10:04:11" hostname="SAIRAP14" time="0.007">
+  <properties/>
+  <testcase name="requestedOrderAndTwoSecondDefaults" classname="com.triterria.solenoid.SequenceMacroTest" time="0.001"/>
+  <testcase name="rejectsOutOfRangeAndGcodeInjection" classname="com.triterria.solenoid.SequenceMacroTest" time="0.003"/>
+  <testcase name="zeroAndMaximumHaveNoPhoneSideTiming" classname="com.triterria.solenoid.SequenceMacroTest" time="0.0"/>
+  <testcase name="identifierCannotInjectCommands" classname="com.triterria.solenoid.SequenceMacroTest" time="0.001"/>
+  <testcase name="parsesLimitsAndDecimalsExactly" classname="com.triterria.solenoid.SequenceMacroTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,5 @@
+<resources>
+    <item name="time_x" type="id" /><item name="time_y" type="id" /><item name="time_z" type="id" />
+    <item name="slider_x" type="id" /><item name="slider_y" type="id" /><item name="slider_z" type="id" />
+    <item name="trigger" type="id" />
+</resources>
