@@ -33,3 +33,7 @@ First verify the connector signal circuit/voltage and disconnect solenoid loads.
 This procedure is documented, not a claim that physical testing has passed. No autopilot output pin or voltage has yet been identified/verified. Do not connect the servo power rail to the endstop signal.
 
 PC0 voltage check: ST DS13313 Rev5 lists PC0 as FT_ha, a 5V-tolerant digital I/O. Latest iteration03 disables both internal pulls, as required for an above-supply signal. Earlier iteration02 enabled an internal pulldown and is superseded for 5V use. Keep the controller powered while applying 5V; observe supply-dependent limits. Connector conditioning remains unverified. If no suitable board bias exists, use an external weak pulldown (e.g.47k to GND) after checking the circuit. This is a datasheet/source check, not a physical 5V test.
+
+## PX4-compatible USB bootloader
+
+See [bootloader build, installation and update instructions](../../bootloader/README.md). Use STM32H743Vx_spc_px4 for the application at0x08020000; the existing standalone target remains at0x08000000. Initial-install.bin contains both bootloader and application and is installed at0x08000000 through SWD/confirmed ROM DFU. Later USB updates use firmware.apj and bootloader/scripts/uploader.py, with matching private board ID60000. Builds/package checks passed; physical boot and USB update have not been tested. Do not confuse the two image types.

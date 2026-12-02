@@ -1,0 +1,29 @@
+# SmartPrintCoreH7x USB updates
+
+Build and package validation passed; physical installation/USB upload remain untested. Do not flash an application-only image at address0x08000000. The bootloader-aware application starts at0x08020000. The standalone Marlin environment remains available.
+
+This uses the official ArduPilot bootloader/PX4 upload protocol with a custom board definition. Private local board ID60000 is not an upstream board allocation. The application remains Marlin with PC0 PWM sequence support.
+
+Build bootloader (existing Ubuntu24.04 WSL tools): run scripts/prepare-wsl.sh, then scripts/build-bootloader-wsl.sh from the project root inside WSL. Upstream commit is pinned in board.json. prepare uses the downloaded official vendor checkout as a Git object source. The isolated Linux build path avoids Windows path length and space limitations. The build script includes a narrow recorded fix for upstream Waf's missing bin group in bootloader-only builds.
+
+Build application: use PlatformIO environment STM32H743Vx_spc_px4. Use scripts/firmware.py package --bin APPLICATION.bin --elf APPLICATION.elf --out firmware.apj. It rejects wrong vectors, addresses and flash bounds. scripts/firmware.py verify firmware.apj checks metadata, hash and protocol CRC. scripts/firmware.py combine --bootloader bootloader.bin --apj firmware.apj --out initial-install.bin creates the initial image for address0x08000000.
+
+Initial install requires SWD or STM32 ROM DFU. Bootloader and combined-image software checks passed. Physical installation and USB upload have not been tested. Back up the existing flash before initial installation.
+
+After installation: run python bootloader/scripts/uploader.py --port COM9 firmware.apj and reset the board during detection; select the actual bootloader COM port (which may differ from Marlin COM9). Alternatively M997 resets Marlin to open the five-second bootloader window. Close other serial monitors. The uploader speaks the PX4 protocol, not G-code. Never bypass a board ID mismatch using --force. Python requires pyserial.
+
+Flash map: bootloader0x08000000..0x0801FFFF; application0x08020000..0x0807FFFF. The bootloader configures PA10/PE1/PB11 LOW, PC0 input without internal pulls, USB PA11/PA12, and25MHz HSE. Reset-time levels before GPIO initialization depend on board hardware. No physical solenoid switching is part of build validation.
+
+Licensing: uploader.py retains upstream PX4 BSD copyright/license text. Bootloader source is ArduPilot GPLv3-or-later; retain upstream COPYING.txt and exact source revision/patches with distributed binaries. No upstream PR or publication has been made.
+
+## First installation with STM32CubeProgrammer
+
+1. Disconnect solenoid loads and keep PWM low. Connect SWD (SWDIO PA13, SWCLK PA14, GND and target voltage reference) using the board pinout.
+2. Connect STM32CubeProgrammer to the target. Read the existing512KiB flash starting at0x08000000 and save a backup before writing.
+3. Select records/usb-bootloader/2026-12-02-01/artifacts/initial-install.bin. Program at0x08000000 with verification enabled. This replaces the existing firmware and installs both bootloader and offset application.
+4. Reset. During the five-second bootloader window, check for USB VID1209/PID5741 and product SmartPrintCoreH7x-BL. After handoff, Marlin USB should return. Check M115 and M119 without actuating outputs.
+5. Test an application update with uploader.py using firmware.apj and a reset. A successful real transfer must include erase, program and verify; a successful build or APJ parse alone does not prove USB uploading works.
+
+A ROM-DFU first install is an alternative only if the board's BOOT0/reset wiring and supported USB ROM path are confirmed. Never write a raw application BIN to0x08000000 after bootloader installation. Future application updates use firmware.apj; do not upload initial-install.bin through uploader.py.
+
+Delivered artifacts are under records/usb-bootloader/2026-12-02-01/artifacts: bootloader.bin/.elf, application.bin/.elf, firmware.apj and initial-install.bin. bootloader-source.tar.gz preserves the native source tree and pinned modules; upstream-changes.patch records the Waf and25MHz type2 clock fixes. GPL license is included in that source archive. Application offset leaves393216bytes; bootloader total flash usage18204bytes. Physical behavior remains unverified.

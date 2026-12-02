@@ -1,0 +1,10 @@
+# PX4-compatible USB bootloader study - 2026-12-02
+Status: IN PROGRESS.
+User requested ArduPilot/PX4 USB bootloader plus uploader.py updates for the existing SmartPrintCoreH7x Marlin application. Existing board target is STM32H723ZET6,512KiB flash; current application starts at0x08000000 and has no bootloader reservation. USB is PA11/PA12 OTG_HS internal FS. Existing clock code uses a25MHz HSE. Native outputs PA10,PE1,PB11 must remain low throughout bootloader operation. Initial install is separate from builds and must not overwrite the existing board without a concrete reviewed artifact/procedure. Existing unrelated VSCode change excluded.
+
+Goal tool could not create a new goal because the older WiFi/app goal remains unfinished/usage-limited; no unrelated goal was marked complete. This new authorized work is tracked under M10.
+
+Application build02 PASS (offset0x08020000); package241028bytes of393216available. Upstream uploader loaded board60000 and matched protocol CRC0x50221065. Bootloader attempts01/02/03/04 failed respectively on obsolete optimization directive, missing lwIP headers, upstream missing bin program group, and missing Picolibc sources. Each failure retained. Automatic approval failed once due workspace credits; later continuation allowed dependency fetching again. No hardware writes performed.
+Build06 PASS: bootloader flash18204bytes/BSS12008; 25MHz type2 clock branch preserves400/800/384MHz PLL VCOs. Combined initial install image generated and vector/bounds checked. No hardware installation/upload performed. Source archival, manuals and commit still pending.
+
+Delivery validation attempt01 failed on test macro naming (MODER versus MODE); attempt02 exposed an invalid test assumption that reset vectors alone identify link base. Actual packager uses ELF segment validation; attempt03 exercised that path and correctly rejected the standalone application. Final checks PASS; generated GPIO states checked from native hwdef. USB and hardware checks remain NOT TESTED. Waf and clock fixes are reproducible through build script and archived patch.

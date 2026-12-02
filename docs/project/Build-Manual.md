@@ -30,3 +30,7 @@ Build the same STM32H743Vx_spc environment with the existing isolated paths show
 PWM state tests: compile records/pwm-input/2026-12-02-02/sequence_tests.cpp with arm-none-eabi-g++ -std=c++14 -Wall -Wextra -Werror -c. Its seven static assertions evaluate the actual production state machine. Archive the resulting object and compiler exit/log. Iteration02 contains the firmware build logs, tests, BIN/ELF, source inputs, patch and checksum manifest. Build success is separate from flashing and physical testing.
 
 Latest PWM artifact: records/pwm-input/2026-12-02-03/artifacts/firmware.bin. This rebuild removes the PC0 internal pulldown for compliance with the MCU 5V digital-input conditions. Build passed; physical connector compatibility remains unverified.
+
+## PX4-compatible USB bootloader
+
+See [bootloader build, installation and update instructions](../../bootloader/README.md). Use STM32H743Vx_spc_px4 for the application at0x08020000; the existing standalone target remains at0x08000000. Initial-install.bin contains both bootloader and application and is installed at0x08000000 through SWD/confirmed ROM DFU. Later USB updates use firmware.apj and bootloader/scripts/uploader.py, with matching private board ID60000. Builds/package checks passed; physical boot and USB update have not been tested. Do not confuse the two image types.

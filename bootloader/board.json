@@ -1,0 +1,13 @@
+{
+  "name": "SmartPrintCoreH7x",
+  "mcu": "STM32H723ZET6",
+  "flash_base": 134217728,
+  "flash_size": 524288,
+  "application_offset": 131072,
+  "board_id": 60000,
+  "board_id_scope": "Private local development ID; not an upstream allocation",
+  "hse_hz": 25000000,
+  "bootloader_timeout_ms": 5000,
+  "upstream_repository": "https://github.com/ArduPilot/ardupilot.git",
+  "upstream_commit": "ed68f4e6aa8e8657f524dfa33469372694758793"
+}

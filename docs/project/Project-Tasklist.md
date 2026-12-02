@@ -47,3 +47,11 @@ T8.2 physical status (2026-12-02): stock CUAV query identified from official HFl
 - [x] T9.3 Verify timing, rearming, invalid/lost signal handling and compile SmartPrintCoreH7x.
 - [x] T9.4 Archive build/source/results, update manuals and commit; physical input/actuator test remains separate.
 - [x] T9.5 Verify PC0 5V tolerance and firmware pull configuration; correct, rebuild and archive findings.
+
+## M10 - PX4-compatible USB bootloader (user requested)
+- [x] T10.1 Check upstream STM32H723 support, board USB/clock/pins and flash layout; record the bootloader architecture extension.
+- [x] T10.2 Build a board-specific ArduPilot bootloader that holds all three solenoids OFF; package offset Marlin firmware for uploader.py.
+- [x] T10.3 Validate flash layout, package metadata and upload tooling; archive source/build artifacts and update manuals.
+- [x] T10.4 Commit and deliver the installation/update procedure; distinguish build checks from physical installation and USB upload testing.
+
+M10 delivery: software and documentation complete; physical installation/USB transfer remain untested and require the initial SWD/ROM-DFU connection. No hardware write has been performed.

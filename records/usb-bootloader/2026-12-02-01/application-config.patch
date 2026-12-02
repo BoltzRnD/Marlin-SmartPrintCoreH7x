@@ -1,0 +1,17 @@
+diff --git a/ini/stm32h7.ini b/ini/stm32h7.ini
+index 3c4f79c42b..21d4ca1f25 100644
+--- a/ini/stm32h7.ini
++++ b/ini/stm32h7.ini
+@@ -167,4 +167,10 @@ build_flags                 = ${stm32_variant.build_flags}
+                               -UI2C5_BASE
+ #upload_protocol             = cmsis-dap
+ upload_protocol             = stlink
+-debug_tool                  = stlink
+\ No newline at end of file
++debug_tool                  = stlink
++# SmartPrintCoreH7x application behind the PX4-compatible USB bootloader.
++# LD script subtracts the 128KiB offset from the existing 512KiB physical limit.
++[env:STM32H743Vx_spc_px4]
++extends                     = env:STM32H743Vx_spc
++board_build.offset          = 0x20000
++board_upload.offset_address = 0x08020000

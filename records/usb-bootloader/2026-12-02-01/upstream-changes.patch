@@ -1,0 +1,55 @@
+diff --git a/Tools/ardupilotwaf/ardupilotwaf.py b/Tools/ardupilotwaf/ardupilotwaf.py
+index 03cc858..ba7430e 100644
+--- a/Tools/ardupilotwaf/ardupilotwaf.py
++++ b/Tools/ardupilotwaf/ardupilotwaf.py
+@@ -800,7 +800,8 @@ def _select_programs_from_group(bld):
+             groups = ['bin']
+ 
+     possible_groups = list(_grouped_programs.keys())
+-    possible_groups.remove('bin')       # Remove `bin` so as not to duplicate all items in bin
++    if 'bin' in possible_groups:
++        possible_groups.remove('bin')
+     if 'all' in groups:
+         groups = possible_groups
+ 
+diff --git a/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h b/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h
+index f02c9f1..4985bba 100644
+--- a/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h
++++ b/libraries/AP_HAL_ChibiOS/hwdef/common/stm32h7_type2_mcuconf.h
+@@ -140,11 +140,19 @@
+ #define STM32_PLLSRC                        STM32_PLLSRC_HSE_CK
+ #define STM32_CKPERSEL                      STM32_CKPERSEL_HSE_CK
+ 
++#elif STM32_HSECLK == 25000000U
++#define STM32_HSE_ENABLED TRUE
++#define STM32_HSI_ENABLED FALSE
++#define STM32_PLL1_DIVM_VALUE 5
++#define STM32_PLL2_DIVM_VALUE 5
++#define STM32_PLL3_DIVM_VALUE 25
++#define STM32_PLLSRC STM32_PLLSRC_HSE_CK
++#define STM32_CKPERSEL STM32_CKPERSEL_HSE_CK
+ #else
+ #error "Unsupported HSE clock"
+ #endif
+ 
+-#if (STM32_HSECLK == 0U) || (STM32_HSECLK == 8000000U) || (STM32_HSECLK == 16000000U)
++#if (STM32_HSECLK == 0U) || (STM32_HSECLK == 8000000U) || (STM32_HSECLK == 16000000U) || (STM32_HSECLK == 25000000U)
+ // common clock tree for multiples of 8MHz crystals
+ #ifdef HAL_CUSTOM_MCU_CLOCKRATE
+ #if HAL_CUSTOM_MCU_CLOCKRATE == 520000000
+@@ -174,6 +182,15 @@
+ #define STM32_PLL3_DIVN_VALUE               192
+ #define STM32_PLL3_DIVQ_VALUE               2
+ #define STM32_PLL3_DIVR_VALUE               12
++#if STM32_HSECLK == 25000000U
++// Preserve 400/800/384MHz PLL VCOs with the board's 25MHz HSE.
++#undef STM32_PLL1_DIVN_VALUE
++#undef STM32_PLL2_DIVN_VALUE
++#undef STM32_PLL3_DIVN_VALUE
++#define STM32_PLL1_DIVN_VALUE 80
++#define STM32_PLL2_DIVN_VALUE 160
++#define STM32_PLL3_DIVN_VALUE 384
++#endif
+ #endif // clock selection
+ 
+ /*

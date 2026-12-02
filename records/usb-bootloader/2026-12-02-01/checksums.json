@@ -1,0 +1,237 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 13,
+    "sha256": "c270f7ac8405294c7f3c7804acae937390de2e94e2d38fb457c514615ef6ac78"
+  },
+  {
+    "path": "application-build-attempt-01.log",
+    "bytes": 690,
+    "sha256": "29c8893fa8e141e4623cc87786926e304553c658df42e81924d7ea6eafdc7192"
+  },
+  {
+    "path": "application-build-attempt-02.log",
+    "bytes": 115474,
+    "sha256": "83906201ef3dde75f4202dcdc067afbb232ddb69e620b5137367fcff0ab51fbe"
+  },
+  {
+    "path": "application-build-exit-code.txt",
+    "bytes": 3,
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "application-config.patch",
+    "bytes": 750,
+    "sha256": "112c517762907730c6798e2c9b92cd5b9a7127be996bd9f099873ed841f4b087"
+  },
+  {
+    "path": "archive-source.sh",
+    "bytes": 455,
+    "sha256": "5272088e7f8df5ebaadd8cf42c175998204f73f8495bb9e434343aee5a44c24a"
+  },
+  {
+    "path": "artifacts/application.bin",
+    "bytes": 241028,
+    "sha256": "4f3883720729f3f9fedbf49722fb50112f0e693132bd10584ed51bd64ff65112"
+  },
+  {
+    "path": "artifacts/application.elf",
+    "bytes": 26179544,
+    "sha256": "67db431c460fa7bcfc75e062ffe98c14d20d98390e74a9256e8960935ff3f59e"
+  },
+  {
+    "path": "artifacts/bad-hash.apj",
+    "bytes": 211683,
+    "sha256": "b51edb174ad606037e62dfc8e246284c3f7a4e69d5b824d2fd8cf94b8302ea5b"
+  },
+  {
+    "path": "artifacts/bootloader-source.tar.gz",
+    "bytes": 407390766,
+    "sha256": "167a0acfda23dc1f0e003debbdf506609866ef1c45ab6e56fc2002566de9c278"
+  },
+  {
+    "path": "artifacts/bootloader.bin",
+    "bytes": 18204,
+    "sha256": "11f05a4f4ecdb2871025565e4a4ef32a726c02fba60350c3fd55515e3af2a707"
+  },
+  {
+    "path": "artifacts/bootloader.elf",
+    "bytes": 163944,
+    "sha256": "131ad981309d83c8db0e21072f3a13f74b1913f3f691a11c5f5fe20f491a0ded"
+  },
+  {
+    "path": "artifacts/firmware.apj",
+    "bytes": 211724,
+    "sha256": "4a1c5530c5c1815608b6b4519a611b79004d709b7788784140cc87e55e09b3d1"
+  },
+  {
+    "path": "artifacts/initial-install.bin",
+    "bytes": 372100,
+    "sha256": "b7b8c8c108ad5da343ebf15a41f85f7fab86a27caec153aadbfdf6be58d5e3b6"
+  },
+  {
+    "path": "artifacts/wrong-board.apj",
+    "bytes": 211679,
+    "sha256": "081eedcfd88a3b53564dbbc73bb26c99b8197e080f9cc9ee5df445d063be397a"
+  },
+  {
+    "path": "bootloader-build-attempt-01-exit.txt",
+    "bytes": 3,
+    "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+  },
+  {
+    "path": "bootloader-build-attempt-01.log",
+    "bytes": 3086,
+    "sha256": "06c3827ae3439641bc2222ba38f8286ace6dd246a6a82264b99e84e159b6b6b0"
+  },
+  {
+    "path": "bootloader-build-attempt-02-exit.txt",
+    "bytes": 3,
+    "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
+  },
+  {
+    "path": "bootloader-build-attempt-02.log",
+    "bytes": 10228,
+    "sha256": "41413234293e5a200b92a1f7e51a96aeedb8cac45783550bdc65c3c5c9c6ea8f"
+  },
+  {
+    "path": "bootloader-build-attempt-03.log",
+    "bytes": 15022,
+    "sha256": "a35a593d77f78b15287ce1bfb997b62b00d4f7d2af4a1785814dc67ff8b92db9"
+  },
+  {
+    "path": "bootloader-build-attempt-04.log",
+    "bytes": 14808,
+    "sha256": "680e7321384f3776345b7b465b33277e0c49007dab56de0b9ca02f3adc95728e"
+  },
+  {
+    "path": "bootloader-build-attempt-05.log",
+    "bytes": 81066,
+    "sha256": "16dc54af2593425591425ed686324e02a9b4810ac580d0139e1100cd7e4f9812"
+  },
+  {
+    "path": "bootloader-build-attempt-06.log",
+    "bytes": 50074,
+    "sha256": "a89400c3192b8a31de26a119cd7d6cff0df5fe11bd7069153977572a3b9caf9b"
+  },
+  {
+    "path": "delivery-validation-attempt-01.log",
+    "bytes": 1528,
+    "sha256": "b0a8acb6ebe94d429ce6e7a9ccc0e43a8613630788fed13011d41fc74d7d4673"
+  },
+  {
+    "path": "delivery-validation-attempt-02.log",
+    "bytes": 1656,
+    "sha256": "4adb3a1f7ca7bb001e34ac3bcd070363f48ddb2ca82175c5756c2ef41f1b0b29"
+  },
+  {
+    "path": "delivery-validation-attempt-03.log",
+    "bytes": 514,
+    "sha256": "bcab25dd8e46acfcb0c05823eee471a25a601faa0617a26558fa43c8ef8720a2"
+  },
+  {
+    "path": "environment-probe.sh",
+    "bytes": 185,
+    "sha256": "1aeac52652eebe9ef7c261f6974744d9118a221b932f5b6a3998d967ec6c7040"
+  },
+  {
+    "path": "generated-hwdef.h",
+    "bytes": 63987,
+    "sha256": "8aa0536c3d12f7e7fcab6fcbc034dfc5e0780caf693b1b20ed2614ee95151481"
+  },
+  {
+    "path": "inspect-existing.py",
+    "bytes": 634,
+    "sha256": "c5ce26b1f448712d2874639941ffd3c59bda15b73471ea3fb92532b51e6f4340"
+  },
+  {
+    "path": "journal.md",
+    "bytes": 2099,
+    "sha256": "5bf68c62aec5a29a012857976f066b92e121a926eedd31a5e245081728582d09"
+  },
+  {
+    "path": "prepare-wsl-attempt-02.log",
+    "bytes": 1868,
+    "sha256": "22a7911541018506886c6f8a4c21c57ca6aac27c97b57681da03e45f2ddd4c16"
+  },
+  {
+    "path": "prepare-wsl-attempt-03.log",
+    "bytes": 6334,
+    "sha256": "156a18f4178936eb24c86222a97c9090e490f5c80a4b6db6da56f87ae534905c"
+  },
+  {
+    "path": "prepare-wsl-attempt-04.log",
+    "bytes": 3720,
+    "sha256": "c1bf909a57c7d76ab5381e27a6bdf5dc31c3951c7b22ca17bbf164719129e92d"
+  },
+  {
+    "path": "prepare-wsl-attempt-05.log",
+    "bytes": 3780,
+    "sha256": "7866fc9c65e8edacbe821a6cef3a807956b531906dfb8e384b4f3ba5ddc8212d"
+  },
+  {
+    "path": "prepare-wsl.log",
+    "bytes": 1870,
+    "sha256": "7418c514ad0a3fde1e44059e4024bdb97398f95fbbb0c9f685952fddcec8fcc6"
+  },
+  {
+    "path": "result.md",
+    "bytes": 1426,
+    "sha256": "5e7e2ed18bd29c997b769c66a2b6c953d83a0e63a18a170f2a4813a693cdb926"
+  },
+  {
+    "path": "source-base-revision.txt",
+    "bytes": 41,
+    "sha256": "e6123b7462c83fb24ed9883687ca17555219e79de151a8fffe76ae16d81a0cab"
+  },
+  {
+    "path": "source-checkout-attempt-02.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "source-checkout-recovery.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "source-clone.log",
+    "bytes": 2264,
+    "sha256": "939a4aa2b6a4a58bc72b639ec170bf3e50e81b2be1015b6b1575fa6880d9bb20"
+  },
+  {
+    "path": "source-details.sh",
+    "bytes": 426,
+    "sha256": "700c2ebd3bfe7f651d84cc95e6e8256c1db7115225c8e033e996f76f27d0f787"
+  },
+  {
+    "path": "source-probe.sh",
+    "bytes": 374,
+    "sha256": "a3876c1a2d9dfc794f5a065c0849906079a1d3be9e5cd48efbaf10e6e3245c15"
+  },
+  {
+    "path": "submodule-revisions.txt",
+    "bytes": 990,
+    "sha256": "b2c350e5286cd1affca96b9bbbc53dee7c183280dfcd2f7be25aee93f80a8ced"
+  },
+  {
+    "path": "submodule-setup.log",
+    "bytes": 5752,
+    "sha256": "8419c509570b5bc8f92e078f19df445e30a74fce64af87c1a0bff0553b97a458"
+  },
+  {
+    "path": "uploader-package-validation.txt",
+    "bytes": 140,
+    "sha256": "d6e7013cf8a8a7080a685a5a05dda2dd352725b93f07c3f8c9798967adb379d8"
+  },
+  {
+    "path": "upstream-changes.patch",
+    "bytes": 2197,
+    "sha256": "5df51d56d97557110fd99878eca1f258ee29df3c7431ce746c6ae0a3f60c3c9d"
+  },
+  {
+    "path": "validate-delivery.py",
+    "bytes": 2113,
+    "sha256": "1de13cc057bd94210d21d5c49cf03c5d45bde3ccf7eecd9f8840e2751719f794"
+  }
+]

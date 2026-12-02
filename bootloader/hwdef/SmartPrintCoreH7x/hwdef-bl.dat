@@ -1,0 +1,30 @@
+# AI-assisted local SmartPrintCoreH7x USB bootloader definition.
+# Matches the existing Marlin STM32H723ZET6 / 25MHz crystal configuration.
+MCU STM32H7xx STM32H723xx
+OSCILLATOR_HZ 25000000
+FLASH_SIZE_KB 512
+APJ_BOARD_ID 60000
+FLASH_RESERVE_START_KB 0
+FLASH_BOOTLOADER_LOAD_KB 128
+
+# USB internal full-speed PHY; PA10 is a solenoid, not USB ID.
+PA11 OTG_HS_DM OTG1
+PA12 OTG_HS_DP OTG1
+USB_STRING_MANUFACTURER "Triterria"
+USB_STRING_PRODUCT "SmartPrintCoreH7x-BL"
+SERIAL_ORDER OTG1
+
+# Preserve SWD access for initial install and recovery.
+PA13 JTMS-SWDIO SWD
+PA14 JTCK-SWCLK SWD
+
+# Solenoid outputs must be OFF throughout bootloader execution.
+PA10 SOL0_SAFE OUTPUT PUSHPULL LOW SPEED_LOW
+PE1 SOL1_SAFE OUTPUT PUSHPULL LOW SPEED_LOW
+PB11 SOL2_SAFE OUTPUT PUSHPULL LOW SPEED_LOW
+PC0 PWM_TRIGGER INPUT FLOATING
+
+# Marlin is a standard vector-table application, not signed ArduPilot firmware.
+define AP_CHECK_FIRMWARE_ENABLED 0
+define AP_BOOTLOADER_NETWORK_ENABLED 0
+define HAL_BOOTLOADER_TIMEOUT 5000

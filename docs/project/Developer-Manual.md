@@ -26,3 +26,7 @@ PWM_SOLENOID_TRIGGER in Configuration_adv.h reserves PC0, sets X_STOP_PIN=-1, ex
 Manual M380/M381 cancel a running sequence before applying their command; stop/kill force S0/S1 off. S2 stays independent. PWM loss controls active PWM sequences, not idle USB manual outputs. The existing architecture baseline stays fixed; see Application-Architecture-PWM-Input.md for the user-approved extension. Static-assert tests compile the production state machine in C++14 and are preserved in iteration02. These do not validate connector electronics, ISR timing, waveform accuracy or physical solenoid switching.
 
 PC0 uses SET_INPUT (GPIO_NOPULL). Do not re-enable internal pulls if accepting 5V PWM; see DS13313 Rev5 p127 note7. attachInterrupt preserves PUPDR. Source inspection and native snapshots are archived in pwm-input iteration03.
+
+## PX4-compatible USB bootloader
+
+See [bootloader build, installation and update instructions](../../bootloader/README.md). Use STM32H743Vx_spc_px4 for the application at0x08020000; the existing standalone target remains at0x08000000. Initial-install.bin contains both bootloader and application and is installed at0x08000000 through SWD/confirmed ROM DFU. Later USB updates use firmware.apj and bootloader/scripts/uploader.py, with matching private board ID60000. Builds/package checks passed; physical boot and USB update have not been tested. Do not confuse the two image types.
