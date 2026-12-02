@@ -23,3 +23,4 @@ Initial scope (M1-M2): inspect existing heater output control and build SmartPri
 - [x] T5.1 Identify COM9 and test read-only G-code communication; inspect serial routing.
 - [x] T5.2 Correct USB serial routing if required and build the firmware.
 - [x] T5.3 Archive diagnostics/build results, update manuals and commit; report any hardware verification still required.
+- [ ] T5.4 Install the USB-enabled build and verify M115/M105 replies on the physical board (awaiting programmer/user flashing).

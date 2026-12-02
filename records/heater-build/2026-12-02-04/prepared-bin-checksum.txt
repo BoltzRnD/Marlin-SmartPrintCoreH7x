@@ -1,0 +1,10 @@
+
+
+Algorithm : SHA256
+Hash      : 3952A7AE7C345441872719A254C89672538BA7D400E83C40110DC06BFF3A40C3
+Path      : C:\Users\yatin\OneDrive\Triterria\Projects\Fire Fighting Ball Thrower Drone\Ball 
+            Launcher\Controller\FW\Marlin-SmartPrintCoreH7x\records\heater-build\2026-12-02-03\artifacts\firmware.bin
+
+
+
+
