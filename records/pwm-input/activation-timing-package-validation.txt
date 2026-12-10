@@ -1,0 +1,1 @@
+PASS: current APJ parsed by upstream uploader; board=60000; CRC=fdd4cae2; physical timing not tested.

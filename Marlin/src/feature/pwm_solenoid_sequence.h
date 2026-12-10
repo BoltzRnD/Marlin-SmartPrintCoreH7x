@@ -57,7 +57,7 @@ public:
       reset();
       return;
     }
-    if (stage != IDLE && uint32_t(now - phase_start) >= 2000000UL) {
+    if (stage != IDLE && uint32_t(now - phase_start) >= (stage == WAIT ? 2000000UL : 10000000UL)) {
       stage = stage == S0_ON ? WAIT : stage == WAIT ? S1_ON : IDLE;
       // Start each stage when serviced: a delayed loop must not skip an OFF interval.
       phase_start = now;

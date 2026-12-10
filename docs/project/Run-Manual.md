@@ -28,7 +28,7 @@ For the PW-Link-compatible firmware, UART2/SBC_USART is 57600 baud, 8N1, with no
 
 ## PC0 PWM input check
 
-First verify the connector signal circuit/voltage and disconnect solenoid loads. Flash the PWM build from records/pwm-input/2026-12-02-03/artifacts/firmware.bin. Keep USB at 250000, no flow control, DTR on. Send M115 to identify the running image and M119 for PWM width_us, period_us, age_us, armed and stage. Configure the chosen ArduPilot output for normal servo PWM at 50 Hz. Begin at 1000 us (armed=1 after three valid pulses). Verify the signal with M119 before any live actuator test. A subsequent 2000 us command starts the complete fixed 2/2/2-second sequence. Keep PWM running. Return to 1000 us after completion before retriggering. Disconnecting PWM during a run aborts S0/S1 after the 250 ms valid-signal timeout, subject to idle servicing latency. A static HIGH is not a valid trigger. Do not use G28 in this build.
+First verify the connector signal circuit/voltage and disconnect solenoid loads. Flash the PWM build from records/pwm-input/2026-12-02-03/artifacts/firmware.bin. Keep USB at 250000, no flow control, DTR on. Send M115 to identify the running image and M119 for PWM width_us, period_us, age_us, armed and stage. Configure the chosen ArduPilot output for normal servo PWM at 50 Hz. Begin at 1000 us (armed=1 after three valid pulses). Verify the signal with M119 before any live actuator test. A subsequent 2000 us command starts the complete fixed 10/2/10-second sequence. Keep PWM running. Return to 1000 us after completion before retriggering. Disconnecting PWM during a run aborts S0/S1 after the 250 ms valid-signal timeout, subject to idle servicing latency. A static HIGH is not a valid trigger. Do not use G28 in this build.
 
 This procedure is documented, not a claim that physical testing has passed. No autopilot output pin or voltage has yet been identified/verified. Do not connect the servo power rail to the endstop signal.
 
@@ -41,3 +41,5 @@ See [bootloader build, installation and update instructions](../../bootloader/RE
 Current USB build files are in builds/ and overwritten in place. The bootloader-aware application accepts CRC-checked MAVLink1/2 COMMAND_LONG command246, param1=3, target system0/1, component0/1 to reboot and hold in the ArduPilot bootloader. See bootloader/README.md for limitations, commands and installation. Physical reboot/upload testing remains pending.
 
 For different Windows COM assignments, use python builds/uploader.py --port COM9,COM10 builds/firmware.apj, replacing COM9/COM10 with the actual firmware/bootloader ports. Both must be supplied; Windows wildcard expansion is not supported by this uploader version.
+
+Timing update2026-12-10: the PWM-triggered sequence is S0 ON10seconds, both OFF2seconds, S1 ON10seconds, both OFF. This changes the two activation durations only. Loss-of-signal handling and low-before-trigger behavior remain. Current images are overwritten in builds/.

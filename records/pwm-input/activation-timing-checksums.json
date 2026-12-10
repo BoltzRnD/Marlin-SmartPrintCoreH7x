@@ -1,0 +1,70 @@
+[
+  {
+    "path": "records\\pwm-input\\activation-timing-build-exit.txt",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+    "path": "records\\pwm-input\\activation-timing-build.log",
+    "sha256": "aa526c02a5c4681dcc19d5056098b32e60f234e08b8f9e4e55eb04901b2297b9"
+  },
+  {
+    "path": "records\\pwm-input\\activation-timing-journal.md",
+    "sha256": "5128287af5ac6238dc7ae2a313ef5f629f2205a8732f877c4aa726b5fc06c88d"
+  },
+  {
+    "path": "records\\pwm-input\\activation-timing-package-validation.txt",
+    "sha256": "c1b7be355aeae96286dadf7e22e50b7e9cecda60b7116f2ca1385ac1a3f1644e"
+  },
+  {
+    "path": "records\\pwm-input\\activation-timing-source.zip",
+    "sha256": "c6f27358cb998fe93c92a73979514033f13ad60ece64efd1b343f4ed768f77ff"
+  },
+  {
+    "path": "records\\pwm-input\\activation-timing-test.o",
+    "sha256": "e3b54e939c150d7919593150cc3c2828b7ff8958867efa3401aea355765e6457"
+  },
+  {
+    "path": "records\\pwm-input\\activation-timing-tests.log",
+    "sha256": "cb4e524c98311591f0b68b186d34677c7ee2d3a3207250166d2b4c19a65a5a77"
+  },
+  {
+    "path": "builds\\.gitignore",
+    "sha256": "385638635cc622d30ddeaee23db477e481354e4a96c60905d3b77bdb4f6a7a8d"
+  },
+  {
+    "path": "builds\\application.bin",
+    "sha256": "01262bbea1f1f52182d5b4d34a3bf4fe7f137715c6473b38f3aaecf14d2cf31d"
+  },
+  {
+    "path": "builds\\application.elf",
+    "sha256": "4c8af90b4d52be4f17bf05f0b4ad85bc19019c72728a539ab5e0a33bc9849089"
+  },
+  {
+    "path": "builds\\bootloader.bin",
+    "sha256": "36b1035360d723e799cd73e2a775533b32d50babbe39c264ffc3a093714a8332"
+  },
+  {
+    "path": "builds\\bootloader.elf",
+    "sha256": "dda7ab80f190e7828af9f3dbacc98b40c68c4242d9bd8cb3b8dab63afee3a8e8"
+  },
+  {
+    "path": "builds\\firmware.apj",
+    "sha256": "fa41f1e635b885f356ddb898dd7b4511da79dc0a6a29ca0d55341c906a5567b0"
+  },
+  {
+    "path": "builds\\initial-install.bin",
+    "sha256": "b6e175733e8cbe57ffe2c2db40ef0df9b110971953c3b8e6299977cd9c02c8fe"
+  },
+  {
+    "path": "builds\\README.md",
+    "sha256": "869367c0280f06bc31400bd8162da391d5d94493dcb29fd75e1f0991d1a91dc4"
+  },
+  {
+    "path": "builds\\SHA256SUMS.txt",
+    "sha256": "b4bf36ded0a7e07e6f0ff3c1c841888e24b4ba337df3824ea45f63c79ae849ef"
+  },
+  {
+    "path": "builds\\uploader.py",
+    "sha256": "d1c687983314838d2f317b5e5d0f17d09f091f3e1d1e20fdda2f59a1e0be2c7f"
+  }
+]

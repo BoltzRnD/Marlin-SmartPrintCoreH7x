@@ -59,3 +59,5 @@ M10 delivery: software and documentation complete; physical installation/USB tra
 - [x] T10.5 Investigate user-reported bootloader exit/Marlin USB failure; add board-specific vector checks and reset-like handoff, rebuild and archive. Physical retest pending.
 
 - [x] T10.6 Add CRC-checked MAVLink reboot-to-bootloader support, verify uploader compatibility, and publish builds through one fixed folder.
+
+- [x] T9.6 Set PWM-triggered S0 and S1 activation to10seconds each, preserve2second OFF wait, verify and rebuild fixed builds/ outputs.

@@ -47,7 +47,7 @@ USB communication verified on the actual board on 2026-12-02: COM9, 250000 baud,
 
 Use records/pwm-input/2026-12-02-03/artifacts/firmware.bin after building/flashing. X-endstop signal PC0 is now the PWM input; X homing and G28 are unavailable in this build. Y/PC1 and Z/PC2 are not reassigned. USB and UART2 stay enabled. SOL0/PA10, SOL1/PE1 and SOL2/PB11 remain digital ON/OFF outputs.
 
-Use a standard approximately 50 Hz servo PWM output from ArduPilot (not DShot). A 1000 us command arms; a 2000 us command triggers. Three consecutive valid pulses are required for each. Full cycle: S0 ON for 2 seconds, S0 OFF and wait 2 seconds, S1 ON for 2 seconds, S1 OFF. Holding high never repeats. After completion, command low again before the next high. A low command during the sequence does not queue another run. Keep PWM present throughout the sequence.
+Use a standard approximately 50 Hz servo PWM output from ArduPilot (not DShot). A 1000 us command arms; a 2000 us command triggers. Three consecutive valid pulses are required for each. Full cycle: S0 ON for 10 seconds, S0 OFF and wait 2 seconds, S1 ON for 10 seconds, S1 OFF. Holding high never repeats. After completion, command low again before the next high. A low command during the sequence does not queue another run. Keep PWM present throughout the sequence.
 
 Valid pulse range: 900-2100 us; accepted period: 10000-30000 us. Low threshold <=1200 us; high threshold >=1800 us; middle pulses do not trigger. Invalid pulses, loss of valid pulses for over 250 ms, detected dropped capture samples, or firmware stop abort the PWM run and turn S0/S1 OFF. S2 is unaffected. Startup requires low first.
 
@@ -62,3 +62,5 @@ PC0 voltage check: ST DS13313 Rev5 lists PC0 as FT_ha, a 5V-tolerant digital I/O
 See [bootloader build, installation and update instructions](../../bootloader/README.md). Use STM32H743Vx_spc_px4 for the application at0x08020000; the existing standalone target remains at0x08000000. Initial-install.bin contains both bootloader and application and is installed at0x08000000 through SWD/confirmed ROM DFU. Later USB updates use firmware.apj and bootloader/scripts/uploader.py, with matching private board ID60000. Builds/package checks passed; physical boot and USB update have not been tested. Do not confuse the two image types.
 
 Current USB build files are in builds/ and overwritten in place. The bootloader-aware application accepts CRC-checked MAVLink1/2 COMMAND_LONG command246, param1=3, target system0/1, component0/1 to reboot and hold in the ArduPilot bootloader. See bootloader/README.md for limitations, commands and installation. Physical reboot/upload testing remains pending.
+
+Timing update2026-12-10: the PWM-triggered sequence is S0 ON10seconds, both OFF2seconds, S1 ON10seconds, both OFF. This changes the two activation durations only. Loss-of-signal handling and low-before-trigger behavior remain. Current images are overwritten in builds/.

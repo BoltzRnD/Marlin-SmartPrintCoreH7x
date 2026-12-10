@@ -41,7 +41,7 @@ void pwm_solenoid_trigger_init() {
   // Use external input bias if needed; verify the board connector circuit.
   SET_INPUT(PWM_SOLENOID_TRIGGER_PIN);
   attachInterrupt(digitalPinToInterrupt(PWM_SOLENOID_TRIGGER_PIN), capture_edge, CHANGE);
-  SERIAL_ECHOLNPGM("PWM PC0: 1000us arm, 2000us trigger, 2s/2s/2s, loss=OFF");
+  SERIAL_ECHOLNPGM("PWM PC0: 1000us arm, 2000us trigger, 10s/2s/10s, loss=OFF");
 }
 
 void pwm_solenoid_trigger_cancel(const bool force_off) {

@@ -1,0 +1,4 @@
+# Activation timing update - 2026-12-10
+User requested solenoid activation times10seconds each. Interpreted as PWM-triggered S0/S1 activation; intermediate OFF wait remains2seconds. Changed production state machine and startup/config comments to10/2/10. Updated current manuals. Historical iteration files unchanged. Builds are overwritten in the fixed builds/ folder. Existing Android slider preferences and manual G-code latching are unchanged.
+
+Copied production-state compile-time tests into bootloader/tests/sequence_timing_test.cpp and updated expected boundaries to500/600/1100 frames at50Hz. Assertions cover exact ON/OFF timing, held-high lockout, rearm, lost signal in all stages, invalid input, stop, rollover and threshold behavior. All seven assertions passed. Firmware build PASS/native exit0, flash240748bytes; fixed builds/ images published and layout/package verified. Hardware timing not measured.
