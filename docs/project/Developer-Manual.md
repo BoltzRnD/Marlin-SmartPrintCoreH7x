@@ -1,5 +1,11 @@
 # Developer Manual
 
+## Current driver and Z-homing correction - 2026-12-30
+
+X is DRV8825, confirmed by the user. Y/Z remain TMC2209 pending any separate hardware correction. Minimum homing inputs are X PC0, Y PC1, Z PC2; all are active-low and all home directions are-1. Max endstop pins remain disabled. PWM input remains disabled. USE_PROBE_FOR_Z_HOMING is now disabled: Z homes against PC2, not PA4. The PA4 fixed probe configuration remains for existing bed-leveling features, and Z_SAFE_HOMING/safe XY140,140 is retained as in the working copy. For Z-only homing, XY must satisfy the existing safe-homing requirements.
+
+Verify M119: x_min/y_min/z_min should be open when released and TRIGGERED when the corresponding switch is pressed. G28 X/Y/Z are the homing commands. No physical switch, direction or motion test was performed by this software build. Latest firmware overwrites the same files in builds/.
+
 ## Current homing configuration - 2026-12-30
 
 The former X-max connector (PC0) is now X-min. PWM_SOLENOID_TRIGGER is disabled so PC0 has one owner and G28 is enabled. Y-min is PC1; Z-min is PC2; all physical max endstop pins are disabled (-1). X/Y/Z home direction is -1. Endstop hit polarity stays LOW. Existing Z probe on PA4, USE_PROBE_FOR_Z_HOMING and Z_SAFE_HOMING remain: G28 Z/all still require the working probe and safe XY positioning. Use G28 X for X-only homing. M119 should report x_min rather than x_max; verify the switch reports open when released and TRIGGERED when pressed before homing.

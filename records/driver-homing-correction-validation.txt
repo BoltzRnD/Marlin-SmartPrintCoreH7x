@@ -1,0 +1,2 @@
+PASS: X DRV8825; XYZ min PC0/PC1/PC2, active-low, home direction -1, max pins disabled. Dedicated PA4 probe remains configured but forced probe Z homing and shared Z-min/probe options disabled, so current Marlin conditionals select mechanical USE_Z_MIN rather than HOMING_Z_WITH_PROBE. PWM input disabled. Z_SAFE_HOMING retained. Source check; no physical test.
+PASS: current builds/ APJ board60000 parsed by upstream uploader; CRCca53e8fd matched.

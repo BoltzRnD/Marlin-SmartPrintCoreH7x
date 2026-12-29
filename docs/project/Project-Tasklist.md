@@ -67,3 +67,7 @@ M10 delivery: software and documentation complete; physical installation/USB tra
 - [x] T9.8 Reassign former X-max PC0 to X-min, disable PWM input and physical max endstops, restore min-direction homing, build fixed outputs and document Z probe behavior.
 
 - [x] T9.9 Compare stepper configurations against the user-identified working copy; report driver-selection differences without overriding previously requested driver choices.
+
+- [x] T9.10 Set X to user-confirmed DRV8825, preserve Y/Z selections and rebuild fixed outputs.
+
+- [x] T9.11 Use user-confirmed PC2 Z-min for homing instead of the forced PA4 probe; verify homing settings and rebuild fixed outputs with DRV8825 X.
