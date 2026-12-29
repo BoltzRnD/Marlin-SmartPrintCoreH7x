@@ -1,0 +1,32 @@
+[
+  {
+    "side": "current",
+    "path": "Marlin/Configuration.h",
+    "sha256": "b5b47771e779620546c3f9e29eabbedb248f4602de32a1ec42850421a45036e1"
+  },
+  {
+    "side": "current",
+    "path": "Marlin/Configuration_adv.h",
+    "sha256": "0efca189e4962fbb3416806a267378e6294e91488909def186da51f75e1bf1b5"
+  },
+  {
+    "side": "current",
+    "path": "Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h",
+    "sha256": "7d048917dc2bb1d0cc1a7515551a57f91c83443f0143a374a9a40d9f52c4a417"
+  },
+  {
+    "side": "working",
+    "path": "Marlin/Configuration.h",
+    "sha256": "582a523ff5f633a5b61af938e02595c53e0bc90a120d9adbdc0382365acc0f29"
+  },
+  {
+    "side": "working",
+    "path": "Marlin/Configuration_adv.h",
+    "sha256": "18f7f085311e05b56b4a242ca0e62241f6712e2a4e235b0e8421d754ffd96303"
+  },
+  {
+    "side": "working",
+    "path": "Marlin/src/pins/stm32h7/pins_SMARTPRINTCOREH7X.h",
+    "sha256": "52c466c97223ff493a6cde00b674bb25199fd5c1753e60efcef2ccf845571371"
+  }
+]

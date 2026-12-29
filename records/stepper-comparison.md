@@ -1,0 +1,6 @@
+# Stepper configuration comparison - 2026-12-30
+Compared current workspace with user-identified working tree C:/Users/yatin/OneDrive/Documents/GitHub/Marlin-SmartPrintCoreH7x. Read-only; no source changes to either copy.
+
+Working copy: X=DRV8825,Y=A4988,Z=A4988. Current copy: X=A4988,Y=TMC2209,Z=TMC2209. Extra Z drivers and multi-Z alignment disabled in both. Steps/mm160,160,800,2800; feedrate150,150,15,25; acceleration3000,3000,100,10000; XYZ enable LOW; XYZ direction false match. Motor STEP/DIR/ENABLE pin assignments match. TMC MICROSTEPS32 definitions are present in both but only apply to drivers that actually use the corresponding TMC configuration; A4988/DRV8825 standalone microsteps depend on hardware.
+
+Related differences: working copy enables ENDSTOPS_ALWAYS_ON_DEFAULT and axis SAFETY_STOP flags; current does not. Working copy disables USE_PROBE_FOR_Z_HOMING while current uses PA4 probe for Z homing. Working copy has max endstop pinsPC3/PC4/PC5, current disables max pins. These were not copied because latest user request narrows the comparison to stepper configs, and current prior explicit request specified X A4988/max endstops disabled. Physical installed driver identity needs confirmation before replacing these selections. No motor test or build performed. Existing unrelated VSCode edit preserved.
