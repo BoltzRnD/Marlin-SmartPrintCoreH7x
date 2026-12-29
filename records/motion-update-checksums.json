@@ -1,0 +1,58 @@
+[
+  {
+    "path": "records\\motion-update-config-check.txt",
+    "sha256": "59883c7c03e1135eb7fed8f92d9e647595d88711a8d6d61f579bd216447bb79a"
+  },
+  {
+    "path": "records\\motion-update-journal.md",
+    "sha256": "b2a21e8a9c4e8d5fc80f73cb21c27f59d0d1b1c19d2563464cfc76eb0db155b1"
+  },
+  {
+    "path": "records\\motion-update-source.zip",
+    "sha256": "9db676e9b9d16a50751093d79eb5dba00a6a1e338813bcd3f7d7c74cf04a3e81"
+  },
+  {
+    "path": "records\\build-motion-update.log",
+    "sha256": "f626b74df86a7af4f65cbf7fdd24982d96d8f41ecc1219420fcd8f7ba0667d2d"
+  },
+  {
+    "path": "builds\\.gitignore",
+    "sha256": "385638635cc622d30ddeaee23db477e481354e4a96c60905d3b77bdb4f6a7a8d"
+  },
+  {
+    "path": "builds\\application.bin",
+    "sha256": "12ea60c3d93737b389c885bac42766d1fbc9bfcd424d15c06fb80d900a18bcd0"
+  },
+  {
+    "path": "builds\\application.elf",
+    "sha256": "86b3c2667a11ec29271a10e55aea4584bfcac8ce254f79a4e826c815e851e50c"
+  },
+  {
+    "path": "builds\\bootloader.bin",
+    "sha256": "36b1035360d723e799cd73e2a775533b32d50babbe39c264ffc3a093714a8332"
+  },
+  {
+    "path": "builds\\bootloader.elf",
+    "sha256": "dda7ab80f190e7828af9f3dbacc98b40c68c4242d9bd8cb3b8dab63afee3a8e8"
+  },
+  {
+    "path": "builds\\firmware.apj",
+    "sha256": "04ba9fd90733181b18db1af4df9ea9cc3a1ba7752b9fbab5c734fbfcba67e176"
+  },
+  {
+    "path": "builds\\initial-install.bin",
+    "sha256": "2580fce362afa852c54bb9ca0793cb7fe2c247f7a3e6b3095536a3f867629122"
+  },
+  {
+    "path": "builds\\README.md",
+    "sha256": "869367c0280f06bc31400bd8162da391d5d94493dcb29fd75e1f0991d1a91dc4"
+  },
+  {
+    "path": "builds\\SHA256SUMS.txt",
+    "sha256": "2fa86f45bb184ff616942875cb2eca951d0d6bcec9c4bafc9dc64dc2b5b70bd0"
+  },
+  {
+    "path": "builds\\uploader.py",
+    "sha256": "d1c687983314838d2f317b5e5d0f17d09f091f3e1d1e20fdda2f59a1e0be2c7f"
+  }
+]

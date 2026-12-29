@@ -61,3 +61,5 @@ M10 delivery: software and documentation complete; physical installation/USB tra
 - [x] T10.6 Add CRC-checked MAVLink reboot-to-bootloader support, verify uploader compatibility, and publish builds through one fixed folder.
 
 - [x] T9.6 Set PWM-triggered S0 and S1 activation to10seconds each, preserve2second OFF wait, verify and rebuild fixed builds/ outputs.
+
+- [x] T9.7 Configure X A4988, single Z, Cartesian motion, active-low endstops and movement without homing; verify/build fixed outputs.

@@ -1,0 +1,1 @@
+PASS: X A4988; no additional Z driver types or Z auto-align; no non-Cartesian kinematics enabled; all configured endstop HIT states LOW; homing-required motion guards disabled. Source configuration checks; no hardware motion test.

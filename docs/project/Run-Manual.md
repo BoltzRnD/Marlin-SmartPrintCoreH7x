@@ -43,3 +43,11 @@ Current USB build files are in builds/ and overwritten in place. The bootloader-
 For different Windows COM assignments, use python builds/uploader.py --port COM9,COM10 builds/firmware.apj, replacing COM9/COM10 with the actual firmware/bootloader ports. Both must be supplied; Windows wildcard expansion is not supported by this uploader version.
 
 Timing update2026-12-10: the PWM-triggered sequence is S0 ON10seconds, both OFF2seconds, S1 ON10seconds, both OFF. This changes the two activation durations only. Loss-of-signal handling and low-before-trigger behavior remain. Current images are overwritten in builds/.
+
+## Motion configuration update - 2026-12-30
+
+X driver is A4988. Z2/Z3/Z4 driver definitions and automatic multi-Z alignment are disabled; only the primary Z motor remains configured. COREXY is disabled, selecting ordinary Cartesian motion. Endstop/probe HIT_STATE settings are LOW (active-low). NO_MOTION_BEFORE_HOMING and HOME_AFTER_DEACTIVATE are disabled, permitting G0/G1 before homing. PC0/X-endstop remains the PWM sequence input; G28 remains blocked by that feature. No physical motor/endstop test has been performed.
+
+Existing steps-per-unit are retained; an A4988's physical microstep selection must match them. X current is set on the A4988 hardware, not by TMC UART commands. Existing software travel limits remain enabled. For a deliberate bench jog without homing, M211 S0 temporarily disables those limits; G91 selects relative moves, G1 X5 F300 moves X5mm, and G1 X-5 F300 returns. Restore G90 and M211 S1 afterward. These are instructions only, not commands executed on hardware. M119 reports the configured endstop states and PWM input.
+
+Latest firmware is overwritten in builds/firmware.apj and builds/initial-install.bin. The APJ is for an already-installed matching bootloader; initial-install.bin is installed at0x08000000 through SWD/confirmed ROM DFU.
