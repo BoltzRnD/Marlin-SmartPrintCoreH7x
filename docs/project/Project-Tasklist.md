@@ -63,3 +63,5 @@ M10 delivery: software and documentation complete; physical installation/USB tra
 - [x] T9.6 Set PWM-triggered S0 and S1 activation to10seconds each, preserve2second OFF wait, verify and rebuild fixed builds/ outputs.
 
 - [x] T9.7 Configure X A4988, single Z, Cartesian motion, active-low endstops and movement without homing; verify/build fixed outputs.
+
+- [x] T9.8 Reassign former X-max PC0 to X-min, disable PWM input and physical max endstops, restore min-direction homing, build fixed outputs and document Z probe behavior.

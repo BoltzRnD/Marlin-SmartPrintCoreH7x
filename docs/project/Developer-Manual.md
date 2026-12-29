@@ -1,5 +1,11 @@
 # Developer Manual
 
+## Current homing configuration - 2026-12-30
+
+The former X-max connector (PC0) is now X-min. PWM_SOLENOID_TRIGGER is disabled so PC0 has one owner and G28 is enabled. Y-min is PC1; Z-min is PC2; all physical max endstop pins are disabled (-1). X/Y/Z home direction is -1. Endstop hit polarity stays LOW. Existing Z probe on PA4, USE_PROBE_FOR_Z_HOMING and Z_SAFE_HOMING remain: G28 Z/all still require the working probe and safe XY positioning. Use G28 X for X-only homing. M119 should report x_min rather than x_max; verify the switch reports open when released and TRIGGERED when pressed before homing.
+
+PC0 no longer accepts ArduPilot PWM triggers and no longer starts the solenoid timed sequence. Manual solenoid G-codes remain available. The PWM signal-loss watchdog is inactive with that feature disabled. Movement without homing remains allowed; existing software travel limits remain enabled (they are distinct from physical max endstop inputs). X remains A4988, motion Cartesian, and only the primary Z motor is configured. Firmware outputs are overwritten in builds/. No physical homing/endstop test has been run by this build process.
+
 Inspect Configuration.h, Configuration_adv.h, the SmartPrintCoreH7x pins header and temperature.cpp together. A digital GPIO write can still be part of software PWM. Do not infer on/off-only control from a pin definition.
 
 Keep the architecture fixed without user consent. Complete Project-Tasklist.md sequentially. Archive each test/build attempt with inputs, source revision, log, results and SHA256 manifest. Commit only changes belonging to this task; preserve pre-existing user edits.

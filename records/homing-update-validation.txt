@@ -1,0 +1,1 @@
+PASS: PWM feature disabled; PC0 X-min; all max pins -1; all XYZ home directions -1; G28 PWM-block error absent from application binary; current APJ parsed and CRC matched with upstream uploader. Z probe configuration retained. Hardware homing/endstop verification NOT RUN.

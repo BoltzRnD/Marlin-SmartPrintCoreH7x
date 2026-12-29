@@ -79,10 +79,13 @@
   #define PWM_SOLENOID_TRIGGER_PIN PC0
   #define X_STOP_PIN -1 // PC0 belongs exclusively to PWM capture.
 #else
-  #define X_STOP_PIN PC0
+  #define X_MIN_PIN PC0 // Reuse the former X-max connector as X-min.
+  #define X_MAX_PIN -1
 #endif
-#define Y_STOP_PIN PC1
-#define Z_STOP_PIN PC2
+#define Y_MIN_PIN PC1
+#define Y_MAX_PIN -1
+#define Z_MIN_PIN PC2
+#define Z_MAX_PIN -1
 
 // Fans
 #define FAN0_PIN PB1

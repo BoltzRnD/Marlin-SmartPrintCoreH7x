@@ -929,7 +929,7 @@
 
 // PC0/X-endstop: 50Hz servo PWM triggers a one-shot 10s / 2s / 10s sequence.
 // 1000us arms, 2000us triggers; signal loss aborts. G28 is disabled in this mode.
-#define PWM_SOLENOID_TRIGGER
+//#define PWM_SOLENOID_TRIGGER
 
 // @section homing
 
